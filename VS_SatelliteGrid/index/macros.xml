@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<index>
+	<!--Equipment-->
+	<entry name="eq_arg_satellite_03_macro" value="extensions\SatelliteGrid\assets\props\Equipment\Satelite\macros\eq_arg_satellite_03_macro" />
+	<entry name="eq_arg_resourceprobe_02_macro" value="extensions\SatelliteGrid\assets\props\Equipment\Probe\macros\eq_arg_resourceprobe_02_macro" />
+</index>

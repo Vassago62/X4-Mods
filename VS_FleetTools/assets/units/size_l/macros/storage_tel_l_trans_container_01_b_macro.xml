@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//macro[@name='storage_tel_l_trans_container_01_b_macro']/properties/cargo/@tags">container liquid solid</replace>
+</diff>

@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='turret_pir_l_battleship_01_laser_01_mk1']/connections/connection[@name='con_turret_laser_l']/@tags">turret large standard component</replace>
+</diff>

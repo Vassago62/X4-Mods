@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<remove sel="//component[@name='ship_spl_xl_battleship_01']/connections/connection[@name='con_weapon_02']/offset/quaternion"/>
+</diff>
+<!--
+<components>
+	<component name="ship_spl_xl_battleship_01" class="ship_xl">
+		<connections>
+			
+			<connection name="con_weapon_02" tags="weapon large standard spl_battleship_01 symmetry symmetry_2 symmetry_right">
+				<offset>
+					<position x="-190.6017" y="-99.18851" z="515.0773"/>
+					<quaternion qx="-1" qy="-0" qz="-0" qw="7.54979E-08"/>
+				</offset>
+			</connection>
+			<connection name="con_weapon_01" tags="weapon large standard spl_battleship_01 symmetry symmetry_1 symmetry_right">
+				<offset>
+					<position x="190.6017" y="-99.18845" z="515.0772"/>
+				</offset>
+			</connection>
+		</connections>
+	</component>
+</components>
+-->

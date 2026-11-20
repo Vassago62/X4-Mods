@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<index>
+	<!--Units-->
+	<entry name="ship_pla_s_fighter_01" value="extensions\PlayerShipyard\assets\units\size_s\ship_pla_s_fighter_01" />
+	<entry name="ship_pla_s_fighter_02" value="extensions\PlayerShipyard\assets\units\size_s\ship_pla_s_fighter_02" />
+	<entry name="ship_pla_s_scout_01" value="extensions\PlayerShipyard\assets\units\size_s\ship_pla_s_scout_01" />
+
+	<entry name="ship_pla_m_frigate_01" value="extensions\PlayerShipyard\assets\units\size_m\ship_pla_m_frigate_01" />
+	<entry name="ship_pla_m_miner_liquid_01" value="extensions\PlayerShipyard\assets\units\size_m\ship_pla_m_miner_liquid_01" />
+	<entry name="ship_pla_m_miner_solid_01" value="extensions\PlayerShipyard\assets\units\size_m\ship_pla_m_miner_solid_01" />
+	<entry name="ship_pla_m_trans_container_01" value="extensions\PlayerShipyard\assets\units\size_m\ship_pla_m_trans_container_01" />
+
+	<entry name="ship_pla_l_miner_liquid_01" value="extensions\PlayerShipyard\assets\units\size_l\ship_pla_l_miner_liquid_01" />
+	<entry name="ship_pla_l_miner_solid_01" value="extensions\PlayerShipyard\assets\units\size_l\ship_pla_l_miner_solid_01" />
+	<entry name="ship_pla_l_research_01" value="extensions\PlayerShipyard\assets\units\size_l\ship_pla_l_research_01" />
+	<entry name="ship_pla_l_destroyer_01" value="extensions\PlayerShipyard\assets\units\size_l\ship_pla_l_destroyer_01" />
+
+	<!--<entry name="storage_xen_xl_carrier_01_a" value="extensions\PlayerShipyard\assets\units\size_xl\storage_xen_xl_carrier_01_a" />
+	<entry name="storage_xen_xl_destroyer_01_a" value="extensions\PlayerShipyard\assets\units\size_xl\storage_xen_xl_destroyer_01_a" />-->
+	<entry name="ship_pla_xl_carrier_01" value="extensions\PlayerShipyard\assets\units\size_xl\ship_pla_xl_carrier_01" />
+	<entry name="ship_pla_xl_carrier_02" value="extensions\PlayerShipyard\assets\units\size_xl\ship_pla_xl_carrier_02" />
+	<entry name="ship_pla_xl_destroyer_01" value="extensions\PlayerShipyard\assets\units\size_xl\ship_pla_xl_destroyer_01" />
+</index>

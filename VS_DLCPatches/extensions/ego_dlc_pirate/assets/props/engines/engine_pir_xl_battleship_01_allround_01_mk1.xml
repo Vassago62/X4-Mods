@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='engine_pir_xl_battleship_01_allround_01_mk1']/connections/connection[@name='EngineConnection01']/@tags">engine extralarge component</replace>
+</diff>

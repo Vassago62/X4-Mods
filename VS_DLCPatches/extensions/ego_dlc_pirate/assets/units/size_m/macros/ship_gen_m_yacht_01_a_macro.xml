@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<remove sel="//macro[@name='ship_gen_m_yacht_01_a_macro']/properties/loadouts"/>
+</diff>

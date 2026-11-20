@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Xml Include="content.xml" />
+    <Xml Include="libraries\experiences.xml" />
+    <Xml Include="libraries\icons.xml" />
+    <Xml Include="t\0001.xml" />
+    <Xml Include="aiscripts\LockBoxCollector.xml" />
+    <Xml Include="libraries\drops.xml" />
+    <Xml Include="md\notifications.xml" />
+    <Xml Include="md\conversations.xml" />
+    <Xml Include="md\PlayerLootBoxCollector.xml" />
+    <Xml Include="aiscripts\AbandonedShipExplorer.xml" />
+    <Xml Include="aiscripts\move.claim.xml" />
+    <Xml Include="md\AbandonedShipCleanup.xml" />
+    <Xml Include="aiscripts\order.salvage.deliver.xml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Xml Include="content.xml" />
+    <Xml Include="aiscripts\SatelliteGrid.xml" />
+    <Xml Include="libraries\experiences.xml" />
+    <Xml Include="libraries\icons.xml" />
+    <Xml Include="t\0001.xml" />
+    <Xml Include="aiscripts\SatelliteGrid_script.xml" />
+    <Xml Include="libraries\wares.xml" />
+    <Xml Include="index\macros.xml" />
+    <Xml Include="assets\props\Equipment\Satelite\macros\eq_arg_satellite_03_macro.xml" />
+    <Xml Include="assets\props\Equipment\Probe\macros\eq_arg_resourceprobe_02_macro.xml" />
+    <Xml Include="libraries\loadoutrules.xml" />
+    <Xml Include="aiscripts\order.resupply.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\fx\gui\textures\map_objects\mapob_resourceprobe_02.gz" />
+    <None Include="assets\fx\gui\textures\map_objects\mapob_satellite_03.gz" />
+  </ItemGroup>
+</Project>

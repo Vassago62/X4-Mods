@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--<cue name="EnableVentures">
+		<conditions>
+			<event_cue_signalled cue="md.Setup.Start"/>
+		</conditions>
+		<actions>
+			<do_if value="player.module == 'x4ep1_gamestart_workshop'" exact="false">
+				<add_research ware="ware.research_module_venture"/>
+				<add_blueprints wares="[ware.module_gen_conn_venturerbase_01, ware.module_gen_conn_venturerbase_02, ware.module_gen_conn_venturerbase_03, ware.module_gen_conn_venturercross_01, ware.module_gen_conn_venturervertical_01, ware.module_gen_conn_venturervertical_02, ware.module_gen_dock_m_venturer_01, ware.module_gen_ventureplatform_cross_01]"/>
+			</do_if>
+		</actions>
+	</cue>-->
+	<replace sel="//cue[@name='EnableVentures']/actions">
+		<actions>
+			<add_research ware="ware.research_module_venture"/>
+			<add_blueprints wares="[ware.module_gen_conn_venturerbase_01, ware.module_gen_conn_venturerbase_02, ware.module_gen_conn_venturerbase_03, ware.module_gen_conn_venturercross_01, ware.module_gen_conn_venturervertical_01, ware.module_gen_conn_venturervertical_02, ware.module_gen_dock_m_venturer_01, ware.module_gen_ventureplatform_cross_01]"/>
+		</actions>
+	</replace>
+</diff>

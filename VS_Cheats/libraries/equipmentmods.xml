@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!-- NB:
+      chance is a float from 0 to 1
+      entering a min with no max or max with no min can result in a value below min or above max.
+      the min property in <bonus min=""/> doesn't do anything.
+      min and max for capacity mods such as countermeasurecapacity require ints.
+	  equipmentmods-->
+	
+	<!--WEAPONS-->
+	<!-- LOW: 1.05 - 1.2 -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_01_mk1']">					
+		<damage ware="mod_weapon_damage_01_mk1" quality="1" min="1.2" max="1.2"/>			
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_01_mk1']">				
+		<cooling ware="mod_weapon_cooling_01_mk1" quality="1" min="1.216" max="1.216"/> 	
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/reload[@ware='mod_weapon_reload_01_mk1']">					
+		<reload ware="mod_weapon_reload_01_mk1" quality="1" min="2" max="2"/>				
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/speed[@ware='mod_weapon_speed_01_mk1']">					
+		<speed ware="mod_weapon_speed_01_mk1" quality="1" min="1.1" max="1.1"/>				
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/beamlength[@ware='mod_weapon_beamlength_01_mk1']">			
+		<beamlength ware="mod_weapon_beamlength_01_mk1" quality="1" min="1.1" max="1.1"/>	
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/lifetime[@ware='mod_weapon_lifetime_01_mk1']">				
+		<lifetime ware="mod_weapon_lifetime_01_mk1" quality="1" min="1.2" max="1.2"/>		
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/chargetime[@ware='mod_weapon_chargetime_01_mk1']">			
+		<chargetime ware="mod_weapon_chargetime_01_mk1" quality="1" min="0.8" max="0.8"/>		
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/mining[@ware='mod_weapon_mining_01_mk1']">					
+		<mining ware="mod_weapon_mining_01_mk1" quality="1" min="6" max="6"/>		
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/rotationspeed[@ware='mod_weapon_rotationspeed_01_mk1']">	
+		<rotationspeed ware="mod_weapon_rotationspeed_01_mk1" quality="1" min="1.2" max="1.2"/>		
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/sticktime[@ware='mod_weapon_sticktime_01_mk1']">			
+		<sticktime ware="mod_weapon_sticktime_01_mk1" quality="1" min="1.2" max="1.2"/>		
+	</replace>
+	
+	<replace sel="/equipmentmods/weapon/surfaceelement[@ware='mod_weapon_surfaceelement_01_mk1']">	
+		<surfaceelement ware="mod_weapon_surfaceelement_01_mk1" quality="1" min="1.35" max="1.35"/>		
+	</replace>
+
+	<!-- LOW: pos - neg: negative properties allow higher positive properties thereby resulting in mods that have effects that are more tangible -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_02_mk1']">
+		<damage ware="mod_weapon_damage_02_mk1" quality="1" min="1.45" max="1.45">
+			<bonus chance="1.0" max="1">
+				<cooling min="0.684" max="0.684"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_02_mk1']">
+		<cooling ware="mod_weapon_cooling_02_mk1" quality="1" min="1.49" max="1.49">
+			<bonus chance="1.0" max="1">
+				<damage min="0.75" max="0.75"/>
+			</bonus>
+		</cooling>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_03_mk1']">
+		<damage ware="mod_weapon_damage_03_mk1" quality="1" min="1.503" max="1.503">
+			<bonus chance="1.0" max="2">
+				<cooling min="0.681" max="0.681"/>
+				<reload min="2" max="2"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_03_mk1']">
+		<cooling ware="mod_weapon_cooling_03_mk1" quality="1" min="1.525" max="1.525">
+			<bonus chance="1.0" max="2">
+				<damage min="0.757" max="0.757"/>
+				<reload min="2" max="2"/>
+			</bonus>
+		</cooling>
+	</replace>
+
+	<!-- MEDIUM: 1.1 - 1.2
+          separate: damage, cooling, sticktime
+          no speed
+          range increase reduces max
+          noisy -->
+	<!-- med variant 1: +reload rate, no range increase -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_01_mk2']">
+		<damage ware="mod_weapon_damage_01_mk2" quality="2" min="1.244" max="1.244">
+			<bonus chance="1.0" max="2">
+				<reload min="2" max="2" weight="1"/>
+				<chargetime min="0.8" max="0.8" weight="3"/>
+				<mining min="6.22" max="6.22" weight="3"/>
+				<rotationspeed min="1.2" max="1.2" weight="3"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_01_mk2']">
+		<cooling ware="mod_weapon_cooling_01_mk2" quality="2" min="1.252" max="1.252">
+			<bonus chance="1.0" max="2">
+				<reload min="2" max="2" weight="1"/>
+				<chargetime min="0.8" max="0.8" weight="3"/>
+				<mining min="6.22" max="6.22" weight="3"/>
+				<rotationspeed min="1.2" max="1.2" weight="3"/>
+			</bonus>
+		</cooling>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/sticktime[@ware='mod_weapon_sticktime_01_mk2']">
+		<sticktime ware="mod_weapon_sticktime_01_mk2" quality="2" min="1.2" max="1.2">
+			<bonus chance="1.0" max="2">
+				<reload min="2" max="2" weight="1"/>
+				<chargetime min="0.8" max="0.8" weight="3"/>
+				<mining min="6.22" max="6.22" weight="3"/>
+				<rotationspeed min="1.2" max="1.2" weight="3"/>
+			</bonus>
+		</sticktime>
+	</replace>
+
+
+	<!-- med variant 2: +reload rate, +range increase, reduced max -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_02_mk2']">
+		<damage ware="mod_weapon_damage_02_mk2" quality="2" min="1.192" max="1.192">
+			<bonus chance="1.0" max="2">
+				<reload min="2" max="2" weight="1"/>
+				<chargetime min="0.8" max="0.8" weight="2"/>
+				<mining min="5.96" max="5.96" weight="2"/>
+				<rotationspeed min="1.2" max="1.2" weight="2"/>
+				<lifetime min="1.2" max="1.2" weight="3"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_02_mk2']">
+		<cooling ware="mod_weapon_cooling_02_mk2" quality="2" min="1.199" max="1.199">
+			<bonus chance="1.0" max="2">
+				<reload min="2" max="2" weight="1"/>
+				<chargetime min="0.8" max="0.8" weight="2"/>
+				<mining min="5.96" max="5.96" weight="2"/>
+				<rotationspeed min="1.2" max="1.2" weight="2"/>
+				<lifetime min="1.2" max="1.2" weight="3"/>
+			</bonus>
+		</cooling>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/sticktime[@ware='mod_weapon_sticktime_02_mk2']">
+		<sticktime ware="mod_weapon_sticktime_02_mk2" quality="2" min="1.15" max="1.15">
+			<bonus chance="1.0" max="2">
+				<reload min="2" max="2" weight="1"/>
+				<chargetime min="0.8" max="0.8" weight="2"/>
+				<mining min="5.96" max="5.96" weight="2"/>
+				<rotationspeed min="1.2" max="1.2" weight="2"/>
+				<lifetime min="1.2" max="1.2" weight="3"/>
+			</bonus>
+		</sticktime>
+	</replace>
+
+
+	<!-- med variant 3: +range increase, reduced max -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_03_mk2']">
+		<damage ware="mod_weapon_damage_03_mk2" quality="2" min="1.15" max="1.15">
+			<bonus chance="1.0" max="2">
+				<chargetime min="0.8" max="0.8" weight="2"/>
+				<mining min="5.75" max="5.75" weight="2"/>
+				<rotationspeed min="1.2" max="1.2" weight="2"/>
+				<lifetime min="1.2" max="1.2" weight="4"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_03_mk2']">
+		<cooling ware="mod_weapon_cooling_03_mk2" quality="2" min="1.162" max="1.162">
+			<bonus chance="1.0" max="2">
+				<chargetime min="0.8" max="0.8" weight="2"/>
+				<mining min="5.75" max="5.75" weight="2"/>
+				<rotationspeed min="1.2" max="1.2" weight="2"/>
+				<lifetime min="1.2" max="1.2" weight="4"/>
+			</bonus>
+		</cooling>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/sticktime[@ware='mod_weapon_sticktime_03_mk2']">
+		<sticktime ware="mod_weapon_sticktime_03_mk2" quality="2" min="1.15" max="1.15">
+			<bonus chance="1.0" max="2">
+				<chargetime min="0.8" max="0.8" weight="2"/>
+				<mining min="5.75" max="5.75" weight="2"/>
+				<rotationspeed min="1.2" max="1.2" weight="2"/>
+				<lifetime min="1.2" max="1.2" weight="4"/>
+			</bonus>
+		</sticktime>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/surfaceelement[@ware='mod_weapon_surfaceelement_01_mk2']">
+		<surfaceelement ware="mod_weapon_surfaceelement_01_mk2" quality="2" min="1.25" max="1.25">
+			<bonus chance="1.0" max="2">
+				<chargetime min="0.8" max="0.8" weight="2"/>
+				<mining min="5.75" max="5.75" weight="2"/>
+				<rotationspeed min="1.2" max="1.2" weight="2"/>
+				<lifetime min="1.2" max="1.2" weight="4"/>
+			</bonus>
+		</surfaceelement>
+	</replace>
+
+
+	<!-- MEDIUM: pos - neg: negative properties allow higher positive properties thereby resulting in mods that have effects that are more tangible -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_04_mk2']">
+		<damage ware="mod_weapon_damage_04_mk2" quality="2" min="1.25" max="1.25">
+			<bonus chance="1.0" max="1">
+				<cooling min="0.943" max="0.943"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_04_mk2']">
+		<cooling ware="mod_weapon_cooling_04_mk2" quality="2" min="1.271" max="1.271">
+			<bonus chance="1.0" max="1">
+				<damage min="0.95" max="0.95"/>
+			</bonus>
+		</cooling>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_05_mk2']">
+		<damage ware="mod_weapon_damage_05_mk2" quality="2" min="1.294" max="1.294">
+			<bonus chance="1.0" max="2">
+				<cooling min="0.879" max="0.879"/>
+				<reload min="0.2" max="2"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<replace sel="/equipmentmods/weapon/cooling[@ware='mod_weapon_cooling_05_mk2']">
+		<cooling ware="mod_weapon_cooling_05_mk2" quality="2" min="1.305" max="1.305">
+			<bonus chance="1.0" max="2">
+				<damage min="0.87" max="0.87"/>
+				<reload min="0.2" max="2"/>
+			</bonus>
+		</cooling>
+	</replace>
+
+
+	<!-- HIGH: 1.1 - 1.3
+          can combine: damage, cooling, sticktime
+          can combine: lifetime, speed, beamlength
+          focused -->
+	
+	<!-- rapid fire -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_01_mk3']">
+		<damage ware="mod_weapon_damage_01_mk3" quality="3" min="1.3" max="1.3">
+			<bonus chance="1.0" max="3">
+				<cooling min="1.325" max="1.325"/>
+				<sticktime min="1.3" max="1.3"/>
+				<rotationspeed min="1.3" max="1.3"/>
+			</bonus>
+		</damage>
+	</replace>
+	
+	<!-- heavy hitter -->
+	<replace sel="/equipmentmods/weapon/damage[@ware='mod_weapon_damage_02_mk3']">
+		<damage ware="mod_weapon_damage_02_mk3" quality="3" min="1.348" max="1.348">
+			<bonus chance="1.0" max="3">
+				<cooling min="1.358" max="1.358" weight="4"/>
+				<reload min="2" max="2" weight="3"/>
+				<sticktime min="1.3" max="1.3" weight="2"/>
+				<rotationspeed min="1.3" max="1.3" weight="1"/>
+			</bonus>
+		</damage>
+	</replace>
+
+	<!-- surface element -->
+	<replace sel="/equipmentmods/weapon/surfaceelement[@ware='mod_weapon_surfaceelement_01_mk3']">
+		<surfaceelement ware="mod_weapon_surfaceelement_01_mk3" quality="3" min="1.45" max="1.45">
+			<bonus chance="1.0" max="3">
+				<cooling min="1.325" max="1.325"/>
+				<rotationspeed min="1.3" max="1.3"/>
+				<lifetime min="1.2" max="1.2"/>
+			</bonus>
+		</surfaceelement>
+	</replace>
+
+
+	<!-- sniper special -->
+	<replace sel="/equipmentmods/weapon/speed[@ware='mod_weapon_speed_01_mk3']">
+		<speed ware="mod_weapon_speed_01_mk3" quality="3" min="1.15" max="1.15">
+			<bonus chance="1.0" max="3">
+				<damage min="1.3" max="1.3" weight="4"/>
+				<reload min="0.99" max="0.99" weight="2"/>
+				<lifetime min="1.3" max="1.3" weight="3"/>
+				<rotationspeed min="1.3" max="1.3" weight="1"/>
+			</bonus>
+		</speed>
+	</replace>
+
+
+	<!-- hyper miner -->
+	<replace sel="/equipmentmods/weapon/mining[@ware='mod_weapon_mining_01_mk3']">
+		<mining ware="mod_weapon_mining_01_mk3" quality="3" min="6.74" max="6.74">
+			<bonus chance="1.0" max="3">
+				<damage min="1.348" max="1.348" weight="4"/>
+				<cooling min="1.358" max="1.358" weight="3"/>
+				<reload min="2" max="2" weight="2"/>
+				<rotationspeed min="1.3" max="1.3" weight="1"/>
+			</bonus>
+		</mining>
+	</replace>
+
+	
+	<!-- ENGINE -->
+	<!-- LOW: 1.05 - 1.2 forwardthrust min and max reduced to half -->
+
+	<replace sel="/equipmentmods/engine/forwardthrust[@ware='mod_engine_forwardthrust_01_mk1']">
+		<forwardthrust ware="mod_engine_forwardthrust_01_mk1" quality="1" min="1.1" max="1.1"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/boostthrust[@ware='mod_engine_boostthrust_01_mk1']">
+		<boostthrust ware="mod_engine_boostthrust_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/boostduration[@ware='mod_engine_boostduration_01_mk1']">
+		<boostduration ware="mod_engine_boostduration_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<!--<boostattacktime ware="mod_engine_boostattacktime_01_mk1" quality="1" min="0.8" max="0.95"/>-->
+	<!--<boostchargetime ware="mod_engine_boostchargetime_01_mk1" quality="1" min="0.8" max="0.95"/>-->
+	<!--<boostrechargetime ware="mod_engine_boostrechargetime_01_mk1" quality="1" min="0.8" max="0.95"/>-->
+	<!--<boostreleasetime ware="mod_engine_boostreleasetime_01_mk1" quality="1" min="0.8" max="0.95"/>-->
+	
+	<replace sel="/equipmentmods/engine/travelthrust[@ware='mod_engine_travelthrust_01_mk1']">
+		<travelthrust ware="mod_engine_travelthrust_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/travelstartthrust[@ware='mod_engine_travelstartthrust_01_mk1']">
+		<travelstartthrust ware="mod_engine_travelstartthrust_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/travelattacktime[@ware='mod_engine_travelattacktime_01_mk1']">
+		<travelattacktime ware="mod_engine_travelattacktime_01_mk1" quality="1" min="0.8" max="0.8"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/travelchargetime[@ware='mod_engine_travelchargetime_01_mk1']">
+		<travelchargetime ware="mod_engine_travelchargetime_01_mk1" quality="1" min="0.8" max="0.8"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/travelreleasetime[@ware='mod_engine_travelreleasetime_01_mk1']">
+		<travelreleasetime ware="mod_engine_travelreleasetime_01_mk1" quality="1" min="0.8" max="0.8"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/rotationthrust[@ware='mod_engine_rotationthrust_01_mk1']">
+		<rotationthrust ware="mod_engine_rotationthrust_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/strafethrust[@ware='mod_engine_strafethrust_01_mk1']">
+		<strafethrust ware="mod_engine_strafethrust_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<!-- LOW: pos - neg: negative properties allow higher positive properties thereby resulting in mods that have effects that are more tangible -->
+	<replace sel="/equipmentmods/engine/forwardthrust[@ware='mod_engine_forwardthrust_02_mk1']">
+		<forwardthrust ware="mod_engine_forwardthrust_02_mk1" quality="1" min="1.45" max="1.45">
+			<bonus chance="1.0" max="2">
+				<boostthrust min="0.75" max="0.75"/>
+				<travelthrust min="0.75" max="0.75"/>
+			</bonus>
+		</forwardthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/boostthrust[@ware='mod_engine_boostthrust_02_mk1']">
+		<boostthrust ware="mod_engine_boostthrust_02_mk1" quality="1" min="1.45" max="1.45">
+			<bonus chance="1.0" max="1">
+				<travelthrust min="0.75" max="0.75"/>
+			</bonus>
+		</boostthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/travelthrust[@ware='mod_engine_travelthrust_02_mk1']">
+		<travelthrust ware="mod_engine_travelthrust_02_mk1" quality="1" min="1.45" max="1.45">
+			<bonus chance="1.0" max="1">
+				<boostthrust min="0.75" max="0.75"/>
+			</bonus>
+		</travelthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/rotationthrust[@ware='mod_engine_rotationthrust_02_mk1']">
+		<rotationthrust ware="mod_engine_rotationthrust_02_mk1" quality="1" min="1.45" max="1.45">
+			<bonus chance="1.0" max="1">
+				<strafethrust min="0.75" max="0.75"/>
+			</bonus>
+		</rotationthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/strafethrust[@ware='mod_engine_strafethrust_02_mk1']">
+		<strafethrust ware="mod_engine_strafethrust_02_mk1" quality="1" min="1.45" max="1.45">
+			<bonus chance="1.0" max="1">
+				<rotationthrust min="0.75" max="0.75"/>
+			</bonus>
+		</strafethrust>
+	</replace>
+
+	<!-- MEDIUM: 1.1 - 1.2
+          forwardthrust min and max reduced to half
+          separate forwardthrust, boostthrust, and travelthrust
+          tend to separate strafethrust and rotation thrust -->
+	<replace sel="/equipmentmods/engine/forwardthrust[@ware='mod_engine_forwardthrust_01_mk2']">
+		<forwardthrust ware="mod_engine_forwardthrust_01_mk2" quality="2" min="1.1" max="1.1">
+			<bonus chance="1.0" max="1">
+				<rotationthrust min="1.2" max="1.2"/>
+				<strafethrust min="1.2" max="1.2"/>
+			</bonus>
+		</forwardthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/boostthrust[@ware='mod_engine_boostthrust_01_mk2']">
+		<boostthrust ware="mod_engine_boostthrust_01_mk2" quality="2" min="1.2" max="1.2">
+			<bonus chance="1.0" max="2">
+				<boostduration min="1.2" max="1.2" weight="3"/>
+				<rotationthrust min="1.2" max="1.2" weight="2"/>
+				<strafethrust min="1.2" max="1.2" weight="2"/>
+			</bonus>
+		</boostthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/travelthrust[@ware='mod_engine_travelthrust_01_mk2']">
+		<travelthrust ware="mod_engine_travelthrust_01_mk2" quality="2" min="1.2" max="1.2">
+			<bonus chance="1.0" max="2">
+				<travelstartthrust min="1.2" max="1.2" weight="2"/>
+				<travelattacktime min="0.8" max="0.8" weight="2"/>
+				<travelchargetime min="0.8" max="0.8" weight="2"/>
+				<travelreleasetime min="0.8" max="0.8" weight="2"/>
+				<rotationthrust min="1.2" max="1.2" weight="1"/>
+				<strafethrust min="1.2" max="1.2" weight="1"/>
+			</bonus>
+		</travelthrust>
+	</replace>
+
+	<!-- MEDIUM: pos - neg: negative properties allow higher positive properties thereby resulting in mods that have effects that are more tangible -->
+	<replace sel="/equipmentmods/engine/forwardthrust[@ware='mod_engine_forwardthrust_02_mk2']">
+		<forwardthrust ware="mod_engine_forwardthrust_02_mk2" quality="2" min="1.25" max="1.25">
+			<bonus chance="1.0" max="2">
+				<boostthrust min="0.9" max="0.95"/>
+				<travelthrust min="0.9" max="0.95"/>
+			</bonus>
+		</forwardthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/boostthrust[@ware='mod_engine_boostthrust_02_mk2']">
+		<boostthrust ware="mod_engine_boostthrust_02_mk2" quality="2" min="1.25" max="1.25">
+			<bonus chance="1.0" max="1">
+				<travelthrust min="0.9" max="0.95"/>
+			</bonus>
+		</boostthrust>
+	</replace>
+
+	<replace sel="/equipmentmods/engine/travelthrust[@ware='mod_engine_travelthrust_02_mk2']">
+		<travelthrust ware="mod_engine_travelthrust_02_mk2" quality="2" min="1.25" max="1.25">
+			<bonus chance="1.0" max="1">
+				<boostthrust min="0.9" max="0.95"/>
+			</bonus>
+		</travelthrust>
+	</replace>
+
+	<!-- HIGH: 1.1 - 1.3
+          forwardthrust min and max reduced to half
+          forwardthrust can be combined with boostthrust or travelthrust -->
+	<!-- fast -->
+	<replace sel="/equipmentmods/engine/forwardthrust[@ware='mod_engine_forwardthrust_01_mk3']">
+		<forwardthrust ware="mod_engine_forwardthrust_01_mk3" quality="3" min="1.3" max="1.3">
+			<bonus chance="1.0" max="4">
+				<boostthrust min="1.5" max="1.5"/>
+				<travelthrust min="1.5" max="1.5"/>
+				<rotationthrust min="1.3" max="1.3"/>
+				<strafethrust min="1.3" max="1.3"/>
+			</bonus>
+		</forwardthrust>
+	</replace>
+
+	<!-- dogfighter -->
+	<replace sel="/equipmentmods/engine/rotationthrust[@ware='mod_engine_rotationthrust_01_mk3']">
+		<rotationthrust ware="mod_engine_rotationthrust_01_mk3" quality="3" min="1.5" max="1.5">
+			<bonus chance="1.0" max="3">
+				<forwardthrust min="1.15" max="1.15"/>
+				<strafethrust min="1.5" max="1.5"/>
+			</bonus>
+		</rotationthrust>
+	</replace>
+
+	<!-- boooooooooosssst -->
+	<replace sel="/equipmentmods/engine/boostthrust[@ware='mod_engine_boostthrust_01_mk3']">
+		<boostthrust ware="mod_engine_boostthrust_01_mk3" quality="3" min="1.3" max="1.3">
+			<bonus chance="1.0" max="5">
+				<forwardthrust min="1.15" max="1.15"/>
+				<boostduration min="1.3" max="1.3"/>
+				<rotationthrust min="1.3" max="1.3"/>
+				<strafethrust min="1.3" max="1.3"/>
+			</bonus>
+		</boostthrust>
+	</replace>
+
+	<!-- extreme travel -->
+	<replace sel="/equipmentmods/engine/travelthrust[@ware='mod_engine_travelthrust_01_mk3']">
+		<travelthrust ware="mod_engine_travelthrust_01_mk3" quality="3" min="1.3" max="1.3">
+			<bonus chance="1.0" max="7">
+				<forwardthrust min="1.15" max="1.15"/>
+				<travelstartthrust min="1.3" max="1.3"/>
+				<travelattacktime min="0.7" max="0.7"/>
+				<travelchargetime min="0.7" max="0.7"/>
+				<travelreleasetime min="0.7" max="0.7"/>
+				<rotationthrust min="1.3" max="1.3"/>
+				<strafethrust min="1.3" max="1.3"/>
+			</bonus>
+		</travelthrust>
+	</replace>
+	
+	<!-- SHIP -->
+	<!-- LOW: 1.05 - 1.2 -->
+	<replace sel="/equipmentmods/ship/mass[@ware='mod_ship_mass_01_mk1']">
+		<mass ware="mod_ship_mass_01_mk1" quality="1" min="0.833" max="0.833"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/drag[@ware='mod_ship_drag_01_mk1']">
+		<drag ware="mod_ship_drag_01_mk1" quality="1" min="0.833" max="0.833"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/maxhull[@ware='mod_ship_maxhull_01_mk1']">
+		<maxhull ware="mod_ship_maxhull_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/radarrange[@ware='mod_ship_radarrange_01_mk1']">
+		<radarrange ware="mod_ship_radarrange_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/countermeasurecapacity[@ware='mod_ship_countermeasurecapacity_01_mk1']">
+		<countermeasurecapacity ware="mod_ship_countermeasurecapacity_01_mk1" quality="1" min="4" max="4"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/deployablecapacity[@ware='mod_ship_deployablecapacity_01_mk1']">
+		<deployablecapacity ware="mod_ship_deployablecapacity_01_mk1" quality="1" min="4" max="4"/>
+	</replace>
+	
+	<replace sel="/equipmentmods/ship/missilecapacity[@ware='mod_ship_missilecapacity_01_mk1']">
+		<missilecapacity ware="mod_ship_missilecapacity_01_mk1" quality="1" min="4" max="4"/>
+	</replace>
+	
+	<replace sel="/equipmentmods/ship/unitcapacity[@ware='mod_ship_unitcapacity_01_mk1']">
+		<unitcapacity ware="mod_ship_unitcapacity_01_mk1" quality="1" min="4" max="4"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/radarcloak[@ware='mod_ship_radarcloak_01_mk1']">
+		<radarcloak ware="mod_ship_radarcloak_01_mk1" quality="1" min="-0.45" max="-0.3">
+			<bonus chance="1.0" max="1">
+				<radarrange min="0.7" max="0.7"/>
+			</bonus>
+		</radarcloak>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/regiondamage[@ware='mod_ship_regiondamage_01_mk1']">
+		<regiondamage ware="mod_ship_regiondamage_01_mk1" quality="1" min="0.6" max="0.6">
+			<bonus chance="1.0" max="1">
+				<maxhull min="0.9" max="0.9"/>
+			</bonus>
+		</regiondamage>
+	</replace>
+
+	<!-- MEDIUM: 1.1 - 1.2
+          separate: mass, drag
+          noisy -->
+	<replace sel="/equipmentmods/ship/mass[@ware='mod_ship_mass_01_mk2']">
+		<mass ware="mod_ship_mass_01_mk2" quality="2" min="0.833" max="0.833">
+			<bonus chance="1.0" max="2">
+				<maxhull min="1.2" max="1.2" weight="1"/>
+				<radarrange min="1.2" max="1.2" weight="1"/>
+				<countermeasurecapacity min="4" max="4" weight="1"/>
+				<deployablecapacity min="4" max="4" weight="1"/>
+				<missilecapacity min="4" max="4" weight="1"/>
+				<unitcapacity min="4" max="4" weight="1"/>
+			</bonus>
+		</mass>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/drag[@ware='mod_ship_drag_01_mk2']">
+		<drag ware="mod_ship_drag_01_mk2" quality="2" min="0.833" max="0.833">
+			<bonus chance="1.0" max="2">
+				<maxhull min="1.2" max="1.2" weight="1"/>
+				<radarrange min="1.2" max="1.2" weight="1"/>
+				<countermeasurecapacity min="4" max="4" weight="1"/>
+				<deployablecapacity min="4" max="4" weight="1"/>
+				<missilecapacity min="4" max="4" weight="1"/>
+				<unitcapacity min="4" max="4" weight="1"/>
+			</bonus>
+		</drag>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/radarcloak[@ware='mod_ship_radarcloak_01_mk2']">
+		<radarcloak ware="mod_ship_radarcloak_01_mk2" quality="2" min="-0.1" max="-0.1"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/regiondamage[@ware='mod_ship_regiondamage_01_mk2']">
+		<regiondamage ware="mod_ship_regiondamage_01_mk2" quality="2" min="0.4" max="0.4"/>
+	</replace>
+
+	<!-- HIGH: 1.1 - 1.3
+          can combine: mass and drag
+          focused -->
+	<!-- speed demon -->
+	<replace sel="/equipmentmods/ship/mass[@ware='mod_ship_mass_01_mk3']">
+		<mass ware="mod_ship_mass_01_mk3" quality="3" min="0.769" max="0.769">
+			<bonus chance="1.0" max="1">
+				<drag min="0.769" max="0.769"/>
+			</bonus>
+		</mass>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/hidecargochance[@ware='mod_ship_hidecargo_01']">
+		<hidecargochance ware="mod_ship_hidecargo_01" quality="3" min="1.0" max="1.0"/>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/radarcloak[@ware='mod_ship_radarcloak_01_mk3']">
+		<radarcloak ware="mod_ship_radarcloak_01_mk3" quality="3" min="-0.4" max="-0.4">
+			<bonus chance="1.0" max="1">
+				<radarrange min="1.2" max="1.2"/>
+			</bonus>
+		</radarcloak>
+	</replace>
+
+	<replace sel="/equipmentmods/ship/regiondamage[@ware='mod_ship_regiondamage_01_mk3']">
+		<regiondamage ware="mod_ship_regiondamage_01_mk3" quality="3" min="1.0" max="1.0">
+			<bonus chance="1.0" max="1">
+				<maxhull min="1.2" max="1.2"/>
+			</bonus>
+		</regiondamage>
+	</replace>
+
+	<!-- SHIELD -->
+	<!-- LOW: 1.05 - 1.2 -->
+	<replace sel="/equipmentmods/shield/capacity[@ware='mod_shield_capacity_01_mk1']">
+		<capacity ware="mod_shield_capacity_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+	<replace sel="/equipmentmods/shield/rechargedelay[@ware='mod_shield_rechargedelay_01_mk1']">
+		<rechargedelay ware="mod_shield_rechargedelay_01_mk1" quality="1" min="0.8" max="0.8"/>
+	</replace>
+	
+	<replace sel="/equipmentmods/shield/rechargerate[@ware='mod_shield_rechargerate_01_mk1']">
+		<rechargerate ware="mod_shield_rechargerate_01_mk1" quality="1" min="1.2" max="1.2"/>
+	</replace>
+
+
+	<!-- MEDIUM: 1.1 - 1.2, combine 2 -->
+	<replace sel="/equipmentmods/shield/capacity[@ware='mod_shield_capacity_01_mk2']">
+		<capacity ware="mod_shield_capacity_01_mk2" quality="2" min="1.2" max="1.2">
+			<bonus chance="1.0" max="1">
+				<rechargedelay min="0.8" max="0.8"/>
+				<rechargerate min="1.2" max="1.2"/>
+			</bonus>
+		</capacity>
+	</replace>
+
+	<replace sel="/equipmentmods/shield/rechargerate[@ware='mod_shield_rechargerate_01_mk2']">
+		<rechargerate ware="mod_shield_rechargerate_01_mk2" quality="2" min="1.2" max="1.2">
+			<bonus chance="1.0" max="1">
+				<rechargedelay min="0.8" max="0.8"/>
+				<capacity min="1.2" max="1.2"/>
+			</bonus>
+		</rechargerate>
+	</replace>
+
+	<!-- HIGH: ostensibly 1.1 - 1.3
+        very focused: 1.3 - 1.7 -->
+	<!-- bastion shields -->
+	<replace sel="/equipmentmods/shield/capacity[@ware='mod_shield_capacity_01_mk3']">
+		<capacity ware="mod_shield_capacity_01_mk3" quality="3" min="1.7" max="1.7"/>
+	</replace>
+
+	<!-- fast-cycling -->
+	<replace sel="/equipmentmods/shield/rechargerate[@ware='mod_shield_rechargerate_01_mk3']">
+		<rechargerate ware="mod_shield_rechargerate_01_mk3" quality="3" min="1.7" max="1.7">
+			<bonus chance="1.0" max="1">
+				<rechargedelay min="0.3" max="0.3"/>
+			</bonus>
+		</rechargerate>
+	</replace>
+
+	<!-- the generalist -->
+	<replace sel="/equipmentmods/shield/capacity[@ware='mod_shield_capacity_02_mk3']">
+		<capacity ware="mod_shield_capacity_02_mk3" quality="3" min="1.3" max="1.3">
+			<bonus chance="1.0" max="2">
+				<rechargerate min="1.3" max="1.3"/>
+				<rechargedelay min="0.7" max="0.7"/>
+			</bonus>
+		</capacity>
+	</replace>
+	
+	<!--
+	<replace sel="/equipmentmods/weapon">
+		<weapon>
+		</weapon>
+	</replace>
+	-->
+	
+	<!--
+	<replace sel="/equipmentmods/engine">
+		<engine>
+
+		</engine>
+	</replace>
+	-->
+	
+	<!--
+	<replace sel="/equipmentmods/ship">
+		<ship>
+
+		</ship>
+	</replace>
+	-->
+	
+	<!--
+	<replace sel="/equipmentmods/shield">
+		<shield>
+		</shield>
+	</replace>
+	-->
+</diff>

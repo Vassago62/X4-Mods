@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<add sel="/wares">
+		<!--Wares-->
+		<ware id="satellite_mk3" name="{414154,20401}" description="{414154,20402}" transport="equipment" volume="1" tags="equipment satellite">
+			<price min="80000" average="92215" max="104045" />
+			<production time="60" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedelectronics" amount="10" />
+					<ware ware="energycells" amount="20" />
+					<ware ware="scanningarrays" amount="10" />
+				</primary>
+			</production>
+			<production time="60" amount="1" method="xenon" name="{20206,601}" tags="noplayerbuild">
+				<primary>
+					<ware ware="energycells" amount="20" />
+					<ware ware="silicon" amount="10" />
+				</primary>
+			</production>
+			<production time="60" amount="1" method="closedloop" name="{20206,1201}">
+				<primary>
+					<ware ware="claytronics" amount="6" />
+					<ware ware="energycells" amount="102" />
+					<ware ware="hullparts" amount="34" />
+				</primary>
+			</production>
+			<component ref="eq_arg_satellite_03_macro" amount="1" />
+			<use threshold="0" />
+		</ware>
+
+		<ware id="resourceprobe_02" name="{414154, 20701}" description="{414154, 20702}" transport="equipment" volume="1" tags="equipment resourceprobe">
+			<price min="25249" average="30175" max="35101" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="10" />
+					<ware ware="hullparts" amount="10" />
+					<ware ware="scanningarrays" amount="10" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="xenon" name="{20206,601}" tags="noplayerbuild">
+				<primary>
+					<ware ware="energycells" amount="10" />
+					<ware ware="silicon" amount="5" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="closedloop" name="{20206,1201}">
+				<primary>
+					<ware ware="claytronics" amount="3" />
+					<ware ware="energycells" amount="51" />
+					<ware ware="hullparts" amount="17" />
+				</primary>
+			</production>
+			<component ref="eq_arg_resourceprobe_02_macro" amount="1" />
+			<use threshold="0" />
+		</ware>
+	</add>
+</diff>

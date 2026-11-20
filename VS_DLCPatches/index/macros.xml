@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<index>
+	<!--WeaponFX-->
+	<entry name="bullet_spl_xl_laser_01_mk1_macro" value="extensions\DLCPatches\assets\fx\weaponfx\macros\bullet_spl_xl_laser_01_mk1_macro" />
+	<entry name="bullet_spl_xl_laser_01_mk1_macro" value="extensions\DLCPatches\assets\fx\weaponfx\macros\bullet_pla_turret_l_laser_01_mk1_macro"/>
+	<entry name="turret_pir_m_battleship_01_gatling_01_mk1_macro" value="extensions\DLCPatches\assets\props\WeaponSystems\heavy\macros\turret_pir_m_battleship_01_gatling_01_mk1_macro" />
+	<entry name="weapon_spl_xl_battleship_01_mk1_macro" value="extensions\DLCPatches\assets\props\weaponsystems\capital\macros\weapon_spl_xl_battleship_01_mk1_macro" />
+</index>

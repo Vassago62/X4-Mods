@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<add sel="/aiscript/attention[@min='visible']/actions/label[@name='move']" pos="after">
+		<resume label="claim"/>
+	</add>
+	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='$target.isoperational']" pos="before">
+		<label name="claim"/>
+	</add>
+	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='this.ship == $target']">
+		<show_help custom="'%1 has been claimed'.[this.ship.knownname]" duration="10s" force="true" position="2" allowclose="true"/>
+	</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/label[@name='move']" pos="after">
+		<resume label="claim"/>
+	</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='$target.isoperational']" pos="before">
+		<label name="claim"/>
+	</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='this.ship == $target']">
+		<do_if value="this.trueowner == faction.player">
+			<show_help custom="'%1 has been claimed'.[this.ship.knownname]" duration="10s" force="true" position="2" allowclose="true"/>
+		</do_if>
+	</add>
+</diff>

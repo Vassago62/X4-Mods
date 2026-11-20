@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<aiscript name="deploysatellitegrid" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+	<order id="DeploySatelliteGrid" name="{414154, 12}" description="{414154, 12}" category="navigation" infinite="true">
+		<params>
+			<param name="destination" type="position" text="{414154, 10006}" comment="Area to deploy Sat Grid. Position">
+				<input_param name="class" value="class.sector"/>
+			</param>
+			<param name="fs_usecore" default="true" type="bool" text="{414154, 5}" comment="Use sector core centre for centre of grid"/>
+			<param name="fs_usesat" default="3" type="number" text="{414154, 6}" comment="Which Satellite to use">
+				<input_param name="min" value="1"/>
+				<input_param name="max" value="3"/>
+				<input_param name="step" value="1"/>
+			</param>
+			<param name="grid_radius" type="length" default="300km" text="{414154, 11}" comment="Radius of grid">
+				<input_param name="min" value="200km"/>
+				<input_param name="max" value="2000km"/>
+				<input_param name="step" value="50km"/>
+			</param>
+			<param name="add_order_tag" text="{414154, 105}" comment="Add Order tag?" type="bool" default="true"/>
+			<param name="debugchance" type="bool" default="0" advanced="true" text="{414154, 10086}" comment="Print debug output">
+				<input_param name="truevalue" value="100"/>
+			</param>
+		</params>
+		<requires>
+			<match shiptype="shiptype.lasertower" negate="true"/>
+		</requires>
+		<location object="$destination.{1}" position="$destination.{1}.coreposition" radius="$grid_radius" condition="@$destination.{1}.isclass.sector"/>
+	</order>
+
+	<interrupts>
+		<handler ref="AttackHandler" />
+		<handler ref="MissileLockHandler" />
+		<handler ref="ScannedHandler" />
+		<handler ref="InspectedHandler"/>
+		<handler ref="TargetInvalidHandler"/>
+		<handler ref="FoundAbandonedHandler"/>
+		<handler ref="FoundLockboxHandler"/>
+		<handler ref="TideHandler"/>
+	</interrupts>
+	<init>
+		<set_value name="$debug_path" exact="'satellite_grid'"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Satellite Grid script initialising...'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<!--<set_order_syncpoint_reached order="this.ship.order"/>-->
+		<set_command_action commandaction="commandaction.standingby"/>
+		
+		<do_if value="$destination.{1}.isclass.sector">
+			<set_value name="$targetsector" exact="$destination.{1}" />
+		</do_if>
+		<do_elseif value="$destination.{1}.isclass.zone">
+		  <do_if value="$destination.{1}.sector">
+			<set_value name="$targetsector" exact="$destination.{1}.sector"/>
+		  </do_if>
+		  <do_else>
+			<debug_text text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+			<set_value name="$abort"/>
+		  </do_else>
+		</do_elseif>
+		<do_else>
+		  <debug_text text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
+		  <debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+		  <set_value name="$abort"/>
+		</do_else>
+		<do_if value="$add_order_tag">
+			<do_if value="not this.$OldName?">
+				<set_value name="this.$OldName" exact="this.ship.knownname"/>
+			</do_if>
+			<set_object_name object="this.ship" name="'zs -' + this.ship.knownname + '\033#FFA2560B# [' + $targetsector.knownname + ']\033X'"/>
+		</do_if>
+		
+		<set_value name="$inittime" exact="player.age"/>
+		
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script initialised. default order: %s'.[player.age, this.ship.knownname, this.ship.defaultorder.name]" output="false" append="true"/>
+	</init>
+
+	
+<attention min="unknown">
+	<actions>
+		<label name="start"/>
+		
+		<run_script name="'deploysatellitegrid_script'">
+			<param name = "destination" value="[$Sectors.{$Counter}, $Sectors.{$Counter}.coreposition]"/>
+			<param name="fs_usecore" value="$fs_usecore"/>
+			<param name="fs_usesat" value="$fs_usesat"/>
+			<param name="grid_radius" value="$grid_radius"/>
+			<param name="debugchance" value="$debugchance"/>
+		</run_script>
+		
+		<!-- Player notification -->
+		<set_value name="$speakline" exact="10304" comment="Awaiting orders."/>
+		<run_script name="'player.interaction'">
+			<param name="Line" value="$speakline"/>
+			<param name="MaxQueueDelay" value="10s"/>
+			<param name="caption" value="'%s (%s)'.[this.assignedcontrolled.knownname, this.assignedcontrolled.idcode]"/>
+			<param name="interactive" value="false"/>
+			<param name="debugchance" value="$debugchance"/>
+		</run_script>
+		<remove_value name="$speakline"/>
+		<wait min="1h" max ="2h"/>
+		
+		<resume label="start"/>
+		
+		<do_if value="this.assignedcontrolled.order and (this.assignedcontrolled.order == this.assignedcontrolled.defaultorder)">
+			<!-- defaultorder is no longer valid or was allowed to finish. should get a new default order. -->
+			<cancel_order order="this.assignedcontrolled.defaultorder"/>
+			<debug_text text="'defaultorder is no longer valid or was allowed to finish. getting a new default order.'" chance="$debugchance"/>
+		</do_if>
+		
+	</actions>
+</attention>
+<on_abort>
+	<debug_to_file directory="'satellite_grid'" name="'debug'" text="'%s: %s Satellite Grid script aborted'.[player.age, this.ship.knownname]" output="false" append="true"/>
+	<do_if value="$add_order_tag and this.$OldName?">
+		<set_object_name object="this.ship" name="this.$OldName"/>
+		<remove_value name="this.$OldName"/>
+	</do_if>
+</on_abort>
+</aiscript>

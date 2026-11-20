@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Setup_Cheats" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+
+		<cue name="Achievements_Fix">
+			<conditions>
+				<event_cue_signalled cue="md.Setup.Start"/>
+			</conditions>
+			<actions>
+				<!--ACHIEVEMENTS FIX-->
+				<set_value name="stat.adsigns_destroyed" operation="add" exact="20"/>
+				<set_value name="stat.passenger_missions_completed" operation="add" exact="20"/>
+				<unlock_achievement name="WAR_MISSIONS" />
+				<unlock_achievement name=""/>
+			</actions>
+		</cue>
+
+
+	</cues>
+</mdscript>

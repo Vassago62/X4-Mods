@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<add sel="//basket[@id='all_container']/wares">
+		<ware ware="ice" />
+		<ware ware="nividium" />
+		<ware ware="ore" />
+		<ware ware="silicon" />
+		<ware ware="helium" />
+		<ware ware="hydrogen" />
+		<ware ware="methane" />
+	</add>
+</diff>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<add sel="//groups">
+		<!-- Military / Combat -->
+		<group name="spl_battleship_xl">
+			<select macro="ship_spl_xl_battleship_01_a_macro"/>
+		</group>
+
+		<!-- Transporters -->
+		<!--<group name="pla_trader_container_l">
+			<select macro="ship_pla_l_research_01_a_macro"/>
+		</group>
+		<group name="pla_trader_container_m">
+			<select macro="ship_pla_m_trans_container_01_a_macro"/>
+		</group>-->
+
+		<!-- Miners -->
+		<!--<group name="pla_miner_solid_l">
+			<select macro="ship_pla_l_miner_solid_01_a_macro"/>
+		</group>
+		<group name="pla_miner_liquid_l">
+			<select macro="ship_pla_l_miner_liquid_01_a_macro"/>
+		</group>
+		<group name="pla_miner_solid_m">
+			<select macro="ship_pla_m_miner_solid_01_a_macro"/>
+		</group>
+		<group name="pla_miner_liquid_m">
+			<select macro="ship_pla_m_miner_liquid_01_a_macro"/>
+		</group>-->
+
+		<!-- Military / Combat -->
+		<!--<group name="pla_destroyer_xl">
+			<select macro="ship_pla_xl_destroyer_01_a_macro"/>
+		</group>
+		<group name="pla_carrier_xl">
+			<select macro="ship_pla_xl_carrier_01_a_macro"/>
+		</group>
+		<group name="pla_destroyer_l">
+			<select macro="ship_pla_l_destroyer_01_a_macro"/>
+		</group>
+		<group name="pla_frigate_m">
+			<select macro="ship_pla_m_frigate_01_a_macro"/>
+		</group>
+		<group name="pla_fighter_s">
+			<select macro="ship_pla_s_fighter_02_a_macro" weight="10"/>
+			<select macro="ship_pla_s_fighter_01_a_macro" weight="90"/>
+		</group>
+		<group name="pla_fighter_heavy_s">
+			<select macro="ship_pla_s_fighter_02_a_macro"/>
+		</group>
+		<group name="pla_fighter_light_s">
+			<select macro="ship_pla_s_fighter_01_a_macro"/>
+		</group>
+		<group name="pla_scout_s">
+			<select macro="ship_pla_s_scout_01_a_macro"/>
+		</group>-->
+	</add>
+	
+	<add sel="//group[@name='spl_military_m']">
+		<select macro="ship_spl_m_bomber_01_a_macro"/>
+	</add>
+	<add sel="//group[@name='spl_corvette_m']">
+		<select macro="ship_spl_m_bomber_01_a_macro"/>
+	</add>
+	<add sel="//group[@name='frf_military_m']">
+		<select macro="ship_spl_m_bomber_01_a_macro"/>
+	</add>
+	<add sel="//group[@name='frf_corvette_m']">
+		<select macro="ship_spl_m_bomber_01_a_macro"/>
+	</add>
+	<add sel="//group[@name='cub_military_m']">
+		<select macro="ship_spl_m_bomber_01_a_macro"/>
+	</add>
+	<add sel="//group[@name='cub_corvette_m']">
+		<select macro="ship_spl_m_bomber_01_a_macro"/>
+	</add>
+</diff>

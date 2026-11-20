@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<index>
+	<!--Engines-->
+	<entry name="engine_pla_m_combat_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_m_combat_01_mk1_macro" />
+	<entry name="engine_pla_m_travel_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_m_travel_01_mk1_macro" />
+	<entry name="engine_pla_s_combat_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_s_combat_01_mk1_macro" />
+	<entry name="engine_pla_s_combat_01_mk2_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_s_combat_01_mk2_macro" />
+	<entry name="engine_pla_l_allround_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_l_allround_01_mk1_macro" />
+	<entry name="engine_pla_l_allround_01_mk2_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_l_allround_01_mk2_macro" />
+	<entry name="engine_pla_xl_allround_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_xl_allround_01_mk1_macro" />
+	<entry name="engine_pla_m_yacht_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_m_yacht_01_mk1_macro" />
+	
+	<!--SurfaceElements-->
+	<entry name="shield_pla_l_standard_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk1_macro" />
+	<entry name="shield_pla_l_standard_01_mk2_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk2_macro" />
+	<entry name="shield_pla_l_standard_01_mk3_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk3_macro" />
+	<entry name="shield_pla_m_standard_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk1_macro" />
+	<entry name="shield_pla_m_standard_01_mk2_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk2_macro" />
+	<entry name="shield_pla_m_standard_02_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk1_macro" />
+	<entry name="shield_pla_m_standard_02_mk2_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk2_macro" />
+	<entry name="shield_pla_s_standard_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk1_macro" />
+	<entry name="shield_pla_s_standard_01_mk2_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk2_macro" />
+	<entry name="shield_pla_s_standard_01_mk3_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk3_macro" />
+	<entry name="shield_pla_xl_standard_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_xl_standard_01_mk1_macro" />
+	<entry name="shield_pla_m_yacht_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_yacht_01_mk1_macro" />
+
+	<!--Weapons-->
+	<entry name="weapon_pla_m_mining_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\mining\macros\weapon_pla_m_mining_01_mk1_macro" />
+	
+	<entry name="weapon_pla_m_laser_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\weapon_pla_m_laser_01_mk1_macro" />
+	<entry name="weapon_pla_s_laser_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\weapon_pla_s_laser_01_mk1_macro" />
+	<entry name="turret_pla_m_yacht_02_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\turret_pla_m_yacht_02_mk1_macro" />
+	<entry name="turret_pla_m_yacht_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\turret_pla_m_yacht_01_mk1_macro" />
+	<entry name="turret_pla_l_laser_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\turret_pla_l_laser_01_mk1_macro" />
+	<entry name="turret_pla_m_beam_02_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\turret_pla_m_beam_02_mk1_macro" />
+	<entry name="turret_pla_m_laser_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\turret_pla_m_laser_01_mk1_macro" />
+	<entry name="turret_pla_m_laser_02_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\standard\macros\turret_pla_m_laser_02_mk1_macro" />
+
+	<!--Structures-->
+	<entry name="buildmodule_pla_equip_m_dockarea_01_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_equip_m_dockarea_01_macro" />
+	<entry name="buildmodule_pla_equip_l_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_equip_l_macro" />
+	<entry name="buildmodule_pla_equip_xl_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_equip_xl_macro" />
+	<entry name="buildmodule_pla_ships_m_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_ships_m_macro" />
+	<entry name="buildmodule_pla_ships_l_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_ships_l_macro" />
+	<entry name="buildmodule_pla_ships_xl_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_ships_xl_macro" />
+
+	<!--Units-->
+	<entry name="ship_pla_s_fighter_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_s\macros\ship_pla_s_fighter_01_a_macro" />
+	<entry name="ship_pla_s_fighter_02_a_macro" value="extensions\PlayerShipyard\assets\units\size_s\macros\ship_pla_s_fighter_02_a_macro" />
+	<entry name="ship_pla_s_scout_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_s\macros\ship_pla_s_scout_01_a_macro" />
+
+	<entry name="ship_pla_m_frigate_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\ship_pla_m_frigate_01_a_macro" />
+	<entry name="ship_pla_m_miner_liquid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\ship_pla_m_miner_liquid_01_a_macro" />
+	<entry name="ship_pla_m_miner_solid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\ship_pla_m_miner_solid_01_a_macro" />
+	<entry name="ship_pla_m_trans_container_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\ship_pla_m_trans_container_01_a_macro" />
+	<entry name="storage_pla_m_frigate_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\storage_pla_m_frigate_01_a_macro" />
+	<entry name="storage_pla_m_miner_liquid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\storage_pla_m_miner_liquid_01_a_macro" />
+	<entry name="storage_pla_m_miner_solid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\storage_pla_m_miner_solid_01_a_macro" />
+	<entry name="storage_pla_m_trans_container_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\storage_pla_m_trans_container_01_a_macro" />
+
+	<entry name="ship_pla_l_miner_liquid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_l_miner_liquid_01_a_macro" />
+	<entry name="ship_pla_l_miner_solid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_l_miner_solid_01_a_macro" />
+	<entry name="ship_pla_l_research_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_l_research_01_a_macro" />
+	<entry name="ship_pla_l_destroyer_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_l_destroyer_01_a_macro" />
+	<entry name="storage_pla_l_miner_liquid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\storage_pla_l_miner_liquid_01_a_macro" />
+	<entry name="storage_pla_l_miner_solid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\storage_pla_l_miner_solid_01_a_macro" />
+	<entry name="storage_pla_l_trans_container_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\storage_pla_l_trans_container_01_a_macro" />
+	<entry name="storage_pla_l_destroyer_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\storage_pla_l_destroyer_01_a_macro" />
+	
+	<entry name="storage_xen_xl_carrier_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\storage_xen_xl_carrier_01_a_macro" />
+	<entry name="storage_xen_xl_carrier_02_a_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\storage_xen_xl_carrier_02_a_macro" />
+	<entry name="storage_xen_xl_destroyer_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\storage_xen_xl_destroyer_01_a_macro" />
+	<entry name="ship_pla_xl_carrier_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_xl_carrier_01_a_macro" />
+	<entry name="ship_pla_xl_carrier_02_a_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_xl_carrier_02_a_macro" />
+	<entry name="ship_pla_xl_destroyer_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_xl_destroyer_01_a_macro" />
+	
+</index>

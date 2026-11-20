@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE icons SYSTEM "../../_X4Unpacked/libraries/icons.dtd" >
+<icons>
+	<icon name="module_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\stationmodules\*.tga" height="256" width="256"></icon>
+	<icon name="ship_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\ships\*.tga" height="256" width="256"></icon>
+	<icon name="upgrade_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\upgrades\*.tga" height="256" width="256"></icon>
+
+	<icon name="race_player" texture="extensions\PlayerShipyard\assets\fx\gui\textures\races\race_player.tga" height="512" width="512"></icon>
+</icons>

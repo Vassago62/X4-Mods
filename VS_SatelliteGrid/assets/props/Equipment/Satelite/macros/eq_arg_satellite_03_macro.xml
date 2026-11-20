@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+  <macro name="eq_arg_satellite_03_macro" class="satellite">
+    <component ref="eq_arg_satellite_01" />
+    <properties>
+      <identification name="{414154,20401}" description="{414154,20402}" deployable="1" icon="mapob_satellite_03" />
+      <explosioneffect strength="500" />
+      <radar range="200000" />
+      <hull max="300" />
+    </properties>
+  </macro>
+</macros>

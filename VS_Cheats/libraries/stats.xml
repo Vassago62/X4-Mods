@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//stat[@id='anomalies_traversed']/@secret">false</replace>
+	<replace sel="//stat[@id='anomalies_discovered']/@secret">false</replace>
+	<replace sel="//stat[@id='drops_collected']/@secret">false</replace>
+	<replace sel="//stat[@id='illegal_drops_collected']/@secret">false</replace>
+	<replace sel="//stat[@id='lockboxes_opened']/@secret">false</replace>
+	<replace sel="//stat[@id='boarding_attempts']/@secret">false</replace>
+	<replace sel="//stat[@id='ships_boarded']/@secret">false</replace>
+	<replace sel="//stat[@id='escort_missions_completed']/@secret">false</replace>
+	<replace sel="//stat[@id='passenger_missions_completed']/@secret">false</replace>
+</diff>

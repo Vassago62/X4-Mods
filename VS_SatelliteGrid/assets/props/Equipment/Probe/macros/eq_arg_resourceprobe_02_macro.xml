@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<macros>
+	<macro name="eq_arg_resourceprobe_02_macro" class="resourceprobe">
+		<component ref="eq_arg_resourceprobe_01" />
+		<properties>
+			<identification name="{414154, 20701}" description="{414154, 20702}" deployable="1" unique="0" icon="mapob_resourceprobe_02" />
+			<hull max="200" />
+			<resourceprobe range="10"/>
+		</properties>
+	</macro>
+</macros>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--<replace sel="/aiscript/attention/actions/do_if[@value='$order.exists']/do_if[@value='not $order.requiredskill or (this.combinedskill ge $order.requiredskill)']/do_elseif[@value='($order.id == TradeRoutine) or ($order.id == TradeRoutine_Basic) or ($order.id == TradeRoutine_Advanced)']/do_if[@value='this.assignedcontrolled.waretransport == $commander.waretransport']">
+		<set_value name="$added"/>
+		<run_script name="$scriptname">
+			<param name="warebasket" value="$order.$warebasket"/>
+			<param name="range" value="$order.$range"/>
+			<param name="minbuy" value="$order.$minbuy"/>
+			<param name="maxbuy" value="$order.$maxbuy"/>
+			<param name="minsell" value="$order.$minsell"/>
+			<param name="maxsell" value="$order.$maxsell"/>
+			<param name="tradeforbuildstorage" value="$order.$tradeforbuildstorage"/>
+			<param name="usecover" value="$order.$usecover"/>
+			--><!--<param name="duration" value="$duration"/>--><!--
+			--><!--<param name="debugchance" value="$debugchance"/>
+                <param name="debugchance2" value="$debugchance"/>--><!--
+		</run_script>
+	</replace>-->
+
+	<add sel="/aiscript/attention/actions/do_if[@value='$order.exists']/do_if[@value='not $order.requiredskill or (this.combinedskill ge $order.requiredskill)']">
+		<do_elseif value="$order.id == 'TradeRoutine_Expert'">
+			<do_if value="this.assignedcontrolled.waretransport == $commander.waretransport">
+				<set_value name="$added"/>
+				<run_script name="$scriptname">
+					<param name="warebasket" value="$order.$warebasket"/>
+					<param name="range" value="$order.$range"/>
+					<param name="minbuy" value="$order.$minbuy"/>
+					<param name="maxbuy" value="$order.$maxbuy"/>
+					<param name="minsell" value="$order.$minsell"/>
+					<param name="maxsell" value="$order.$maxsell"/>
+					<param name="tradeforbuildstorage" value="$order.$tradeforbuildstorage"/>
+					<param name="usecover" value="$order.$usecover"/>
+					<!--<param name="duration" value="$duration"/>-->
+					<!--<param name="debugchance" value="$debugchance"/>
+                <param name="debugchance2" value="$debugchance"/>-->
+				</run_script>
+			</do_if>
+		</do_elseif>
+	</add>
+</diff>

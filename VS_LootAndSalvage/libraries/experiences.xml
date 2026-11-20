@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+<add sel="/experiences">
+	<experience id="lockboxcollector">
+		<skill ref="piloting">
+			<individual base="1.0" falloff="0.43" limit="15"/>
+		</skill>
+		<skill ref="morale">
+			<individual base="1.0" falloff="0.43" limit="15"/>
+		</skill>
+	</experience>
+	<experience id="pilot_scared">
+		<skill ref="morale">
+			<individual base="-0.5" falloff="0.9" limit="15"/>
+		</skill>
+	</experience>
+</add>
+</diff>

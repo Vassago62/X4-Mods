@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language>
+	<page id="414155" voice="no">
+		<t id="1">..: Lockbox Collector :..</t>
+		<t id="2">\033C%1\033X has opened the locks on a nearby crate and its content was spawned.</t>
+		<t id="3">\033C%1\033X is opening a lockbox.</t>
+		<t id="4">%1 has finished exploring %2</t>
+		<t id="5">Follow the player</t>
+		<t id="6">\033#FFed5f55#[VASS]\033X Lockbox Collector</t>
+		<t id="100">\033#FFed5f55#[VASS]\033X Abandoned Ship Explorer</t>
+		<t id="101">Unable to reach destination</t>
+		<t id="102">Show Messages?</t>
+		<t id="103">Anchor Space</t>
+		<t id="104">Time to wait before retrying</t>
+		<t id="105">Add Order tag?</t>
+		<t id="106">Use Global Blacklist?</t>
+		<t id="197">\033#B600CCCC#</t>
+		<t id="198">\033#FF00CC66#</t>
+		<t id="199">\033X</t>
+		<t id="10006">Sector to work in.</t>
+		<t id="10086">Print debug output</t>
+	</page>
+</language>

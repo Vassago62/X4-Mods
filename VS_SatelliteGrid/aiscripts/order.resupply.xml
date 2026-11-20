@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aiscript name="order.resupply" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+	<order id="OrderResupply" name="OrderResupply" category="internal">
+		<params>
+			<param name="ware_macro" text="WareMacro" type="macro" default="macro.eq_arg_satellite_01_macro"/>
+			<param name="restock_amount" text="RestockAmount" type="number" default="10"/>
+			<param name="debugchance" type="bool" default="0" advanced="true" text="{414154, 10086}" comment="Print debug output">
+				<input_param name="truevalue" value="100"/>
+			</param>
+		</params>
+		<requires>
+			<match shiptype="shiptype.lasertower" negate="true"/>
+		</requires>
+	</order>
+
+	<interrupts>
+		<handler ref="AttackHandler" />
+		<handler ref="MissileLockHandler" />
+		<handler ref="ScannedHandler" />
+		<handler ref="InspectedHandler"/>
+		<handler ref="TargetInvalidHandler"/>
+		<handler ref="FoundAbandonedHandler"/>
+		<handler ref="FoundLockboxHandler"/>
+		<handler ref="TideHandler"/>
+	</interrupts>
+
+	<init>
+		<set_value name="$debug_path" exact="'satellite_grid'"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Resupply Script initialising...'.[player.age, this.ship.knownname]" output="false" append="true"/>
+
+		<set_value name="$ship" exact="this.ship"/>
+
+	</init>
+
+	<attention min="unknown">
+		<actions>
+			<label name="start"/>
+
+			<set_value name="$result" exact="'Done'"/>
+
+			<set_command command="command.resupply"/>
+			<set_command_action commandaction="commandaction.calculating"/>
+
+			<wait min="1000ms" max="2000ms" profile="bell"/>
+			
+			<!-- SET RESTOCK AMOUNT -->
+			<set_value name="$restock_amount" exact="if $restock_amount gt $ship.ammostorage.{$ware_macro.ware}.free then $ship.ammostorage.{$ware_macro.ware}.free else $restock_amount"/>
+			<set_value name="$ResupplyAmmoTable" exact="table[]"/>
+			<set_value name="$ResupplyAmmoTable.{$ware_macro}" exact="$restock_amount"/>
+
+			<!-- GET SUPPLY STATIONS -->
+			<create_list name="$resupply_stations"/>
+			<find_station name="$resupply_stations" canequipclass="$ship.class" space="player.galaxy" multiple="true">
+				<match checkoperational="true"/>
+				<match mayattack="$ship" negate="true"/>
+				<match knownto="$ship.owner"/>
+				<match_relation_to object="$ship" relation="enemy" comparison="not"/>
+			</find_station>
+			
+			<!-- FIND NEAREST SUPPLY STATION -->
+			<do_if value="$resupply_stations.count gt 0">
+				<do_if value="$resupply_stations.count gt 1">
+					<sort_list list="$resupply_stations" sortbyvalue="$ship.distanceto.{loop.element}" sortdescending="false"/>
+				</do_if>
+				<set_value name="$station" exact="$resupply_stations.{1}"/>
+			</do_if>
+			<do_else>
+				<set_value name="$result" exact="'ErrorNoStations'"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s - No stations found where we can resupply'.[player.age, $ship.knownname]" output="false" append="true"/>
+				<resume label="finish"/>
+			</do_else>
+			
+			<remove_value name="$resupply_stations"/>
+			
+			<!-- MOVE TO DOCK -->
+			<run_script name="'order.dock'" result="$docksuccess" >
+				<param name="destination" value="$station"/>
+				<param name="building" value="true"/>
+				<param name="dockfollowers" value="$station.isclass.station"/>
+				<param name="callerid" value="$ship.order"/>
+				<param name="debugchance" value="$debugchance"/>
+			</run_script>
+			
+			<wait exact="1ms"/>
+			
+			<do_if value="not $docksuccess">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s - Failed to dock'.[player.age, $ship.knownname]" output="false" append="true"/>
+				<set_value name="$result" exact="'ErrorNoDock'"/>
+				<resume label="finish"/>
+			</do_if>
+			
+			<remove_value name="$docksuccess"/>
+			
+			<!-- CHECK COST AGAINST PLAYER BALANCE -->
+			<set_value name="$cost" exact="0Cr"/>
+			<set_value name="$cost" operation="add" exact="$station.buyprice.{$ware_macro.ware} * $restock_amount"/>
+			
+			<do_if value="player.money gt $cost">
+				<add_build_to_modify_ship buildobject="$ship" object="$station" ammo="$ResupplyAmmoTable" price="$cost"/>
+				<!--<transfer_money from="$ship.owner" to="$station" amount="$cost"/>-->
+				<write_to_logbook title="'MoneyTransfer'" text="'%s bought %s %s for %s Cr'.[$ship.knownname, $restock_amount, $ware_macro.name, $cost.formatted.default]" category="upkeep" money="-($cost)" object="$ship" interaction="showonmap"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s - Bought %s %s for %s Cr'.[player.age, $ship.knownname, $ware_macro.name, $restock_amount, $cost]" output="false" append="true"/>
+			</do_if>
+			<do_else>
+				<set_value name="$result" exact="'ErrorNoMoney'"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s - Not enough money for resupply'.[player.age, $ship.knownname]" output="false" append="true"/>
+				<resume label="finish"/>
+			</do_else>
+			<remove_value name="$ResupplyAmmoTable"/>
+			
+			<!-- FINISH -->
+			<label name="finish"/>
+
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s - Resupply order finished'.[player.age, this.ship.knownname]" output="false" append="true"/>
+
+			<return value="$result"/>
+
+		</actions>
+	</attention>
+
+	<on_abort>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s - Order.Resupply script aborted'.[player.age, this.ship.knownname]" output="false" append="true"/>
+	</on_abort>
+</aiscript>

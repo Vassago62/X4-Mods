@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//cue[@name='DefaultComm']//actions//do_if[@value='typeof event.object == datatype.component']">
+		<do_if value="typeof event.object == datatype.component">
+			<debug_text text="'%1: %2, actor=%3, %4'.[event.name, event.param, event.object, event.object.knownname]" />
+			<debug_to_file directory="'satellite_grid'" name="'conversations'" text="'%1: %2, actor=%3, %4'.[event.name, event.param, event.object, event.object.knownname]" output="false" append="true"/>
+			
+			<set_value name="$locobject" exact="event.object.controlled"/>
+			<set_value name="$npctemplate" exact="null"/>
+			<set_value name="$surrenderoption" exact="player.occupiedship and not event.object.isplayerowned and event.object == @event.object.assignedcontrolled.pilot and event.object.attention ge attention.visible" comment="Both player and NPC have to be piloting" />
+			<!-- MAINTENANCE: keep synced with surrender conditions in md.Notifications.PlayerOwnedShipAttacks -->
+			<!--<set_value name="$maysurrender" exact="$locobject and $locobject.iscapturable and $locobject.isclass.[class.ship_s, class.ship_m] and ((not $locobject.maxshield) or ($locobject.shieldpercentage lt 20)) and ($locobject.hullpercentage lt 75) and @event.object.$nextcapturechance lt player.age"/>-->
+			<set_value name="$maysurrender" exact="$locobject and $locobject.iscapturable and ((not $locobject.maxshield) or ($locobject.shieldpercentage lt 20)) and ($locobject.hullpercentage lt 75) and @event.object.$nextcapturechance lt player.age"/>
+
+			<debug_text text="'has surrender option: %s.\nmay surrender: %s.\nobject: %s\ncapturable: %s\nsize class: %s\nmaxshield: %s\nshield percentage: %s (threshold: 20)\nhull percentage: %s (threshold: 75)\nnext capture time: %s, current time: %s'.[$surrenderoption, $maysurrender, $locobject, @$locobject.iscapturable, @$locobject.class, @$locobject.maxshield, @$locobject.shieldpercentage, @$locobject.hullpercentage, @event.object.$nextcapturechance, player.age]" chance="0"/>
+			<debug_to_file directory="'satellite_grid'" name="'conversations'" text="'has surrender option: %s.\nmay surrender: %s.\nobject: %s\ncapturable: %s\nsize class: %s\nmaxshield: %s\nshield percentage: %s (threshold: 20)\nhull percentage: %s (threshold: 75)\nnext capture time: %s, current time: %s'.[$surrenderoption, $maysurrender, $locobject, @$locobject.iscapturable, @$locobject.class, @$locobject.maxshield, @$locobject.shieldpercentage, @$locobject.hullpercentage, @event.object.$nextcapturechance, player.age]" output="false" append="true"/>
+		</do_if>
+	</replace>
+
+	<!--
+	<replace sel="//cue[@name='DefaultComm']//do_if[@value='not ($surrenderoption and $maysurrender) and (if $npctemplate then $locobject.hasrelation.enemy.{faction.player} else event.object.hasrelation.enemy.{faction.player})']">
+		<do_if value="not ($surrenderoption and $maysurrender)">
+			<add_npc_line line="2004" comment="(Greeting - rejected)" />
+		</do_if>
+	</replace>
+	-->
+</diff>

@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='weapon_gen_m_yacht_01_mk1']/connections/connection[@name='con_weapon01']/@tags">component medium standard weapon</replace>
+</diff>

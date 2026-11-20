@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<mdscript name="CreateTradeFleet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+
+		<cue name="CreateTradeFleet_Cue" instantiate="true" checkinterval="10s">
+			<actions>
+
+				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+				<set_value name="$debug_path" exact="'CreateTradeFleet'"/>
+				<set_value name="$DebugFileName" exact="'debug'"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - CreateTradeFleet Started'.[player.age]" append="false"/>
+
+				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+				<create_list name="$_FoundShips"/>
+				<find_ship name="$_FoundShips" space="player.galaxy" owner="faction.player" multiple="true" >
+					<match checkoperational="true"/>
+					<match class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]"/>
+				</find_ship>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Found %2 ships'.[player.age, $_FoundShips.count]" append="true"/>
+
+				<do_if value="$_FoundShips.count gt 0">
+					<do_for_each name="$_FoundShip" in="$_FoundShips" reverse="true">
+						<do_if value="$_FoundShip.subordinates.count le 0 or (@$_FoundShip.defaultorder.id != 'TradeRoutine_Basic' and @$_FoundShip.defaultorder.id != 'TradeRoutine_Advanced' and @$_FoundShip.defaultorder.id != 'TradeRoutine_Expert')">
+							<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Subordinates %2, Fleet name %3, Default Order %4'.[player.age, $_FoundShip.subordinates.count, $_FoundShip.fleet.name, $_FoundShip.defaultorder.id]" append="true"/>
+							<remove_from_list name="$_FoundShips" list="[$_FoundShip]"/>
+						</do_if>
+					</do_for_each>
+				</do_if>
+
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Filtered to %2 lead ships'.[player.age, $_FoundShips.count]" append="true"/>
+
+				<do_for_each name="$_FoundShip" in="$_FoundShips">
+					<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 has %3 subordinates'.[player.age, $_FoundShip.name, $_FoundShip.subordinates.count]" append="true"/>
+
+					<set_value name="$_FleetName" exact="'\033#FF03A1FC#TradeRoutine ~ Sector %1 ['.[$_FoundShip.defaultorder.$range.knownname]"/>
+					<do_if value="@$_FoundShip.defaultorder.$warebasket.count gt 0">
+						<do_for_each name="$_Ware" in="$_FoundShip.defaultorder.$warebasket" counter="$_it">
+							<do_if value="$_it gt 4">
+								<set_value name="$_FleetName" operation="add" exact="', ...'"/>
+								<break/>
+							</do_if>
+							<do_if value="$_it gt 1">
+								<set_value name="$_FleetName" operation="add" exact="', '"/>
+							</do_if>
+							<set_value name="$_FleetName" operation="add" exact="$_Ware"/>
+						</do_for_each>
+						<set_value name="$_FleetName" operation="add" exact="']'"/>
+					</do_if>
+					<do_else>
+						<set_value name="$_FleetName" exact="'\033#FF03A1FC#TradeRoutine ~ Sector %1 [%2]'.[$_FoundShip.defaultorder.$range.knownname, $_FoundShip.defaultorder.$warebasket]"/>
+					</do_else>
+					<do_if value="$_FoundShip.fleet.name != $_FleetName">
+						<set_object_fleet_name object="$_FoundShip" name="$_FleetName"/>
+						<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Fleet name updated'.[player.age]" append="true"/>
+					</do_if>
+				</do_for_each>
+
+				<remove_value name="$_FoundShips"/>
+
+			</actions>
+		</cue>
+
+	</cues>
+</mdscript>

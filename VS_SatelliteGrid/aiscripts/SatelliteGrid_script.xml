@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<aiscript name="deploysatellitegrid_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+	<order id="DeploySatelliteGridScript" name="{414154, 12}" description="{414154, 12}" category="internal" infinite="false">
+		<params>
+			<param name="destination" type="position" text="{414154, 10006}" comment="Area to deploy Sat Grid. Position">
+				<input_param name="class" value="class.sector"/>
+			</param>
+			<param name="fs_usecore" default="true" type="bool" text="{414154, 5}" comment="Use sector core centre for centre of grid"/>
+			<param name="fs_usesat" default="3" type="number" text="{414154, 6}" comment="Which Satellite to use">
+				<input_param name="min" value="1"/>
+				<input_param name="max" value="3"/>
+				<input_param name="step" value="1"/>
+			</param>
+			<param name="grid_radius" type="length" default="300km" text="{414154, 11}" comment="Radius of grid">
+				<input_param name="min" value="200km"/>
+				<input_param name="max" value="2000km"/>
+				<input_param name="step" value="50km"/>
+			</param>
+			<param name="use_cheat" default="false" type="bool" advanced="true" text="{414154, 17}" comment="use cheat"/>
+			<param name="debugchance" type="bool" default="0" advanced="true" text="{414154, 10086}" comment="Print debug output">
+				<input_param name="truevalue" value="100"/>
+			</param>
+		</params>
+		<requires>
+			<match shiptype="shiptype.lasertower" negate="true"/>
+		</requires>
+		<location object="$destination.{1}" position="$destination.{1}.coreposition" radius="$grid_radius" condition="@$destination.{1}.isclass.sector"/>
+	</order>
+
+	<interrupts>
+		<handler ref="AttackHandler" />
+		<handler ref="MissileLockHandler" />
+		<handler ref="ScannedHandler" />
+		<handler ref="InspectedHandler"/>
+		<handler ref="TargetInvalidHandler"/>
+		<handler ref="FoundAbandonedHandler"/>
+		<handler ref="FoundLockboxHandler"/>
+		<handler ref="TideHandler"/>
+	</interrupts>
+	<init>
+		<set_value name="$debug_path" exact="'satellite_grid'"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Satellite Grid script initialising...'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<!--<set_order_syncpoint_reached order="this.ship.order"/>-->
+		<set_command_action commandaction="commandaction.standingby"/>
+
+		<do_if value="$destination.{1}.isclass.sector">
+			<set_value name="$targetsector" exact="$destination.{1}" />
+		</do_if>
+		<do_elseif value="$destination.{1}.isclass.zone">
+			<do_if value="$destination.{1}.sector">
+				<set_value name="$targetsector" exact="$destination.{1}.sector"/>
+			</do_if>
+			<do_else>
+				<debug_text text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+				<set_value name="$abort"/>
+			</do_else>
+		</do_elseif>
+		<do_else>
+			<debug_text text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+			<set_value name="$abort"/>
+		</do_else>
+		<set_value name="$inittime" exact="player.age"/>
+
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script initialised. default order: %s'.[player.age, this.ship.knownname, this.ship.defaultorder.name]" output="false" append="true"/>
+	</init>
+
+
+	<attention min="unknown">
+		<actions>
+			<!-- START ******************************************************************************* -->
+			<label name="start"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Satellite Grid script started'.[player.age, this.ship.knownname]" output="false" append="true"/>
+
+			<do_if value="$abort?">
+				<resume label="finish"/>
+			</do_if>
+
+			<set_command command="command.explore"/>
+			<set_command_action commandaction="commandaction.flying"/>
+
+			<write_to_logbook category="general" title="{414154, 1}" text="{414154, 2}.[this.ship.name, $targetsector.knownname]" object="this.ship" interaction="showonmap"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s exploring %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true"/>
+
+			<!-- INIT SATELLITE MACROS -->
+			<do_if value="$fs_usesat==1">
+				<set_value name ="$deployable_macro" exact ="macro.eq_arg_satellite_01_macro"/>
+			</do_if>
+			<do_if value="$fs_usesat==2">
+				<set_value name ="$deployable_macro" exact ="macro.eq_arg_satellite_02_macro"/>
+			</do_if>
+			<do_if value="$fs_usesat==3">
+				<set_value name ="$deployable_macro" exact ="macro.eq_arg_satellite_03_macro"/>
+			</do_if>
+
+			<do_if value="typeof $deployable_macro != datatype.macro">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Satellite macro not initialised, aborting'.[player.age, this.ship.knownname]" output="false" append="true"/>
+				<debug_text text="'%s: %s Satellite macro not initialised, aborting'.[player.age, this.ship.knownname]" filter="error"/>
+				<set_value name="$abort"/>
+				<resume label="finish"/>
+			</do_if>
+			<do_else>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Typecheck passed'.[player.age, this.ship.knownname]" output="false" append="true"/>
+				<debug_text text="'%s: %s Typecheck passed'.[player.age, this.ship.knownname]" filter="error"/>
+			</do_else>
+
+			<!-- SET VARIABLES -->
+			<set_value name ="$layer_delta" exact ="$deployable_macro.maxradarrange"/>
+			<set_value name ="$sat_delta" exact="cos(30deg)*$layer_delta"/>
+			<set_value name ="$grid_range" exact="0km"/>
+
+			<do_if value="$layer_delta lt 1">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Cannot get range of satellite, aborting'.[player.age, this.ship.knownname]" output="false" append="true"/>
+				<debug_text text="'%s: %s Cannot get range of satellite, aborting'.[player.age, this.ship.knownname]" filter="error"/>
+				<set_value name="$abort"/>
+				<resume label="finish"/>
+			</do_if>
+
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s layer delta: %s, sat delta: %s'.[player.age, this.ship.knownname, $layer_delta, $sat_delta]" output="false" append="true"/>
+
+			<!-- SET ANCHOR POINT-->
+			<do_if value="$fs_usecore">
+				<set_value name="$fs_anchor" exact="$targetsector.coreposition"/>
+			</do_if>
+			<do_else>
+				<set_value name="$fs_anchor" exact="position.[0,0,0]"/>
+			</do_else>
+
+			<!-- MOVE TO START -->
+			<!--<do_if value="$destination and (this.ship.sector != $targetsector or @this.ship.bboxdistanceto.{$destination} gt 10km)">-->
+			<do_if value="$destination and (this.ship.sector != $targetsector) and not $use_cheat">
+				<!-- Command Info -->
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s moving to: %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true"/>
+				<set_command command="command.movetozone" param="$targetsector"/>
+
+				<run_script name="'move.generic'" result="$movesuccess">
+					<param name="destination" value="$targetsector"/>
+					<param name="position" value="$fs_anchor"/>
+					<param name="debugchance" value="$debugchance"/>
+				</run_script>
+
+				<do_if value="not $movesuccess">
+					<do_if value="@this.assignedcontrolled.order.isrunning">
+						<set_order_failed order="this.assignedcontrolled.order" text="{414154, 101}" comment="Unable to reach destination."/>
+					</do_if>
+
+					<debug_text text="'Unable to reach destination. Aborting.'" chance="$debugchance"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s %s'.[player.age, this.ship.knownname, 'Unable to reach destination. Aborting.']" output="false" append="true"/>
+
+					<set_value name="$abort"/>
+					<resume label="finish"/>
+				</do_if>
+			</do_if>
+			<remove_value name="$movesuccess"/>
+
+			<!-- CALCULATE FARTHEST POINT IF DEFAULT SETTINGS -->
+			<do_if value="$grid_radius == 300km">
+				<set_value name="$fs_maxrange" exact="$targetsector.coresize + 50km"/>
+
+				<set_value name="$fs_farthest" exact="-1"/>
+
+				<find_object name="$fs_targets" space="$targetsector" class="[class.station, class.gate, class.highwayexitgate, class.highwayentrygate]" multiple="true"/>
+				<do_all exact="$fs_targets.count" counter="$ti">
+					<set_value name="$fs_distance" exact="$fs_targets.{$ti}.distanceto.[$targetsector, $fs_anchor]"/>
+					<do_if value="$fs_distance gt $fs_farthest">
+						<set_value name="$fs_farthest" exact="$fs_distance"/>
+					</do_if>
+				</do_all>
+
+				<do_if value="$fs_farthest gt $fs_maxrange">
+					<set_value name="$fs_maxrange" exact="$fs_farthest + 70km"/>
+				</do_if>
+
+				<do_if value="$fs_maxrange lt 300km">
+					<set_value name="$fs_maxrange" exact="300km"/>
+				</do_if>
+			</do_if>
+			<do_else>
+				<set_value name="$fs_maxrange" exact="$grid_radius"/>
+			</do_else>
+
+			<!-- CALCULATE NUM LAYERS -->
+			<set_value name ="$grid_layers" exact ="(1+($fs_maxrange/$sat_delta)) i"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s max range: %s, # layers: %s'.[player.age, this.ship.knownname, $fs_maxrange, $grid_layers]" output="false" append="true"/>
+
+			<remove_value name="$fs_farthest"/>
+			<remove_value name="$fs_distance"/>
+			<remove_value name="$fs_targets"/>
+
+			<!-- MAIN LOOP -->
+			<label name="main_loop"/>
+
+			<do_if value="((not $targetsector?) or ($targetsector != this.ship.sector)) and (not $use_cheat)">
+				<resume label="start"/>
+			</do_if>
+
+			<!-- DO WE NEED A RESUPPLY? -->
+			<label name="resupply"/>
+
+			<do_if value="$use_cheat">
+				<add_ammo object="this.ship" macro="$deployable_macro" amount="50-this.ship.ammostorage.{$deployable_macro}.count"/>
+			</do_if>
+			<set_value name="$ammocount" exact="this.ship.ammostorage.{$deployable_macro}.count"/>
+			<set_value name ="$supply_loop" exact="0"/>
+
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Ammo Count: %s, Order state: '.[player.age, this.ship.knownname, $ammocount, this.ship.order.state]" output="false" append="true"/>
+
+			<do_if value="$ammocount lt 1">
+				<do_if value="$supply_loop == 0">
+					<show_help custom="'%s in %s is out of deployables for satellite grid'.[this.ship.name, $targetsector.knownname]"/>
+					<write_to_logbook category="general" title="{414154, 1}" text="'%s in %s is out of deployables for satellite grid'.[this.ship.name, $targetsector.knownname]"/>
+				</do_if>
+
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Attempting to ressuply. Attempt #%s'.[player.age, this.ship.knownname,$supply_loop]" output="false" append="true"/>
+
+				<!-- RUN RESUPPLY SCRIPT -->
+				<run_script name="'order.resupply'" result="$supplysuccess">
+					<param name="ware_macro" value="$deployable_macro"/>
+					<param name="restock_amount" value="this.ship.ammostorage.{$deployable_macro.ware}.free"/>
+					<param name="debugchance" value="$debugchance"/>
+				</run_script>
+
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Resupply script attempt #%s result: %s'.[player.age, this.ship.knownname, $supply_loop, $supplysuccess]" output="false" append="true"/>
+
+				<!-- FAILED TO DOCK HANDLER -->
+				<do_if value="$supplysuccess == 'ErrorNoStations' or $supplysuccess == 'ErrorNoDock'">
+					<set_value name ="$supply_loop" exact="$supply_loop+1"/>
+					<wait exact="5s"/>
+					<resume label="resupply"/>
+				</do_if>
+
+				<!-- NO MONEY HANDLER -->
+				<do_if value="$supplysuccess == 'ErrorNoMoney'">
+					<set_value name ="$supply_loop" exact="$supply_loop+1"/>
+					<wait exact="10min"/>
+					<resume label="resupply"/>
+				</do_if>
+
+				<wait exact="3s"/>
+			</do_if>
+
+			<remove_value name="$supplysuccess"/>
+			<remove_value name="$supply_loop"/>
+
+			<!-- LOOP THROUGH LAYERS -->
+			<set_command command="command.explore"/>
+
+			<!-- Required for all infinite orders, no effect in case of finite timeout -->
+			<set_order_syncpoint_reached order="this.ship.order" />
+
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Starting Main Loop'.[player.age, this.ship.knownname]" output="false" append="true"/>
+			<do_all exact="$grid_layers" counter="$it" reverse="false">
+				<set_value name="$i" exact="$it-1"/>
+
+				<!-- SET ANGLE STEP SIZE -->
+				<set_value name="$fs_angle" exact="0deg"/>
+				<set_value name="$grid_angle_step" exact="0"/>
+				<set_value name="$layer_steps" exact="1"/>
+				<do_if value="$i gt 0">
+					<set_value name="$layer_steps" exact="$i*6"/>
+					<set_value name="$grid_angle_step" exact="360deg / $layer_steps"/>
+				</do_if>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s angle step: %s'.[player.age, this.ship.knownname, $grid_angle_step]" output="false" append="true"/>
+
+				<!-- LOOP THROUGH LAYER STEPS -->
+				<do_all exact="$layer_steps" counter="$jt" reverse="false">
+					<do_if value="this.assignedcontrolled.ammostorage.{$deployable_macro}.count lt 1">
+						<resume label="resupply"/>
+					</do_if>
+
+					<set_value name="$j" exact="$jt-1"/>
+					<set_value name ="$deploy" exact="true"/>
+
+					<set_value name="$fs_angle" exact="$j*$grid_angle_step"/>
+					<set_value name="$segment" exact="(($j*$grid_angle_step) / 60deg) i"/>
+					<set_value name="$direction" exact="240deg - (60deg * $segment)"/>
+
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s layer: %s, step: %s'.[player.age, this.ship.knownname, $i, $j]" output="false" append="true"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Angle: %s, Segment: %s, Direction: %s'.[player.age, this.ship.knownname, $fs_angle, $segment, $direction]" output="false" append="true"/>
+
+					<do_if value="$i == 0">
+						<create_position name="$finalpos" x="$fs_anchor.x" y="$fs_anchor.y" z="$fs_anchor.z" space="$targetsector"/>
+					</do_if>
+					<do_elseif value="$j == 0 and $i gt 0">
+						<create_position name="$finalpos" x="$fs_anchor.x+$i*$sat_delta" y="$fs_anchor.y" z="$fs_anchor.z" space="$targetsector"/>
+						<set_value name="$dx" exact="0"/>
+						<set_value name="$dz" exact="0"/>
+					</do_elseif>
+					<do_else>
+						<create_position name="$finalpos" x="$finalpos.x + $dx" y="$finalpos.y" z="$finalpos.z + $dz" space="$targetsector"/>
+					</do_else>
+					<set_value name="$dx" exact="(cos($direction) * $sat_delta)"/>
+					<set_value name="$dz" exact="(sin($direction) * $sat_delta)"/>
+
+					<!-- CHECK IF ALREADY PLACED -->
+					<set_value name="$obj_name" exact="'zz.\033#FF560763#SG - %s - %s/%s\033X'.[$targetsector.knownname, $i, $j]"/>
+					<set_value name="$probe_name" exact="'zp.\033#FF560763#SG - %s - %s/%s\033X'.[$targetsector.knownname, $i, $j]"/>
+					<find_object name="$fs_targets" space="$targetsector" multiple="true" owner="faction.player" macro="$deployable_macro"/>
+					<find_object name="$fs_probe_targets" space="$targetsector" multiple="true" owner="faction.player" macro="macro.eq_arg_resourceprobe_02_macro"/>
+
+					<do_all exact="$fs_targets.count" counter="$ti">
+						<do_if value="$fs_targets.{$ti}.name == $obj_name">
+							<set_value name="$deploy" exact="false"/>
+							<do_if value="$use_cheat">
+								<destroy_object object="$fs_targets.{$ti}" explosion="false"/>
+								
+								<do_all exact="$fs_probe_targets.count" counter="$ti">
+									<do_if value="$fs_probe_targets.{$ti}.name == $probe_name">
+										<destroy_object object="$fs_probe_targets.{$ti}" explosion="false"/>
+									</do_if>
+								</do_all>
+										
+							</do_if>
+						</do_if>
+					</do_all>
+
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Name: %s, Deploy: %s'.[player.age, this.ship.knownname, $obj_name, $deploy]" output="false" append="true"/>
+
+					<do_if value="$deploy and not $use_cheat">
+
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Target x: %s y: %s z: %s'.[player.age, this.ship.knownname, $finalpos.x, $finalpos.y, $finalpos.z]" output="false" append="true"/>
+
+						<!-- DROP SATELLITE -->
+						<set_command_action commandaction="commandaction.flying"/>
+						<!--
+					<move_to object="this.ship" destination="$targetsector" abortpath="true" forcerotation="true" forceposition="true" uselocalhighways="false" boost="false" travel="true">
+						<position value="$finalpos" />
+						<interrupt_after_time time="600s"/>
+					</move_to>
+					
+					<stop_moving object="this.ship" immediate="true"/> -->
+
+						<run_script name="'move.generic'" result="$movesuccess">
+							<param name="destination" value="$targetsector"/>
+							<param name="position" value="$finalpos"/>
+							<param name="debugchance" value="$debugchance"/>
+						</run_script>
+
+						<do_if value="not $use_cheat">
+							<wait exact="2s"/>
+						</do_if>
+
+						<do_if value="not $movesuccess">
+							<debug_text text="'Unable to reach destination. Aborting.'" chance="$debugchance"/>
+							<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Unable to reach destination. Aborting.'.[player.age, this.ship.knownname]" output="false" append="true"/>
+
+							<set_value name="$abort"/>
+
+							<resume label="finish"/>
+						</do_if>
+
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Destination Reached. Dropping Satellite'.[player.age, this.ship.knownname]" output="false" append="true"/>
+
+						<launch_satellite object="this.ship" name="$Satellite" macro="$deployable_macro"/>
+
+						<do_if value="$Satellite?">
+							<set_object_name object="$Satellite" name="$obj_name"/>
+							<!-- AWARD EXP -->
+							<apply_experience entity="this.ship.pilot" experience="'satellitegrid'" factor="1.0"/>
+						</do_if>
+
+						<remove_value name="$Satellite"/>
+					</do_if>
+					<do_if value="$use_cheat">
+
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Target x: %s y: %s z: %s'.[player.age, this.ship.knownname, $finalpos.x, $finalpos.y, $finalpos.z]" output="false" append="true"/>
+
+						<!-- DROP SATELLITE -->
+						<set_command_action commandaction="commandaction.flying"/>
+
+						<create_object macro="$deployable_macro" name="$Satellite" owner="faction.player" sector="$targetsector">
+							<position value="$finalpos"/>
+						</create_object>
+
+						<do_if value="$i == 0 and $j == 0">
+							<create_object macro="macro.eq_arg_resourceprobe_02_macro" name="$probe" owner="faction.player" sector="$targetsector">
+								<position value="$finalpos"/>
+							</create_object>
+							<do_if value="$probe?">
+								<set_object_min_hull object="$probe" exact="100"/>
+								<set_object_min_shield object="$probe" exact="100"/>
+
+								<set_object_name object="$probe" name="$probe_name"/>
+							</do_if>
+						</do_if>
+
+						<do_if value="$Satellite?">
+							<set_object_min_hull object="$Satellite" exact="100"/>
+							<set_object_min_shield object="$Satellite" exact="100"/>
+							<set_object_name object="$Satellite" name="$obj_name"/>
+							<!-- AWARD EXP -->
+							<apply_experience entity="this.ship.pilot" experience="'satellitegrid'" factor="1.0"/>
+						</do_if>
+
+						<remove_value name="$Satellite"/>
+					</do_if>
+
+				</do_all>
+
+				<set_command_action commandaction="commandaction.calculating"/>
+
+				<do_if value="not $use_cheat">
+					<wait min="1s" max="3s"/>
+				</do_if>
+
+				<set_value name="$grid_range" exact="$i + $sat_delta"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Grid Range: %s'.[player.age, this.ship.knownname, $grid_range]" output="false" append="true"/>
+
+				<do_if value="$grid_range gt $fs_maxrange">
+					<set_command_action commandaction="commandaction.standingby"/>
+
+					<show_help custom="{414154, 4}.[this.ship.name, $targetsector.knownname]"/>
+					<write_to_logbook category="general" title="{414154, 1}" text="{414154, 3}.[this.ship.name, $targetsector.knownname]" />
+
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Grid Range is greater than max range, finishing'.[player.age, this.ship.knownname]" output="false" append="true"/>
+				</do_if>
+			</do_all>
+
+			<!-- TO DO - MOVE TO NEXT SECTOR -->
+
+			<label name="finish"/>
+
+			<!-- CLEANUP -->
+			<remove_value name ="$abort"/>
+			<remove_value name ="$finalpos"/>
+			<remove_value name ="$fs_angle"/>
+			<remove_value name ="$dx"/>
+			<remove_value name ="$dy"/>
+			<remove_value name ="$direction"/>
+			<remove_value name ="$segment"/>
+			<remove_value name ="$targetsector"/>
+			<remove_value name ="$layer_steps"/>
+			<remove_value name ="$layer_delta"/>
+			<remove_value name ="$sat_delta"/>
+			<remove_value name ="$grid_range"/>
+			<remove_value name ="$grid_layers"/>
+			<remove_value name ="$grid_angle_step"/>
+			<remove_value name ="$ammocount"/>
+
+			<set_command command="command.wait"/>
+			<set_command_action commandaction="commandaction.standingby"/>
+			<debug_to_file directory="'satellite_grid'" name="'debug'" text="'%s: %s script finished. Awaiting orders'.[player.age, this.ship.knownname]" output="false" append="true"/>
+			<return/>
+		</actions>
+	</attention>
+	<on_abort>
+		<debug_to_file directory="'satellite_grid'" name="'debug'" text="'%s: %s Satellite Grid script aborted'.[player.age, this.ship.knownname]" output="false" append="true"/>
+	</on_abort>
+</aiscript>

@@ -1,0 +1,101 @@
+# Only the VS_* mods and the repository's own files are tracked.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/THIRD-PARTY-NOTICES.md
+!/VS_*/
+!/*.sln
+
+# Build output and IDE state
+x64/
+.vs/
+*.user
+*.log
+*.tlog
+*.recipe
+*.lastbuildstate
+*.suo
+*.db
+*.bak
+
+# Files held back from publication. They stay on disk and are still built
+# into the mods locally; see THIRD-PARTY-NOTICES.md.
+# Egosoft encyclopedia text (ship and race descriptions with names changed).
+/VS_PlayerShipyard/t/0001.xml
+# Re-states a whole block of an Egosoft script; held back until it is
+# rewritten as targeted patches.
+/VS_LootAndSalvage/md/notifications.xml
+# Replaces cues of a story script from a paid DLC (Tides of Avarice).
+/VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml
+
+# Code-only repository: models, textures and other game assets stay local.
+# Everything under any assets/ folder is ignored, except the files re-included
+# below: XML diff patches (root element <diff>) and the two satellite macros.
+# Git cannot test file content, so the exceptions are by path. Check a new
+# XML file's root element before adding a rule for it here.
+# Nothing under VS_PlayerShipyard/assets/ is published.
+**/assets/**
+!**/assets/**/
+!/VS_SatelliteGrid/assets/props/Equipment/Satelite/macros/eq_arg_satellite_03_macro.xml
+!/VS_SatelliteGrid/assets/props/Equipment/Probe/macros/eq_arg_resourceprobe_02_macro.xml
+# Storage-capacity diffs, by folder and name. A file matching these names
+# must be a <diff> patch, never a full macro.
+!/VS_FleetTools/assets/props/storagemodules/macros/storage_*_macro.xml
+!/VS_FleetTools/assets/units/size_*/macros/storage_*_macro.xml
+!/VS_DLCPatches/extensions/ego_dlc_*/assets/props/storagemodules/macros/storage_*_macro.xml
+!/VS_DLCPatches/extensions/ego_dlc_*/assets/units/size_*/macros/storage_*_macro.xml
+# The other DLC diffs, one rule per file.
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/heavy/turret_pir_m_battleship_01_gatling_02_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/standard/turret_gen_m_yacht_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/standard/turret_pir_l_battleship_01_laser_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/standard/weapon_gen_m_yacht_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/engines/engine_gen_m_yacht_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/engines/engine_pir_xl_battleship_01_allround_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/surfaceelements/shield_gen_m_yacht_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/surfaceelements/shield_pir_xl_battleship_01_standard_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_m/ship_gen_m_yacht_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_m/macros/ship_gen_m_yacht_01_a_macro.xml
+!/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_xl/ship_pir_xl_battleship_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_split/assets/units/size_xl/ship_spl_xl_battleship_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_split/assets/units/size_xl/macros/ship_spl_xl_battleship_01_a_macro.xml
+# Not a diff and authorship unconfirmed: stays unpublished.
+/VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/capital/weapon_pir_xl_battleship_01_mk1.xml
+*.xmf
+*.dae
+*.blend
+*.blend1
+*.gz
+*.dds
+*.png
+*.jpg
+
+# Binary, archive and game-data types that are never published
+*.cat
+*.dat
+*.zip
+*.7z
+*.rar
+*.tga
+*.psd
+*.fbx
+*.ani
+*.ogg
+*.wav
+*.dll
+*.exe
+*.lua
+*.xpl
+*.pck
+*.tar
+*.tgz
+*.pdb
+*.jpeg
+*.bmp
+*.env
+*.pem
+*.key
+*.orig
+
+# Egosoft schema files: used locally for validation, not redistributed
+*.xsd

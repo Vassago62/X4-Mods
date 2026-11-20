@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--<add sel="/factions/faction[@id='xenon']" type="@tags">publicloadout publicship</add>-->
+	<!--<add sel="/factions/faction[@id='xenon']" type="@tags">economic</add>-->
+	<!--<add sel="/factions/faction[@id='player']" type="@tags">economic</add>-->
+	<add sel="/factions/faction[@id='player']/licences">
+		<licence type="station_gen_basic" name="{20207,10001}" price="0" tags="hidden"/>
+		<licence type="station_gen_intermediate" name="{20207,10021}" price="0" tags="hidden" />
+		<licence type="station_gen_advanced" name="{20207,10021}" price="0" tags="hidden" />
+	</add>
+</diff>

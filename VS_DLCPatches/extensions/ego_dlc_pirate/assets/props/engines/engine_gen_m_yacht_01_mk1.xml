@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='engine_gen_m_yacht_01_mk1']/connections/connection[@name='con_engine_01']/@tags">engine medium component</replace>
+</diff>

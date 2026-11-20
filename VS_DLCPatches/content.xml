@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content name="DLC Patches" id="vs_1000004" author="Vassago" version="1" date="2026-11-20" save="0" description="DLC Patches" enabled="1">
+  <dependency id="ego_dlc_split" optional="false"/>
+  <dependency id="ego_dlc_terran" optional="false"/>
+  <dependency id="ego_dlc_pirate" optional="false"/>
+  <dependency id="ego_dlc_boron" optional="false"/>
+  <dependency id="ego_dlc_ventures" optional="true"/>
+  <dependency id="vs_1000000" optional="true"/>
+  <text language="7" name="DLC Patches" description="DLC Patches"></text>
+  <text language="86" name="DLC Patches" description="DLC Patches"></text>
+  <text language="33" name="DLC Patches" description="DLC Patches"></text>
+  <text language="34" name="DLC Patches" description="DLC Patches"></text>
+  <text language="39" name="DLC Patches" description="DLC Patches"></text>
+  <text language="44" name="DLC Patches" description="DLC Patches"></text>
+  <text language="49" name="DLC Patches" description="DLC Patches"></text>
+  <text language="88" name="DLC Patches" description="DLC Patches"></text>
+</content>

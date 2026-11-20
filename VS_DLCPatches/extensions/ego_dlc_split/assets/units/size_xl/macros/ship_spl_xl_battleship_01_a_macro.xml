@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//macro[@name='ship_spl_xl_battleship_01_a_macro']/connections/connection[@ref='con_cockpit']">
+		<connection ref="con_cockpit">
+			<macro ref="bridge_spl_xl_01_macro" connection="con_cockpit" />
+		</connection>
+	</replace>
+</diff>

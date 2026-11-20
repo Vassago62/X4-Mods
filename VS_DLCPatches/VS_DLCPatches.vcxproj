@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <ProjectGuid>{ecdea49d-c3e2-46c7-a0a6-3eaa20ba87b0}</ProjectGuid>
+    <RootNamespace>VSDLCPatches</RootNamespace>
+    <ProjectName>DLCPatches</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(X4_GAME_DIR)\extensions\$(ProjectName)\</OutDir>
+    <ExtensionsToDeleteOnClean>*.cdf;*.cache;*.obj;*.obj.enc;*.ilk;*.ipdb;*.iobj;*.resources;*.tlb;*.tli;*.tlh;*.tmp;*.rsp;*.pgc;*.pgd;*.meta;*.tlog;*.manifest;*.res;*.pch;*.exp;*.idb;*.rep;*.xdc;*.pdb;*_manifest.rc;*.bsc;*.sbr;*.metagen;*.bi</ExtensionsToDeleteOnClean>
+    <CopyLocalDeploymentContent>true</CopyLocalDeploymentContent>
+    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreLinkEventUseInBuild>false</PreLinkEventUseInBuild>
+    <PostBuildEventUseInBuild>false</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <CopyLocalDeploymentContent>true</CopyLocalDeploymentContent>
+    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreLinkEventUseInBuild>false</PreLinkEventUseInBuild>
+    <PostBuildEventUseInBuild>false</PostBuildEventUseInBuild>
+    <ExtensionsToDeleteOnClean>*.cdf;*.cache;*.obj;*.obj.enc;*.ilk;*.ipdb;*.iobj;*.resources;*.tlb;*.tli;*.tlh;*.tmp;*.rsp;*.pgc;*.pgd;*.meta;*.tlog;*.manifest;*.res;*.pch;*.exp;*.idb;*.rep;*.xdc;*.pdb;*_manifest.rc;*.bsc;*.sbr;*.metagen;*.bi</ExtensionsToDeleteOnClean>
+    <OutDir>$(X4_GAME_DIR)\extensions\$(ProjectName)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>Default</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Xml Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\fx\weaponfx\macros\bullet_pla_turret_l_laser_01_mk1_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\fx\weaponfx\macros\bullet_spl_xl_laser_01_mk1_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\WeaponSystems\capital\macros\weapon_spl_xl_battleship_01_mk1_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\WeaponSystems\heavy\macros\turret_pir_m_battleship_01_gatling_01_mk1_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_l_carrier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_l_destroyer_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_l_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_m_corvette_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_m_gunboat_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_m_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_s_fighter_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_s_heavyfighter_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_s_scout_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_s_scout_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_s_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_xl_builder_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_xl_carrier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_xl_resupplier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\engines\engine_pir_xl_battleship_01_allround_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_gen_m_yacht_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_l_scavenger_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_l_scrapper_01_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_s_fighter_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_s_fighter_02_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_s_heavyfighter_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_s_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_xl_battleship_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\surfaceelements\shield_pir_xl_battleship_01_standard_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_02_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\WeaponSystems\standard\turret_pir_l_battleship_01_laser_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\units\size_xl\ship_pir_xl_battleship_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_l_destroyer_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_l_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_m_bomber_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_m_corvette_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_m_corvette_01_b_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_m_frigate_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_m_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_fighter_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_fighter_02_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_fighter_02_b_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_heavyfighter_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_heavyfighter_02_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_scout_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_xl_battleship_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_xl_carrier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_xl_resupplier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_split\assets\units\size_xl\macros\ship_spl_xl_battleship_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_split\assets\units\size_xl\ship_spl_xl_battleship_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\storagemodules\macros\storage_atf_l_destroyer_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\props\storagemodules\macros\storage_atf_xl_battleship_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\props\storagemodules\macros\storage_ter_m_gunboat_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\props\storagemodules\macros\storage_ter_s_fighter_02_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\props\storagemodules\macros\storage_ter_s_fighter_03_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\props\storagemodules\macros\storage_ter_s_scout_02_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_l\macros\storage_ter_l_destroyer_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_l\macros\storage_ter_l_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_m\macros\storage_ter_m_corvette_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_m\macros\storage_ter_m_frigate_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_m\macros\storage_ter_m_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_s\macros\storage_ter_s_fighter_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_s\macros\storage_ter_s_heavyfighter_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_s\macros\storage_ter_s_scout_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_s\macros\storage_ter_s_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_xl\macros\storage_ter_xl_carrier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\units\size_xl\macros\storage_ter_xl_resupplier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="content.xml">
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="index\components.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="index\macros.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="libraries\icons.xml">
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="libraries\shipgroups.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="libraries\ships.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="libraries\wares.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="md\setup_dlcpatches.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="t\0001.xml">
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\fx\gui\textures\upgrades\turret_pir_m_battleship_01_gatling_01_mk1_macro.gz">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\gui\textures\upgrades\weapon_spl_xl_battleship_01_mk1_macro.gz">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\BULLET_SPL_XL_LASER_01_MK1_DATA.ANI">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\extensions_ego_dlc_split_assets_fx_weaponfx_bullet_spl_l_laser_01_mk1-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\extensions_ego_dlc_split_assets_fx_weaponfx_bullet_spl_l_laser_01_mk1-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\fx_distortion-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\fx_distortion-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\part_bullet-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\part_bullet-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\part_shockwave-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1_data\part_shockwave-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\WEAPON_SPL_XL_BATTLESHIP_01_MK1_DATA.ANI">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\detail_xs_rotator-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\detail_xs_rotator-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\extensions_ego_dlc_split_assets_props_weaponsystems_capital_weapon_spl_l_destroyer_01_mk1-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\extensions_ego_dlc_split_assets_props_weaponsystems_capital_weapon_spl_l_destroyer_01_mk1-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_barrel-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_barrel-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_barrel_01-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_barrel_01-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_main-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_main-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_rotator-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\fx_decals_rotator-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel_01-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel_01-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel_01-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel_01-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_barrel_01-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_main-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_main-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_main-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_main-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_main-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_main_wreck-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_main_wreck-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_rotator-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_rotator-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_rotator-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_rotator-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1_data\part_rotator-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\TURRET_PIR_M_BATTLESHIP_01_GATLING_01_MK1_DATA.ANI">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\anim_lights-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\anim_lights-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\detail_m_decals-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\detail_m_decals-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\fx_gun_decal-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\fx_gun_decal-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\fx_rotator_decal-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\fx_rotator_decal-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_barrel-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_barrel-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_barrel-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_barrel-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_barrel-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_gun-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_gun-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_gun-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_gun-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_gun-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_rotator-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_rotator-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_rotator-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_rotator-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_rotator-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_socket-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_socket-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_socket-lod1.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_socket-lod2.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_socket-lod3.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_socket_wreck-collision.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1_data\part_socket_wreck-lod0.xmf">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

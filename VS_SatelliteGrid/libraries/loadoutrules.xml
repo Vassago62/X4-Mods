@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<add sel="/rules/deployable/macros">
+		<macro category="satellite" mk="3" macro="eq_arg_satellite_03_macro" />
+		<macro category="resourceprobe" mk="2" macro="eq_arg_resourceprobe_02_macro" />
+	</add>
+	<add sel="/rules/deployable/rules/ruleset[@type='default']">
+		<rule category="satellite"      mk="3"  weight="1"  purposes="fight"  classes="ship_s"/>
+		<rule category="satellite"      mk="3"  weight="1"  purposes="build"/>
+		<rule category="resourceprobe"  mk="2"  weight="2" purposes="fight"  classes="ship_s"/>
+		<rule category="resourceprobe"  mk="2"  weight="2" purposes="mine"/>
+	</add>
+</diff>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content name="Loot and Salvage" id="vs_1000001" author="Vassago" version="1" date="2026-11-20" save="0" description="Loot and Salvage" enabled="1">
+  <text language="7" name="Loot and Salvage" description="Loot and Salvage"></text>
+  <text language="86" name="Loot and Salvage" description="Loot and Salvage"></text>
+  <text language="33" name="Loot and Salvage" description="Loot and Salvage"></text>
+  <text language="34" name="Loot and Salvage" description="Loot and Salvage"></text>
+  <text language="39" name="Loot and Salvage" description="Loot and Salvage"></text>
+  <text language="44" name="Loot and Salvage" description="Loot and Salvage"></text>
+  <text language="49" name="Loot and Salvage" description="Loot and Salvage"></text>
+  <text language="88" name="Loot and Salvage" description="Loot and Salvage"></text>
+</content>

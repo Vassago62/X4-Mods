@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<aiscript name="cheat_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+	<order id="CheatScript" name="{414153, 18}" description="Cheat Script" category="navigation" infinite="true">
+		<params>
+			<param name="create_grid" default="true" type="bool" text="Create Satellite Grid?" comment="create grid"/>
+			<param name="place_sat" default="3" type="number" text="{414153, 6}" comment="Which Satellite to use">
+				<input_param name="min" value="1"/>
+				<input_param name="max" value="3"/>
+				<input_param name="step" value="1"/>
+			</param>
+			<param name="find_anomalies" default="false" type="bool" text="Find Anomalies" comment="Find Anomalies"/>
+			<param name="find_datavaults" default="false" type="bool" text="Find Data Vaults" comment="Find Data Vaults"/>
+			<param name="scan_stations" default="true" type="bool" text="Scan Stations" comment="scan stations"/>
+			<param name="trade_subs" default="true" type="bool" text="Add Trade Subs" comment="Trade Subs"/>
+			<param name="add_station_bps" default="true" type="bool" text="Add Station BluePrints" comment="add blueprints"/>
+			<param name="add_module_bps" default="true" type="bool" text="Add Module BluePrints" comment="add blueprints"/>
+			<param name="add_ship_bps" default="false" type="bool" text="Add Ship BluePrints" comment="add blueprints"/>
+			<param name="add_start_bps" default="false" type="bool" text="Add starting BluePrints" comment="add blueprints"/>
+			<param name="cleanup" default="false" type="bool" text="Cleanup" comment="cleanup"/>
+			<param name="cleanup2" default="false" type="bool" text="Cleanup abandoned ships" comment="cleanup"/>
+			<param name="debugchance" type="bool" default="0" advanced="true" text="{414153, 10086}" comment="Print debug output">
+				<input_param name="truevalue" value="100"/>
+			</param>
+		</params>
+		<requires>
+			<match shiptype="shiptype.lasertower" negate="true"/>
+		</requires>
+	</order>
+
+	<interrupts>
+		<handler ref="AttackHandler" />
+		<handler ref="MissileLockHandler" />
+		<handler ref="ScannedHandler" />
+		<handler ref="InspectedHandler"/>
+		<handler ref="TargetInvalidHandler"/>
+		<handler ref="FoundAbandonedHandler"/>
+		<handler ref="FoundLockboxHandler"/>
+		<handler ref="ResupplyHandler"/>
+	</interrupts>
+	<init>
+		<set_command command="command.explore"/>
+		<set_command_action commandaction="commandaction.calculating"/>
+	</init>
+
+
+	<attention min="unknown">
+		<actions>
+
+			<find_cluster groupname="$Clusters" multiple="true"/>
+			<do_all exact="$Clusters.count" counter="$Counter">
+				<set_known object="$Clusters.{$Counter}" known="true"/>
+			</do_all>
+			<find_sector groupname="$Sectors" space="player.galaxy" multiple="true"/>
+			<do_all exact="$Sectors.count" counter="$Counter">
+				<set_known object="$Sectors.{$Counter}" known="true"/>
+			</do_all>
+			<find_zone groupname="$Zones" space="player.galaxy" multiple="true"/>
+			<do_all exact="$Zones.count" counter="$Counter">
+				<set_known object="$Zones.{$Counter}" known="true"/>
+			</do_all>
+			<find_gate name="$gates" space="player.galaxy" multiple="true"/>
+			<do_all exact="$gates.count" counter="$Counter">
+				<set_known object="$gates.{$Counter}" known="true"/>
+			</do_all>
+			<find_gate name="$issuperhighway" space="player.galaxy" multiple="true"/>
+			<do_all exact="$issuperhighway.count" counter="$Counter">
+				<set_known object="$issuperhighway.{$Counter}" known="true"/>
+			</do_all>
+			<find_station name="$allstations" space="player.galaxy" multiple="true"/>
+			<do_all exact="$allstations.count" counter="$Counter">
+				<set_known object="$allstations.{$Counter}" known="true" updatesnapshot="true"/>
+				<do_if value="$scan_stations">
+					<set_object_scanned object="$allstations.{$Counter}"/>
+				</do_if>
+				<do_if value="$trade_subs">
+					<add_trade_subscription object="$allstations.{$Counter}"/>
+				</do_if>
+			</do_all>
+
+			<!-- SATELLITE GRID -->
+			<do_if value="$create_grid">
+				<do_all exact="$Sectors.count" counter="$Counter">
+					<run_script name="'deploysatellitegrid_script'">
+						<param name = "destination" value="[$Sectors.{$Counter}, $Sectors.{$Counter}.coreposition]"/>
+						<param name ="use_cheat" value="true"/>
+					</run_script>
+				</do_all>
+			</do_if>
+
+			<!-- BLUEPRINTS -->
+			<do_if value="$add_station_bps">
+				<get_ware_definition result="$ware_list" tags="tag.module" />
+				<do_all exact="$ware_list.count" counter="$i">
+					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research}">
+						<add_blueprints wares="$ware_list.{$i}"/>
+					</do_if>
+				</do_all>
+			</do_if>
+
+			<do_if value="$add_module_bps">
+				<get_ware_definition result="$ware_list" tags="tag.equipment"/>
+				<do_all exact="$ware_list.count" counter="$i">
+					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research} and not $ware_list.{$i}.tags.indexof.{tag.software} and not $ware_list.{$i}.tags.indexof.{tag.missile}">
+						<add_blueprints wares="$ware_list.{$i}"/>
+					</do_if>
+				</do_all>
+			</do_if>
+
+			<do_if value="$add_ship_bps">
+				<get_ware_definition result="$ware_list" tags="tag.ship"/>
+				<do_all exact="$ware_list.count" counter="$i">
+					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research}">
+						<add_blueprints wares="$ware_list.{$i}"/>
+					</do_if>
+				</do_all>
+			</do_if>
+
+			<do_if value="$add_start_bps">
+				<add_blueprints wares="ware.module_pla_equip_dockarea_m_01"/>
+				<add_blueprints wares="ware.module_pla_equip_l_01"/>
+				<add_blueprints wares="ware.module_pla_equip_xl_01"/>
+				<add_blueprints wares="ware.module_pla_build_m_01"/>
+				<add_blueprints wares="ware.module_pla_build_l_01"/>
+				<add_blueprints wares="ware.module_pla_build_xl_01"/>
+				<add_blueprints wares="ware.module_ter_pier_02"/>
+				<add_blueprints wares="ware.thruster_gen_s_combat_01_mk1"/>
+				<add_blueprints wares="ware.thruster_gen_m_combat_01_mk1"/>
+				<add_blueprints wares="ware.thruster_gen_l_allround_01_mk1"/>
+				<add_blueprints wares="ware.thruster_gen_xl_allround_01_mk1"/>
+				<add_blueprints wares="ware.thruster_gen_s_allround_01_mk1"/>
+				<add_blueprints wares="ware.thruster_gen_m_allround_01_mk1"/>
+				<add_blueprints wares="ware.thruster_gen_s_combat_01_mk3"/>
+				<add_blueprints wares="ware.thruster_gen_s_allround_01_mk3"/>
+				<add_blueprints wares="ware.thruster_gen_m_allround_01_mk3"/>
+				<add_blueprints wares="ware.thruster_gen_m_combat_01_mk3"/>
+				<add_blueprints wares="ware.thruster_gen_l_allround_01_mk3"/>
+				<add_blueprints wares="ware.thruster_gen_xl_allround_01_mk3"/>
+				<add_blueprints wares="ware.thruster_gen_l_allround_01_mk2" />
+				<add_blueprints wares="ware.thruster_gen_m_allround_01_mk2"/>
+				<add_blueprints wares="ware.thruster_gen_m_combat_01_mk2"/>
+				<add_blueprints wares="ware.thruster_gen_s_allround_01_mk2"/>
+				<add_blueprints wares="ware.thruster_gen_s_combat_01_mk2"/>
+				<add_blueprints wares="ware.thruster_gen_xl_allround_01_mk2"/>
+
+				<add_blueprints wares="ware.engine_pla_s_combat_01_mk2"/>
+				<add_blueprints wares="ware.engine_pla_l_allround_01_mk2"/>
+				<add_blueprints wares="ware.shield_pla_l_standard_01_mk3"/>
+				<add_blueprints wares="ware.shield_pla_s_standard_01_mk3"/>
+			</do_if>
+
+			<do_if value="$find_anomalies">
+				<find_object name="$anomalies" space="player.galaxy" multiple="true" macro="macro.wormhole_v1_macro"/>
+				<do_for_each name="$anom"  in="$anomalies">
+					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player">
+						<safepos exact="$anom.position"/>
+					</create_object>
+					<set_object_name object="$beacon" name="'za.\033#FF560763#SG - %1 - \033X'.[$anom.sector.knownname]"/>
+				</do_for_each>
+			</do_if>
+
+			<do_if value ="$find_datavaults">
+				<find_object name="$datavaults" space="player.galaxy" multiple="true" datavault="true"/>
+				<do_for_each name="$dv"  in="$datavaults">
+					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player">
+						<safepos exact="$dv.position"/>
+					</create_object>
+					<set_object_name object="$beacon" name="'zd.\033#FF560763#SG - %1 - \033X'.[$dv.sector.knownname]"/>
+				</do_for_each>
+			</do_if>
+
+			<do_if value ="$cleanup">
+				<find_ship name="$targets" space="player.galaxy" owner="faction.player" multiple="true" append="false">
+					<match macro="[macro.ship_gen_xs_boardingpod_01_a_macro]"/>
+				</find_ship>
+				<do_for_each name="$targ" in="$targets">
+					<destroy_object object="$targ"/>
+				</do_for_each>
+			</do_if>
+
+			<do_if value ="$cleanup2">
+				<find_ship name="$targets" space="player.galaxy" owner="faction.ownerless" multiple="true" append="false">
+					<match checkoperational="true"/>
+					<match class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]"/>
+				</find_ship>
+				<do_for_each name="$targ" in="$targets">
+					<do_if value="$targ.$ejected?">
+						<destroy_object object="$targ"/>
+					</do_if>
+				</do_for_each>
+			</do_if>
+
+			<set_command command="command.wait"/>
+			<set_command_action commandaction="commandaction.standingby"/>
+
+			<!-- Player notification -->
+			<set_value name="$speakline" exact="10304" comment="Awaiting orders."/>
+			<run_script name="'player.interaction'">
+				<param name="Line" value="$speakline"/>
+				<param name="MaxQueueDelay" value="10s"/>
+				<param name="caption" value="'%s (%s)'.[this.assignedcontrolled.knownname, this.assignedcontrolled.idcode]"/>
+				<param name="interactive" value="false"/>
+				<param name="debugchance" value="$debugchance"/>
+			</run_script>
+			<remove_value name="$speakline"/>
+			<wait min="1h" max ="2h"/>
+
+			<do_if value="this.assignedcontrolled.order and (this.assignedcontrolled.order == this.assignedcontrolled.defaultorder)">
+				<!-- defaultorder is no longer valid or was allowed to finish. should get a new default order. -->
+				<cancel_order order="this.assignedcontrolled.defaultorder"/>
+				<debug_text text="'defaultorder is no longer valid or was allowed to finish. getting a new default order.'" chance="$debugchance"/>
+			</do_if>
+
+		</actions>
+	</attention>
+</aiscript>

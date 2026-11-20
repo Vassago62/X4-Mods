@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Setup_DLCPatches" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+
+		<cue name="Grant_Blueprints">
+			<conditions>
+				<event_cue_signalled cue="md.Setup.Start"/>
+			</conditions>
+			<actions>
+				<!--BLUEPRINTS FIX-->
+				<add_blueprints wares="[ware.engine_ven_s_allround_01_mk1,
+									ware.ship_ven_s_fighter_01_a,
+									ware.turret_pir_m_battleship_01_gatling_01_mk1, 
+									ware.weapon_ven_s_laser_01_mk1,
+									ware.shield_ven_s_standard_01_mk3,
+									ware.shield_ven_s_standard_01_mk2,
+									ware.shield_ven_s_standard_01_mk1]"/>
+			</actions>
+		</cue>
+
+
+	</cues>
+</mdscript>

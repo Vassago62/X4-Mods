@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="PlayerLootBoxCollector" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+		<cue name="PlayerLootBoxCollector_Cue" instantiate="true" checkinterval="10s" namespace="this">
+			<conditions>
+				<check_value value="player.ship.exists"/>
+				<check_value value="not player.zone.isclass.highway"/>
+				<check_value value="player.activity != activity.scan"/>
+			</conditions>
+			<actions>
+				<set_value name="$debug_path" exact="'lockbox_collector'"/>
+				
+				<do_if value="md.Story_Paranid.Lockbox_Approach_Dal_Speak.state == cuestate.waiting and md.Story_Paranid.Lockbox_Bombs_Collected.state == cuestate.complete">
+					<cancel_cue cue="md.Story_Paranid.Lockbox_Approach_Dal_Speak"/>
+					<cancel_cue cue="md.Story_Paranid.Paranid_Monument_Generic_Guard_Response"/>
+					<signal_cue cue="md.Story_Paranid.Lockbox_Destroyed_Dal_Speak"/>
+				</do_if>
+
+				<do_if value="player.ship.isclass.[class.ship_xs]">
+					<set_value name="$range" exact="2500"/>
+				</do_if>
+				<do_elseif value="player.ship.isclass.[class.ship_s]">
+					<set_value name="$range" exact="4500"/>
+				</do_elseif>
+				<do_elseif value="player.ship.isclass.[class.ship_m]">
+					<set_value name="$range" exact="6500"/>
+				</do_elseif>
+				<do_elseif value="player.ship.isclass.[class.ship_l]">
+					<set_value name="$range" exact="8500"/>
+				</do_elseif>
+				<do_else>
+					<set_value name="$range" exact="10500"/>
+				</do_else>
+
+				<create_list name="$targets"/>
+				<find_object name="$targets" space="player.sector" class="class.lockbox" multiple="true">
+					<match_distance object="player.ship" max="$range"/>
+				</find_object>
+
+				<do_all exact="$targets.count" counter="$di">
+					<set_value name="$target" exact="$targets.{$di}"/>
+					<do_if value="$target.isclass.lockbox">
+						<!-- DESTROY LOCKS -->
+						<!--
+						<add_to_group groupname="$locks" list="$target.locks.operational.list"/>
+						
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Processing lockbox %s with %s locks'.[player.age, player.ship.knownname, $target, $locks.count]" output="false" append="true"/>
+						
+						<do_if value="$locks.count ge 1">
+							<do_all exact="$locks.count" counter="$i">
+								<destroy_object object="$locks.{$i}" explosion="false"/>
+								<apply_attackstrength  attacker="player.ship" object="$locks.{$i}" strength="1000"/>
+							</do_all>
+						</do_if>
+
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Lockbox %s now has %s operational locks'.[player.age, player.ship.knownname, $target, $target.locks.operational.list.count]" output="false" append="true"/>
+						-->
+
+						<show_help custom="{414155, 3}.[player.ship.knownname]"/>
+						<write_to_logbook category="general" title="{414155, 1}" text="{414155, 2}.[player.ship.knownname]" />
+
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Opening Lockbox %s'.[player.age, player.ship.knownname, $target]" output="false" append="true"/>
+						
+						<spawn_drop object="$target"/>
+						<!--<open_lockbox object="player" lockbox="$target"/>-->
+						<destroy_object object="$target" explosion="false"/>
+
+						<!-- COLLECT DROPS -->
+						<create_list name="$drops"/>
+						<find_object name="$drops" space="player.ship.sector" class="class.collectable" multiple="true">
+							<match_distance object="player.ship" max="$range"/>
+						</find_object>
+
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s There are %s drops to collect'.[player.age, player.ship.knownname, $drops.count]" output="false" append="true"/>
+						
+						<apply_experience entity="player" experience="'ship_opened_lockbox'" factor="1.0"/>
+						<apply_experience object="player.ship" role="entityrole.service" experience="'ship_opened_lockbox'" factor="1.0"/>
+						<set_value name="stat.lockboxes_opened" operation="add"/>
+					</do_if>
+				</do_all>
+			</actions>
+		</cue>
+	</cues>
+</mdscript>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content name="Cheats" id="vs_1000005" author="Vassago" version="1" date="2026-11-20" save="0" description="Cheats" enabled="1">
+  <dependency id="vs_1000000" optional="false"/>
+  <dependency id="vs_1000003" optional="true"/>
+  <text language="7" name="Cheats" description="Cheats"></text>
+  <text language="86" name="Cheats" description="Cheats"></text>
+  <text language="33" name="Cheats" description="Cheats"></text>
+  <text language="34" name="Cheats" description="Cheats"></text>
+  <text language="39" name="Cheats" description="Cheats"></text>
+  <text language="44" name="Cheats" description="Cheats"></text>
+  <text language="49" name="Cheats" description="Cheats"></text>
+  <text language="88" name="Cheats" description="Cheats"></text>
+</content>

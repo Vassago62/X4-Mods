@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Xml Include="content.xml" />
+    <Xml Include="libraries\icons.xml" />
+    <Xml Include="t\0001.xml" />
+    <Xml Include="aiscripts\Cheat_script.xml" />
+    <Xml Include="libraries\equipmentmods.xml" />
+    <Xml Include="libraries\stats.xml" />
+    <Xml Include="md\setup_cheats.xml" />
+    <Xml Include="md\setup.xml" />
+  </ItemGroup>
+</Project>

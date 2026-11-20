@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<mdscript name="AbandonedShipCleanup" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+
+		<cue name="AbandonedShipCleanup_Cue" instantiate="true" checkinterval="10min">
+			<actions>
+				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+				<set_value name="$debug_path" exact="'AbandonedShipCleanup'"/>
+				<set_value name="$DebugFileName" exact="'debug'"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'[%1] - AbandonedShipCleanup Started'.[player.age]" append="false"/>
+
+				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+				<create_list name="$_FoundShips"/>
+				<find_ship name="$_FoundShips" space="player.galaxy" owner="faction.ownerless" multiple="true">
+					<match checkoperational="true"/>
+					<match class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]"/>
+				</find_ship>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Found %2 ships'.[player.age, $_FoundShips.count]" append="true"/>
+
+				<do_if value="$_FoundShips.count gt 0">
+					<do_for_each name="$_FoundShip" in="$_FoundShips" reverse="true">
+						<do_if value="not $_FoundShip.$ejected?">
+							<remove_from_list name="$_FoundShips" list="[$_FoundShip]"/>
+						</do_if>
+					</do_for_each>
+				</do_if>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Filtered to %2 newly abandoned ships'.[player.age, $_FoundShips.count]" append="true"/>
+
+				<do_for_each name="$_FoundShip" in="$_FoundShips">
+					<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 was abandoned %3 ago'.[player.age, $_FoundShip.name, player.age - $_FoundShip.$ejected]" append="true"/>
+					
+					<!--IF AGE GT 10MIN APPLY DAMAGE-->
+					<do_if value="player.age - $_FoundShip.$ejected gt 60min">
+						<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 was destroyed'.[player.age, $_FoundShip.name]" append="true"/>
+						<destroy_object object="$_FoundShip" chance="25"/>
+					</do_if>
+				</do_for_each>
+			</actions>
+		</cue>
+	</cues>
+</mdscript>

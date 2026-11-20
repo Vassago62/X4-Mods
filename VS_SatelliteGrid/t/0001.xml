@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language>
+	<page id="414154" voice="no">
+		<t id="1">..: Satellite Grid :..</t>
+		<t id="2">\033C%1\033X has started exploring \033C%2\033X</t>
+		<t id="3">\033C%1\033X has finished exploring \033C%2\033X</t>
+		<t id="4">%1 has finished exploring %2</t>
+		<t id="5">Center around sector core</t>
+		<t id="6">Which tier Satellites to use</t>
+		<t id="7">Scan for lockboxes</t>
+		<t id="8">Continue to next sector</t>
+		<t id="9">Global blacklist</t>
+		<t id="10">Private blacklist</t>
+		<t id="11">Grid radius</t>
+		<t id="12">\033#FFed5f55#[VASS]\033X Satellite Grid</t>
+		<t id="13">Satellite probes</t>
+		<t id="14">Distance between rings</t>
+		<t id="15">Scan for abandoned ships</t>
+		<t id="16">Scan for anomalies</t>
+		<t id="17">Cheat Mode</t>
+		<t id="19">\033#FFed5f55#[VASS]\033X Cleanup Script</t>
+		<t id="101">Unable to reach destination</t>
+		<t id="105">Add Order tag?</t>
+		<t id="10006">Sector to work in.</t>
+		<t id="10085">Position. Position to start from</t>
+		<t id="10086">Print debug output</t>
+		<t id="20401">Super Advanced Satellite</t>
+		<t id="20402">{20201,20302}</t>
+		<t id="20701">Advanced Resource Probe</t>
+		<t id="20702">{20201,20702}</t>
+	</page>
+</language>

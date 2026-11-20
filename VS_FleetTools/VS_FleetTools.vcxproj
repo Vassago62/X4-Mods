@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <ProjectGuid>{24210a97-4cf3-4976-944f-9f08abf857e5}</ProjectGuid>
+    <RootNamespace>VSFleetTools</RootNamespace>
+    <ProjectName>FleetTools</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(X4_GAME_DIR)\extensions\$(ProjectName)\</OutDir>
+    <ExtensionsToDeleteOnClean>*.cdf;*.cache;*.obj;*.obj.enc;*.ilk;*.ipdb;*.iobj;*.resources;*.tlb;*.tli;*.tlh;*.tmp;*.rsp;*.pgc;*.pgd;*.meta;*.tlog;*.manifest;*.res;*.pch;*.exp;*.idb;*.rep;*.xdc;*.pdb;*_manifest.rc;*.bsc;*.sbr;*.metagen;*.bi</ExtensionsToDeleteOnClean>
+    <CopyLocalDeploymentContent>true</CopyLocalDeploymentContent>
+    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreLinkEventUseInBuild>false</PreLinkEventUseInBuild>
+    <PostBuildEventUseInBuild>false</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <CopyLocalDeploymentContent>true</CopyLocalDeploymentContent>
+    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+    <PreLinkEventUseInBuild>false</PreLinkEventUseInBuild>
+    <PostBuildEventUseInBuild>false</PostBuildEventUseInBuild>
+    <ExtensionsToDeleteOnClean>*.cdf;*.cache;*.obj;*.obj.enc;*.ilk;*.ipdb;*.iobj;*.resources;*.tlb;*.tli;*.tlh;*.tmp;*.rsp;*.pgc;*.pgd;*.meta;*.tlog;*.manifest;*.res;*.pch;*.exp;*.idb;*.rep;*.xdc;*.pdb;*_manifest.rc;*.bsc;*.sbr;*.metagen;*.bi</ExtensionsToDeleteOnClean>
+    <OutDir>$(X4_GAME_DIR)\extensions\$(ProjectName)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>Default</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Xml Include="aiscripts\order.assist.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="aiscripts\order.trade.routine.expert.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="aiscripts\order.trade.routine.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_arg_s_fighter_03_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_arg_s_fighter_04_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_arg_s_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_arg_s_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_arg_s_trans_container_02_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_par_l_destroyer_02_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_par_s_fighter_02_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_par_s_fighter_02_b_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_par_s_heavyfighter_01_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_s_fighter_02_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_s_fighter_02_b_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_s_scout_02_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_s_scout_02_b_macro.xml" />
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_destroyer_01_a_macro.xml" />
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_destroyer_01_b_macro.xml" />
+    <Xml Include="assets\units\size_l\macros\storage_par_l_destroyer_01_a_macro.xml" />
+    <Xml Include="assets\units\size_l\macros\storage_par_l_destroyer_01_b_macro.xml" />
+    <Xml Include="assets\units\size_l\macros\storage_tel_l_destroyer_01_a_macro.xml" />
+    <Xml Include="assets\units\size_l\macros\storage_tel_l_destroyer_01_b_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_bomber_01_a_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_bomber_01_b_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_bomber_02_a_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_frigate_01_a_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_frigate_01_b_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_par_m_corvette_01_a_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_par_m_corvette_01_b_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_par_m_frigate_01_a_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_par_m_frigate_01_b_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_bomber_01_a_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_bomber_01_b_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_frigate_01_a_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_frigate_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_fighter_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_fighter_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_fighter_02_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_fighter_02_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_heavyfighter_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_heavyfighter_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_heavyfighter_02_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_scout_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_scout_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_gen_s_fighter_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_gen_s_fighter_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_par_s_fighter_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_par_s_fighter_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_par_s_scout_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_par_s_scout_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_tel_s_fighter_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_tel_s_fighter_01_b_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_tel_s_scout_01_a_macro.xml" />
+    <Xml Include="assets\units\size_s\macros\storage_tel_s_scout_01_b_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_par_l_trans_container_03_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_par_m_trans_container_03_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_par_s_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_par_s_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_par_xl_resupplier_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_m_trans_container_03_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_s_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_s_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_s_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_02_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_03_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_03_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_04_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_04_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_05_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_05_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_par_l_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_par_l_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_par_l_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_par_l_trans_container_02_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_tel_l_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_tel_l_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_tel_l_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\storage_tel_l_trans_container_02_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_arg_m_trans_container_02_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_par_m_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_par_m_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_par_m_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_par_m_trans_container_02_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_trans_container_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\macros\storage_tel_m_trans_container_02_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_s\macros\storage_arg_s_trans_container_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_arg_xl_builder_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_arg_xl_builder_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_arg_xl_carrier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_arg_xl_carrier_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_arg_xl_resupplier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_arg_xl_resupplier_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_par_xl_carrier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_par_xl_carrier_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_par_xl_carrier_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_par_xl_resupplier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_par_xl_resupplier_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_tel_xl_carrier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_tel_xl_carrier_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_tel_xl_resupplier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\storage_tel_xl_resupplier_01_b_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="content.xml">
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="libraries\aicompat.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="libraries\baskets.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="libraries\icons.xml">
+      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="md\CreateTradeFleet.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="md\CreateMiningFleet.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
