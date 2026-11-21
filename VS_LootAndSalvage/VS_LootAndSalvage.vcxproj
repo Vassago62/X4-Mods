@@ -196,6 +196,9 @@
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="md\LootAndSalvage_Debug.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="t\0001.xml">
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
       <DeploymentContent>true</DeploymentContent>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="LootAndSalvage_Debug" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+		<!--Task 007: debug switch for the Loot and Salvage patches of md.Notifications and md.Conversations.
+			Their debug output (directory satellite_grid) is written only while global.$VS_LootAndSalvage_Debug is 100.
+			Set exact="100" below to turn it on, "0" (default) to turn it off; applied on game start and on every load.-->
+		<cue name="Debug_Init" namespace="this">
+			<actions>
+				<include_actions ref="Set_Debug"/>
+			</actions>
+			<cues>
+				<cue name="Debug_Game_Loaded" instantiate="true">
+					<conditions>
+						<event_game_loaded/>
+					</conditions>
+					<actions>
+						<include_actions ref="Set_Debug"/>
+					</actions>
+				</cue>
+			</cues>
+		</cue>
+
+		<library name="Set_Debug">
+			<actions>
+				<set_value name="global.$VS_LootAndSalvage_Debug" exact="0"/>
+			</actions>
+		</library>
+	</cues>
+</mdscript>

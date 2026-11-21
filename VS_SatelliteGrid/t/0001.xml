@@ -21,12 +21,17 @@
 		<t id="19">\033#FFed5f55#[VASS]\033X Cleanup Script</t>
 		<t id="101">Unable to reach destination</t>
 		<t id="105">Add Order tag?</t>
+		<t id="201">%1 is out of deployables in %2 and will restock at the nearest station that can build them.</t>
+		<t id="202">%1 found no known station that can build and deliver %2. Trying again in 30 minutes.</t>
+		<t id="203">%1 does not have enough money to restock %2. Trying again in 10 minutes.</t>
+		<t id="204">%1 has no free deployable storage for %2. Trying again in 30 minutes.</t>
+		<t id="205">%1 ordered %2 %3 at %4 for %5 Cr.</t>
 		<t id="10006">Sector to work in.</t>
 		<t id="10085">Position. Position to start from</t>
 		<t id="10086">Print debug output</t>
 		<t id="20401">Super Advanced Satellite</t>
-		<t id="20402">{20201,20302}</t>
+		<t id="20402">An improved satellite with a far greater detection range and a reinforced hull. Once deployed it monitors ships, stations and open-frequency communications within its range, and it can be picked up again and redeployed elsewhere.</t>
 		<t id="20701">Advanced Resource Probe</t>
-		<t id="20702">{20201,20702}</t>
+		<t id="20702">An improved resource probe with a reinforced hull that does not wear out. Deployed inside an asteroid field or gas cloud, it analyses which resources the region holds and estimates their yield.</t>
 	</page>
 </language>

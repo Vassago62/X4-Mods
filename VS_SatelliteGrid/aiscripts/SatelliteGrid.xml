@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
-<aiscript name="deploysatellitegrid" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+<aiscript name="deploysatellitegrid" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="2">
 	<order id="DeploySatelliteGrid" name="{414154, 12}" description="{414154, 12}" category="navigation" infinite="true">
 		<params>
 			<param name="destination" type="position" text="{414154, 10006}" comment="Area to deploy Sat Grid. Position">
@@ -39,7 +39,7 @@
 	</interrupts>
 	<init>
 		<set_value name="$debug_path" exact="'satellite_grid'"/>
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Satellite Grid script initialising...'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Satellite Grid script initialising...'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 		<!--<set_order_syncpoint_reached order="this.ship.order"/>-->
 		<set_command_action commandaction="commandaction.standingby"/>
 		
@@ -51,14 +51,14 @@
 			<set_value name="$targetsector" exact="$destination.{1}.sector"/>
 		  </do_if>
 		  <do_else>
-			<debug_text text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
-			<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+			<debug_text text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error" chance="$debugchance"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true" chance="$debugchance"/>
 			<set_value name="$abort"/>
 		  </do_else>
 		</do_elseif>
 		<do_else>
-		  <debug_text text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
-		  <debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+		  <debug_text text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error" chance="$debugchance"/>
+		  <debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true" chance="$debugchance"/>
 		  <set_value name="$abort"/>
 		</do_else>
 		<do_if value="$add_order_tag">
@@ -70,7 +70,7 @@
 		
 		<set_value name="$inittime" exact="player.age"/>
 		
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script initialised. default order: %s'.[player.age, this.ship.knownname, this.ship.defaultorder.name]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script initialised. default order: %s'.[player.age, this.ship.knownname, this.ship.defaultorder.name]" output="false" append="true" chance="$debugchance"/>
 	</init>
 
 	
@@ -79,7 +79,7 @@
 		<label name="start"/>
 		
 		<run_script name="'deploysatellitegrid_script'">
-			<param name = "destination" value="[$Sectors.{$Counter}, $Sectors.{$Counter}.coreposition]"/>
+			<param name = "destination" value="$destination"/>
 			<param name="fs_usecore" value="$fs_usecore"/>
 			<param name="fs_usesat" value="$fs_usesat"/>
 			<param name="grid_radius" value="$grid_radius"/>
@@ -100,16 +100,10 @@
 		
 		<resume label="start"/>
 		
-		<do_if value="this.assignedcontrolled.order and (this.assignedcontrolled.order == this.assignedcontrolled.defaultorder)">
-			<!-- defaultorder is no longer valid or was allowed to finish. should get a new default order. -->
-			<cancel_order order="this.assignedcontrolled.defaultorder"/>
-			<debug_text text="'defaultorder is no longer valid or was allowed to finish. getting a new default order.'" chance="$debugchance"/>
-		</do_if>
-		
 	</actions>
 </attention>
 <on_abort>
-	<debug_to_file directory="'satellite_grid'" name="'debug'" text="'%s: %s Satellite Grid script aborted'.[player.age, this.ship.knownname]" output="false" append="true"/>
+	<debug_to_file directory="'satellite_grid'" name="'debug'" text="'%s: %s Satellite Grid script aborted'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 	<do_if value="$add_order_tag and this.$OldName?">
 		<set_object_name object="this.ship" name="this.$OldName"/>
 		<remove_value name="this.$OldName"/>

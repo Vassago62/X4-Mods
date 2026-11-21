@@ -5,7 +5,6 @@
 		<properties>
 			<identification name="{414154, 20701}" description="{414154, 20702}" deployable="1" unique="0" icon="mapob_resourceprobe_02" />
 			<hull max="200" />
-			<resourceprobe range="10"/>
 		</properties>
 	</macro>
 </macros>

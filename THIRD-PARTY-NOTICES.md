@@ -37,7 +37,7 @@ incomplete without them:
 
 The project files (`.vcxproj`) still list most of these files by name.
 
-## X4Mods_JP by JanPanthera
+## X4Mods_JP and JP_X4Mods_2023 by JanPanthera
 
 Some scripts in this repository were built on the structure of scripts from
 JanPanthera's X4 mods (https://github.com/JanPanthera/X4Mods_JP), which are
@@ -50,6 +50,8 @@ released under the MIT License. The scripts concerned are:
 - `VS_LootAndSalvage/md/AbandonedShipCleanup.xml`,
   `VS_LootAndSalvage/aiscripts/LockBoxCollector.xml` and
   `VS_SatelliteGrid/aiscripts/SatelliteGrid.xml` (shared structure)
+
+`VS_SatelliteGrid/aiscripts/order.resupply.xml` builds the ship's complete ammunition table (missiles, countermeasures and deployables) with code derived from `JP_ScriptLibrary/aiscripts/jp.lib.RestockDeployables.xml` in JanPanthera's newer repository JP_X4Mods_2023 (https://github.com/JanPanthera/JP_X4Mods_2023), also released under the MIT License, Copyright (c) 2022 Jan Görl / JanPanthera.
 
 The original licence follows.
 

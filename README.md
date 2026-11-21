@@ -22,7 +22,7 @@ mod's `content.xml`.
 
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
-| Satellite Grid (version 3) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. | none | none |
+| Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Adds a clean-up script for abandoned ships and changes some lockbox drops. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Adds scripts for trade and mining fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research and nanite production modules. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
@@ -36,6 +36,37 @@ Two notes on dependencies:
   two changes. This is harmless.
 - Cheats can add Terran content even when Terran is not installed. That option
   is off by default.
+- The Super Advanced Satellite (mk3) and the Advanced Resource Probe have no
+  closed-loop production recipe. With Player Shipyard installed, they can be
+  built from raw materials with its "Player" build method. The probe does not
+  wear out.
+
+## Satellite Grid restock
+
+A satellite grid uses up satellites as it deploys them. When the ship has none
+left, it restocks itself. This has not yet been tested in game.
+
+1. The ship looks for the nearest station that you know. The station must not
+   be hostile, must be able to build the satellites, and must have the
+   resources for at least one.
+2. It orders as many satellites as that station can build. The amount is
+   limited to the free storage on the ship and to what you can afford. The
+   logbook shows the amount and the price.
+3. The order is an Equip order. The ship flies to the station, docks, and waits
+   for the satellites to be built. Then the grid order starts again and
+   carries on.
+4. If the station does not deliver, the ship tries the next nearest station.
+   It tries up to 5 stations. If all of them fail, it waits 30 minutes and
+   starts the search again.
+5. The game shows each restock problem once, not on every retry.
+
+Other restock cases:
+
+- If you cannot afford one satellite, the ship waits 10 minutes before it
+  tries again.
+- If the ship has no free storage for satellites, it waits 30 minutes.
+- Stations you own are not charged. Whether the price is charged as shown is
+  not yet confirmed in game.
 
 ## Nanite research and production modules
 
@@ -156,8 +187,11 @@ that are not in the clone, so a build from a clone may report missing files.
 
 - Not tested in the game. Behaviour, load order and optional dependencies are
   not yet confirmed.
-- The satellite grid order has a known bug at `aiscripts/SatelliteGrid.xml`,
-  line 82. It is not fixed in this release.
+- Satellite Grid restock: if the station runs out of resources while the ship
+  is on its way, the ship can wait docked at that station. To move on, cancel
+  the ship's Equip order in the order list. The ship then tries the next
+  station. A time limit that moves on by itself is a planned follow-up. Not yet
+  confirmed in game.
 - Some selectors do not match in 9.00. The game logs errors for
   `order.assist.xml`, two selectors in `libraries/drops.xml`, and two in
   `libraries/equipmentmods.xml`.
@@ -165,9 +199,22 @@ that are not in the clone, so a build from a clone may report missing files.
   does not exist.
 - Several patches are whole-block copies from 2022. Some do not match 9.00 and
   may need rewriting.
-- Several scripts write debug files into the game's debug folder, for example
-  a `satellite_grid` folder. This logging is always on and is not yet switched
-  off.
+- Satellite Grid restock: if the ship's storage is full of other deployables,
+  no satellites can be added. The game shows one message and tries again every
+  30 minutes. Accepted; not yet confirmed in game.
+- Satellite Grid: after a restock, the "finished exploring" message may not
+  appear on the next pass if no new satellite was placed. Accepted; not yet
+  confirmed in game.
+- Debug files are off by default, with these exceptions:
+  - The Satellite Grid writes its debug files only when "Print debug output" is
+    ticked in the grid order's advanced settings.
+  - Loot and Salvage writes its conversation debug to the `satellite_grid`
+    folder. That output is switched by `md/LootAndSalvage_Debug.xml`. The value
+    there is 0 (off). Set it to 100 to turn it on. It applies when the game
+    starts or loads.
+  - Other Loot and Salvage debug files, in the `lockbox_collector`,
+    `Abandoned Ship Explorer` and `AbandonedShipCleanup` folders, are still
+    written. They are not yet switched off.
 - The Cheats mod can add a Terran ware without requiring the Terran DLC. The
   option is off by default.
 - The mod's S and M engines and shields fit its S and M ships. This comes from
@@ -251,6 +298,35 @@ that are not in the clone, so a build from a clone may report missing files.
   production and fitting of these items changes is not yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-21: Satellite Grid restock fix
+
+- Satellite Grid is now version 4. Loot and Salvage is now version 2.
+- The grid order from the menu now starts. Before this fix, the menu order
+  could not start a grid.
+- Restock is rewritten. When the ship runs out of satellites, it orders them
+  at the nearest known station that can build them and has the resources. The
+  amount is limited by the station's stock, the ship's free storage and your
+  money. The ship flies to the station, docks and waits for the build. Then the
+  grid carries on.
+- If a station fails, the ship tries others, up to 5. After that it waits 30
+  minutes before it starts again.
+- Each restock problem is shown once, not on every retry.
+- The "finished exploring" message now appears when the outer ring is done.
+- The Super Advanced Satellite and the Advanced Resource Probe have their order
+  icon again. Both have new descriptions. The probe's unused range setting is
+  removed. The probe still does not wear out.
+- The Super Advanced Satellite and the Advanced Resource Probe no longer have a
+  closed-loop recipe. With Player Shipyard installed, they can be built from
+  raw materials with its "Player" build method.
+- Debug output is off by default. The Satellite Grid uses the "Print debug
+  output" option in the grid order. Loot and Salvage's conversation debug is
+  switched by `md/LootAndSalvage_Debug.xml`.
+- Known limitation: if a station runs out of resources during the trip, the
+  ship can wait docked there. Cancel its Equip order to move on. See "Known
+  limitations".
+- Old saves: a grid that was already running may restart once. Not yet tested
+  in game.
 
 ### 2026-11-21: Player Shipyard nanite research
 

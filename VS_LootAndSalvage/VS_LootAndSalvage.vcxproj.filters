@@ -10,6 +10,7 @@
     <Xml Include="md\notifications.xml" />
     <Xml Include="md\conversations.xml" />
     <Xml Include="md\PlayerLootBoxCollector.xml" />
+    <Xml Include="md\LootAndSalvage_Debug.xml" />
     <Xml Include="aiscripts\AbandonedShipExplorer.xml" />
     <Xml Include="aiscripts\move.claim.xml" />
     <Xml Include="md\AbandonedShipCleanup.xml" />
