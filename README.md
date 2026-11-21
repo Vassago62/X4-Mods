@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 3) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Adds a clean-up script for abandoned ships and changes some lockbox drops. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Adds scripts for trade and mining fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
+| Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research and nanite production modules. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
 | DLC Patches | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate and Boron DLCs, and some Ventures wares. Adds production methods and icons, and grants some blueprints. | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
@@ -36,6 +36,65 @@ Two notes on dependencies:
   two changes. This is harmless.
 - Cheats can add Terran content even when Terran is not installed. That option
   is off by default.
+
+## Nanite research and production modules
+
+Player Shipyard adds three research projects. They unlock faster versions of
+ten production modules. The same research also gates the Mk4 to Mk6 custom
+engines and shields.
+
+### The research projects
+
+| Project | Needs first | Unlocks |
+|---|---|---|
+| Nanite Production I | Production Module research (vanilla) | Mk2 nanite modules (2 times the speed). Mk4 engines and shields, and the L Mk2 engine. |
+| Nanite Production II | Nanite Production I | Mk3 nanite modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. |
+| Nanite Production III | Nanite Production II | Mk4 nanite modules (8 times the speed). Mk6 shields. |
+
+- Each project is done at the research module of your player headquarters,
+  as in vanilla. The headquarters must be unlocked first.
+- Nanite Production II and III also need the Terran computronic substrate.
+  III also needs silicon carbide. Both wares must be delivered to the
+  headquarters.
+- The three projects can be selected in custom game starts.
+
+### Faster production modules
+
+Each tier gives you a faster version of the production modules you already
+own the normal blueprint for:
+
+| Version | Speed | Build cost, compared with the standard module |
+|---|---|---|
+| Mk2 | 2 times | 2.2 times |
+| Mk3 | 4 times | 4.4 times |
+| Mk4 | 8 times | 8.8 times |
+
+- The ten products are: energy cells, refined metals, graphene, hull parts,
+  microchips, quantum tubes, claytronics, computronic substrate, metallic
+  microlattice and silicon carbide.
+- Each version uses the same inputs per cycle as the standard module. The
+  cycle is shorter.
+- Each version also has a "Player" recipe. It uses raw materials, with about
+  15% more material.
+- You receive a version when its tier is researched. You also receive it later,
+  when you get the normal blueprint for that product.
+- The marks of the nanite modules are separate from the marks of the
+  equipment. A Mk4 nanite module needs Nanite Production III. A Mk4 engine
+  needs Nanite Production I.
+
+### Equipment gate
+
+- Until the matching project is done, these items cannot be built or fitted.
+  Their blueprints can still be bought from Terran and Pioneer faction
+  representatives.
+- Nanite Production I gates the Mk4 engines (S combat, M combat and M travel),
+  the Mk4 shields (S, M01, M02 and L), and the L Mk2 engine.
+- Nanite Production II gates the Mk5 engines and shields and the L Mk3 engine.
+- Nanite Production III gates the Mk6 shields (S and L).
+- The yacht engine and yacht shield are not gated.
+- Items already fitted are not affected.
+- NPC factions are not affected, as far as the game files show. This is not yet
+  confirmed in game.
 
 ## Install and build
 
@@ -72,7 +131,8 @@ working copy and are left out on purpose. Without them, the mods are
 incomplete.
 
 - `VS_PlayerShipyard/t/0001.xml`, the English text page. It contains Egosoft
-  text. Player Shipyard has no English text in this repository.
+  text. Player Shipyard has no English text in this repository. The names and
+  descriptions of the nanite research and modules are on this page too.
 - `VS_PlayerShipyard/assets/`: the textures and the macro files. No component
   files remain there. The ships reference Egosoft's Terran DLC ship definitions
   and models by name. No Egosoft model or ship definition file is in this
@@ -177,8 +237,46 @@ that are not in the clone, so a build from a clone may report missing files.
 - Player Shipyard needs its unpublished assets and English text to work fully.
   DLC Patches lacks one patch file, the Pirate story patch. See "What is not in
   this repository".
+- The nanite research and modules are not yet tested in game. These points are
+  not yet confirmed: the nanite modules really produce faster on player
+  stations; the speed versions stay out of the build method list; the icons of
+  the three Terran-based modules (computronic substrate, metallic microlattice
+  and silicon carbide); and the equipment gate (Mk4 to Mk6 items cannot be built
+  or fitted before their research, and can still be bought).
+- Old saves: the research appears when the game loads. Blueprints you already
+  own for Mk4 to Mk6 equipment cannot be built or fitted until the matching
+  project is done. Items already fitted are not affected. Faster module
+  versions are added for the modules you own, as each tier is researched.
+- NPC factions are not gated, as far as the game files show. Whether NPC
+  production and fitting of these items changes is not yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-21: Player Shipyard nanite research
+
+- Adds three research projects: Nanite Production I, II and III. They are done
+  at the research module of the player headquarters, after the vanilla
+  Production Module research. Each project needs the one before it. They can be
+  selected in custom game starts.
+- Each project unlocks faster versions of ten production modules: energy cells,
+  refined metals, graphene, hull parts, microchips, quantum tubes, claytronics,
+  computronic substrate, metallic microlattice and silicon carbide. The
+  versions are Mk2 (2 times the speed), Mk3 (4 times) and Mk4 (8 times). They
+  use the same inputs per cycle. They cost 2.2, 4.4 and 8.8 times the standard
+  module to build.
+- The faster modules have a raw-materials "Player" recipe, with about 15% more
+  material.
+- Mk4 to Mk6 engines and shields are gated by research. Nanite Production I
+  unlocks the Mk4 engines and shields and the L Mk2 engine. II unlocks the Mk5
+  engines and shields and the L Mk3 engine. III unlocks the Mk6 shields. The
+  blueprints can still be bought. The items cannot be built or fitted until
+  the research is done.
+- The yacht engine and shield are not gated. NPC factions are not affected, as
+  far as the game files show. This is not yet confirmed in game.
+- Player Shipyard is now version 3.
+- Old saves: the research appears, but blueprints you already own for Mk4 to
+  Mk6 cannot be built or fitted until the matching project is done. Items
+  already fitted are not affected.
 
 ### 2026-11-21: Player Shipyard engine and shield marks renumbered
 

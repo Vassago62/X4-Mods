@@ -60,6 +60,37 @@
     <Xml Include="assets\props\Engines\macros\engine_pla_l_allround_01_mk3_macro.xml" />
     <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_equip_l_macro.xml" />
     <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_equip_m_dockarea_01_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_energycells_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_energycells_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_energycells_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_refinedmetals_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_refinedmetals_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_refinedmetals_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_graphene_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_graphene_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_graphene_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_hullparts_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_hullparts_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_hullparts_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_microchips_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_microchips_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_microchips_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_quantumtubes_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_quantumtubes_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_quantumtubes_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_claytronics_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_claytronics_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_claytronics_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_computronicsubstrate_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_computronicsubstrate_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_computronicsubstrate_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite8_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_siliconcarbide_nanite2_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_siliconcarbide_nanite4_macro.xml" />
+    <Xml Include="assets\structures\production\macros\prod_pla_siliconcarbide_nanite8_macro.xml" />
+    <Xml Include="md\playershipyard_nanite.xml" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\fx\gui\textures\ships\ship_pla_s_scout_01_a_macro.gz" />

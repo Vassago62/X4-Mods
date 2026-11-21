@@ -245,6 +245,96 @@
     <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_ships_m_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_energycells_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_energycells_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_energycells_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_refinedmetals_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_refinedmetals_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_refinedmetals_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_graphene_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_graphene_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_graphene_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_hullparts_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_hullparts_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_hullparts_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_microchips_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_microchips_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_microchips_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_quantumtubes_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_quantumtubes_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_quantumtubes_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_claytronics_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_claytronics_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_claytronics_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_computronicsubstrate_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_computronicsubstrate_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_computronicsubstrate_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_siliconcarbide_nanite2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_siliconcarbide_nanite4_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\structures\production\macros\prod_pla_siliconcarbide_nanite8_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="assets\units\size_l\macros\ship_pla_l_destroyer_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -326,6 +416,9 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="md\setup_playershipyard.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="md\playershipyard_nanite.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="t\0001.xml">

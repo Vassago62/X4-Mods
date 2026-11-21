@@ -1,6 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE icons SYSTEM "../../_X4Unpacked/libraries/icons.dtd" >
 <icons>
+	<icon name="module_prod_pla_energycells_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_gen_energycells_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_energycells_nanite4_macro" texture="assets\textures\ui\stationmodules\prod_gen_energycells_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_energycells_nanite8_macro" texture="assets\textures\ui\stationmodules\prod_gen_energycells_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_refinedmetals_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_gen_refinedmetals_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_refinedmetals_nanite4_macro" texture="assets\textures\ui\stationmodules\prod_gen_refinedmetals_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_refinedmetals_nanite8_macro" texture="assets\textures\ui\stationmodules\prod_gen_refinedmetals_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_graphene_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_gen_graphene_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_graphene_nanite4_macro" texture="assets\textures\ui\stationmodules\prod_gen_graphene_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_graphene_nanite8_macro" texture="assets\textures\ui\stationmodules\prod_gen_graphene_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_hullparts_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_gen_hullparts_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_hullparts_nanite4_macro" texture="assets\textures\ui\stationmodules\prod_gen_hullparts_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_hullparts_nanite8_macro" texture="assets\textures\ui\stationmodules\prod_gen_hullparts_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_microchips_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_gen_microchips_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_microchips_nanite4_macro" texture="assets\textures\ui\stationmodules\prod_gen_microchips_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_microchips_nanite8_macro" texture="assets\textures\ui\stationmodules\prod_gen_microchips_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_quantumtubes_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_gen_quantumtubes_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_quantumtubes_nanite4_macro" texture="assets\textures\ui\stationmodules\prod_gen_quantumtubes_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_quantumtubes_nanite8_macro" texture="assets\textures\ui\stationmodules\prod_gen_quantumtubes_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_claytronics_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_gen_claytronics_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_claytronics_nanite4_macro" texture="assets\textures\ui\stationmodules\prod_gen_claytronics_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_claytronics_nanite8_macro" texture="assets\textures\ui\stationmodules\prod_gen_claytronics_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_computronicsubstrate_nanite2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_computronicsubstrate_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_computronicsubstrate_nanite4_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_computronicsubstrate_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_computronicsubstrate_nanite8_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_computronicsubstrate_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_metallicmicrolattice_nanite2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_metallicmicrolattice_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_metallicmicrolattice_nanite4_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_metallicmicrolattice_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_metallicmicrolattice_nanite8_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_metallicmicrolattice_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_siliconcarbide_nanite2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_siliconcarbide_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_siliconcarbide_nanite4_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_siliconcarbide_macro.tga" height="256" width="256"></icon>
+	<icon name="module_prod_pla_siliconcarbide_nanite8_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_siliconcarbide_macro.tga" height="256" width="256"></icon>
+
 	<icon name="module_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\stationmodules\*.tga" height="256" width="256"></icon>
 	<icon name="ship_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\ships\*.tga" height="256" width="256"></icon>
 	<icon name="upgrade_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\upgrades\*.tga" height="256" width="256"></icon>

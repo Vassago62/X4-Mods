@@ -2,7 +2,330 @@
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
 	<add sel="/wares/production">
 		<method id="player" name="{414157,101}" />
+		<method id="nanite2" name="{414162,1202}" tags="noplayerbuild" />
+		<method id="nanite4" name="{414162,1204}" tags="noplayerbuild" />
+		<method id="nanite8" name="{414162,1208}" tags="noplayerbuild" />
 	</add>
+
+	<!-- NANITE PRODUCTION METHODS (task 006) -->
+	<add sel="//ware[@id='energycells']">
+		<production time="30" amount="175" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<effects>
+				<effect type="sunlight" product="1" />
+				<effect type="work" product="0.43" />
+			</effects>
+		</production>
+		<production time="15" amount="175" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<effects>
+				<effect type="sunlight" product="1" />
+				<effect type="work" product="0.43" />
+			</effects>
+		</production>
+		<production time="7.5" amount="175" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<effects>
+				<effect type="sunlight" product="1" />
+				<effect type="work" product="0.43" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='refinedmetals']">
+		<production time="75" amount="88" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="90" />
+				<ware ware="ore" amount="240" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.43" />
+			</effects>
+		</production>
+		<production time="37.5" amount="88" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="90" />
+				<ware ware="ore" amount="240" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.43" />
+			</effects>
+		</production>
+		<production time="18.75" amount="88" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="90" />
+				<ware ware="ore" amount="240" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.43" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='graphene']">
+		<production time="120" amount="96" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="80" />
+				<ware ware="methane" amount="320" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.46" />
+			</effects>
+		</production>
+		<production time="60" amount="96" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="80" />
+				<ware ware="methane" amount="320" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.46" />
+			</effects>
+		</production>
+		<production time="30" amount="96" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="80" />
+				<ware ware="methane" amount="320" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.46" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='hullparts']">
+		<production time="450" amount="294" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="80" />
+				<ware ware="graphene" amount="40" />
+				<ware ware="refinedmetals" amount="280" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.37" />
+			</effects>
+		</production>
+		<production time="225" amount="294" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="80" />
+				<ware ware="graphene" amount="40" />
+				<ware ware="refinedmetals" amount="280" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.37" />
+			</effects>
+		</production>
+		<production time="112.5" amount="294" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="80" />
+				<ware ware="graphene" amount="40" />
+				<ware ware="refinedmetals" amount="280" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.37" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='microchips']">
+		<production time="300" amount="72" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="50" />
+				<ware ware="siliconwafers" amount="200" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.36" />
+			</effects>
+		</production>
+		<production time="150" amount="72" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="50" />
+				<ware ware="siliconwafers" amount="200" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.36" />
+			</effects>
+		</production>
+		<production time="75" amount="72" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="50" />
+				<ware ware="siliconwafers" amount="200" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.36" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='quantumtubes']">
+		<production time="360" amount="94" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="40" />
+				<ware ware="graphene" amount="116" />
+				<ware ware="superfluidcoolant" amount="30" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.53" />
+			</effects>
+		</production>
+		<production time="180" amount="94" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="40" />
+				<ware ware="graphene" amount="116" />
+				<ware ware="superfluidcoolant" amount="30" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.53" />
+			</effects>
+		</production>
+		<production time="90" amount="94" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="40" />
+				<ware ware="graphene" amount="116" />
+				<ware ware="superfluidcoolant" amount="30" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.53" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='claytronics']">
+		<production time="450" amount="108" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="antimattercells" amount="100" />
+				<ware ware="energycells" amount="140" />
+				<ware ware="microchips" amount="160" />
+				<ware ware="quantumtubes" amount="100" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.34" />
+			</effects>
+		</production>
+		<production time="225" amount="108" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="antimattercells" amount="100" />
+				<ware ware="energycells" amount="140" />
+				<ware ware="microchips" amount="160" />
+				<ware ware="quantumtubes" amount="100" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.34" />
+			</effects>
+		</production>
+		<production time="112.5" amount="108" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="antimattercells" amount="100" />
+				<ware ware="energycells" amount="140" />
+				<ware ware="microchips" amount="160" />
+				<ware ware="quantumtubes" amount="100" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.34" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='computronicsubstrate']">
+		<production time="300" amount="98" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="4000" />
+				<ware ware="hydrogen" amount="2000" />
+				<ware ware="ore" amount="3000" />
+				<ware ware="silicon" amount="3000" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.1" />
+			</effects>
+		</production>
+		<production time="150" amount="98" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="4000" />
+				<ware ware="hydrogen" amount="2000" />
+				<ware ware="ore" amount="3000" />
+				<ware ware="silicon" amount="3000" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.1" />
+			</effects>
+		</production>
+		<production time="75" amount="98" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="4000" />
+				<ware ware="hydrogen" amount="2000" />
+				<ware ware="ore" amount="3000" />
+				<ware ware="silicon" amount="3000" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.1" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='metallicmicrolattice']">
+		<production time="90" amount="190" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="50" />
+				<ware ware="helium" amount="130" />
+				<ware ware="ore" amount="50" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.2" />
+			</effects>
+		</production>
+		<production time="45" amount="190" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="50" />
+				<ware ware="helium" amount="130" />
+				<ware ware="ore" amount="50" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.2" />
+			</effects>
+		</production>
+		<production time="22.5" amount="190" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="50" />
+				<ware ware="helium" amount="130" />
+				<ware ware="ore" amount="50" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.2" />
+			</effects>
+		</production>
+	</add>
+
+	<add sel="//ware[@id='siliconcarbide']">
+		<production time="150" amount="48" method="nanite2" name="{414162,1202}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="200" />
+				<ware ware="metallicmicrolattice" amount="2" />
+				<ware ware="methane" amount="400" />
+				<ware ware="silicon" amount="300" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.2" />
+			</effects>
+		</production>
+		<production time="75" amount="48" method="nanite4" name="{414162,1204}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="200" />
+				<ware ware="metallicmicrolattice" amount="2" />
+				<ware ware="methane" amount="400" />
+				<ware ware="silicon" amount="300" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.2" />
+			</effects>
+		</production>
+		<production time="37.5" amount="48" method="nanite8" name="{414162,1208}" tags="noplayerbuild">
+			<primary>
+				<ware ware="energycells" amount="200" />
+				<ware ware="metallicmicrolattice" amount="2" />
+				<ware ware="methane" amount="400" />
+				<ware ware="silicon" amount="300" />
+			</primary>
+			<effects>
+				<effect type="work" product="0.2" />
+			</effects>
+		</production>
+	</add>
+
 	<!-- EQUIPMENT -->
 	<!--Engines-->
 	<add sel="//ware[@id='thruster_gen_l_allround_01_mk1']">
@@ -851,6 +1174,940 @@
 			<owner faction="player" />
 		</ware>
 
+		<!--Nanite production modules (task 006)-->
+		<ware id="module_pla_prod_energycells_nanite2" name="{414162,2121}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="3110402" average="3659295" max="4208189" />
+			<production time="756" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="572" />
+					<ware ware="energycells" amount="1144" />
+					<ware ware="hullparts" amount="2092" />
+				</primary>
+			</production>
+			<production time="756" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="10016" />
+					<ware ware="helium" amount="655" />
+					<ware ware="hydrogen" amount="1969" />
+					<ware ware="methane" amount="3596" />
+					<ware ware="ore" amount="6249" />
+					<ware ware="silicon" amount="6072" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_energycells_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_energycells_nanite4" name="{414162,2141}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="6220804" average="7318590" max="8416377" />
+			<production time="756" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="1144" />
+					<ware ware="energycells" amount="2288" />
+					<ware ware="hullparts" amount="4184" />
+				</primary>
+			</production>
+			<production time="756" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="20032" />
+					<ware ware="helium" amount="1310" />
+					<ware ware="hydrogen" amount="3937" />
+					<ware ware="methane" amount="7193" />
+					<ware ware="ore" amount="12498" />
+					<ware ware="silicon" amount="12144" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_energycells_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_energycells_nanite8" name="{414162,2181}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="12441607" average="14637181" max="16832754" />
+			<production time="756" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="2288" />
+					<ware ware="energycells" amount="4576" />
+					<ware ware="hullparts" amount="8369" />
+				</primary>
+			</production>
+			<production time="756" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="40066" />
+					<ware ware="helium" amount="2619" />
+					<ware ware="hydrogen" amount="7875" />
+					<ware ware="methane" amount="14386" />
+					<ware ware="ore" amount="24998" />
+					<ware ware="silicon" amount="24287" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_energycells_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_refinedmetals_nanite2" name="{414162,2221}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="433908" average="510479" max="587050" />
+			<production time="514" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="79" />
+					<ware ware="energycells" amount="161" />
+					<ware ware="hullparts" amount="297" />
+				</primary>
+			</production>
+			<production time="514" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="1399" />
+					<ware ware="helium" amount="90" />
+					<ware ware="hydrogen" amount="272" />
+					<ware ware="methane" amount="501" />
+					<ware ware="ore" amount="887" />
+					<ware ware="silicon" amount="839" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_refinedmetals_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_refinedmetals_nanite4" name="{414162,2241}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="867816" average="1020958" max="1174100" />
+			<production time="514" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="158" />
+					<ware ware="energycells" amount="321" />
+					<ware ware="hullparts" amount="594" />
+				</primary>
+			</production>
+			<production time="514" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="2798" />
+					<ware ware="helium" amount="181" />
+					<ware ware="hydrogen" amount="544" />
+					<ware ware="methane" amount="1002" />
+					<ware ware="ore" amount="1774" />
+					<ware ware="silicon" amount="1677" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_refinedmetals_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_refinedmetals_nanite8" name="{414162,2281}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="1735633" average="2041917" max="2348201" />
+			<production time="514" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="317" />
+					<ware ware="energycells" amount="642" />
+					<ware ware="hullparts" amount="1188" />
+				</primary>
+			</production>
+			<production time="514" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="5605" />
+					<ware ware="helium" amount="363" />
+					<ware ware="hydrogen" amount="1091" />
+					<ware ware="methane" amount="2008" />
+					<ware ware="ore" amount="3549" />
+					<ware ware="silicon" amount="3365" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_refinedmetals_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_graphene_nanite2" name="{414162,2321}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="336525" average="395912" max="455299" />
+			<production time="482" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="62" />
+					<ware ware="energycells" amount="125" />
+					<ware ware="hullparts" amount="229" />
+				</primary>
+			</production>
+			<production time="482" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="1090" />
+					<ware ware="helium" amount="71" />
+					<ware ware="hydrogen" amount="213" />
+					<ware ware="methane" amount="391" />
+					<ware ware="ore" amount="684" />
+					<ware ware="silicon" amount="658" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_graphene_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_graphene_nanite4" name="{414162,2341}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="673050" average="791824" max="910598" />
+			<production time="482" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="123" />
+					<ware ware="energycells" amount="251" />
+					<ware ware="hullparts" amount="458" />
+				</primary>
+			</production>
+			<production time="482" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="2172" />
+					<ware ware="helium" amount="141" />
+					<ware ware="hydrogen" amount="423" />
+					<ware ware="methane" amount="778" />
+					<ware ware="ore" amount="1368" />
+					<ware ware="silicon" amount="1306" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_graphene_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_graphene_nanite8" name="{414162,2381}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="1346101" average="1583648" max="1821195" />
+			<production time="482" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="246" />
+					<ware ware="energycells" amount="502" />
+					<ware ware="hullparts" amount="915" />
+				</primary>
+			</production>
+			<production time="482" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="4343" />
+					<ware ware="helium" amount="282" />
+					<ware ware="hydrogen" amount="847" />
+					<ware ware="methane" amount="1555" />
+					<ware ware="ore" amount="2733" />
+					<ware ware="silicon" amount="2611" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_graphene_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_hullparts_nanite2" name="{414162,2421}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="7348427" average="8645208" max="9941989" />
+			<production time="862" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedcomposites" amount="1877" />
+					<ware ware="energycells" amount="2985" />
+					<ware ware="plasmaconductors" amount="2702" />
+				</primary>
+			</production>
+			<production time="862" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="27498" />
+					<ware ware="helium" amount="33303" />
+					<ware ware="methane" amount="33258" />
+					<ware ware="ore" amount="8721" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_hullparts_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_hullparts_nanite4" name="{414162,2441}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="14696854" average="17290416" max="19883978" />
+			<production time="862" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedcomposites" amount="3753" />
+					<ware ware="energycells" amount="5971" />
+					<ware ware="plasmaconductors" amount="5403" />
+				</primary>
+			</production>
+			<production time="862" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="54987" />
+					<ware ware="helium" amount="66594" />
+					<ware ware="methane" amount="66502" />
+					<ware ware="ore" amount="17438" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_hullparts_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_hullparts_nanite8" name="{414162,2481}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="29393707" average="34580832" max="39767957" />
+			<production time="862" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedcomposites" amount="7506" />
+					<ware ware="energycells" amount="11942" />
+					<ware ware="plasmaconductors" amount="10806" />
+				</primary>
+			</production>
+			<production time="862" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="109974" />
+					<ware ware="helium" amount="133188" />
+					<ware ware="methane" amount="133004" />
+					<ware ware="ore" amount="34876" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_hullparts_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_microchips_nanite2" name="{414162,2521}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="9069432" average="10669921" max="12270410" />
+			<production time="888" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="1668" />
+					<ware ware="energycells" amount="3335" />
+					<ware ware="hullparts" amount="6103" />
+				</primary>
+			</production>
+			<production time="888" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="29211" />
+					<ware ware="helium" amount="1909" />
+					<ware ware="hydrogen" amount="5741" />
+					<ware ware="methane" amount="10489" />
+					<ware ware="ore" amount="18230" />
+					<ware ware="silicon" amount="17706" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_microchips_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_microchips_nanite4" name="{414162,2541}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="18138864" average="21339842" max="24540820" />
+			<production time="888" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="3335" />
+					<ware ware="energycells" amount="6670" />
+					<ware ware="hullparts" amount="12206" />
+				</primary>
+			</production>
+			<production time="888" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="58412" />
+					<ware ware="helium" amount="3818" />
+					<ware ware="hydrogen" amount="11478" />
+					<ware ware="methane" amount="20974" />
+					<ware ware="ore" amount="36459" />
+					<ware ware="silicon" amount="35401" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_microchips_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_microchips_nanite8" name="{414162,2581}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="36277727" average="42679683" max="49081639" />
+			<production time="888" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="6670" />
+					<ware ware="energycells" amount="13341" />
+					<ware ware="hullparts" amount="24411" />
+				</primary>
+			</production>
+			<production time="888" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="116824" />
+					<ware ware="helium" amount="7635" />
+					<ware ware="hydrogen" amount="22957" />
+					<ware ware="methane" amount="41947" />
+					<ware ware="ore" amount="72916" />
+					<ware ware="silicon" amount="70802" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_microchips_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_quantumtubes_nanite2" name="{414162,2621}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="4549934" average="5352864" max="6155794" />
+			<production time="803" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="836" />
+					<ware ware="energycells" amount="1674" />
+					<ware ware="hullparts" amount="3067" />
+				</primary>
+			</production>
+			<production time="803" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="14656" />
+					<ware ware="helium" amount="957" />
+					<ware ware="hydrogen" amount="2877" />
+					<ware ware="methane" amount="5261" />
+					<ware ware="ore" amount="9161" />
+					<ware ware="silicon" amount="8874" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_quantumtubes_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_quantumtubes_nanite4" name="{414162,2641}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="9099869" average="10705728" max="12311587" />
+			<production time="803" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="1672" />
+					<ware ware="energycells" amount="3348" />
+					<ware ware="hullparts" amount="6134" />
+				</primary>
+			</production>
+			<production time="803" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="29312" />
+					<ware ware="helium" amount="1914" />
+					<ware ware="hydrogen" amount="5755" />
+					<ware ware="methane" amount="10523" />
+					<ware ware="ore" amount="18322" />
+					<ware ware="silicon" amount="17748" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_quantumtubes_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_quantumtubes_nanite8" name="{414162,2681}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="18199738" average="21411456" max="24623174" />
+			<production time="803" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="3344" />
+					<ware ware="energycells" amount="6697" />
+					<ware ware="hullparts" amount="12267" />
+				</primary>
+			</production>
+			<production time="803" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="58624" />
+					<ware ware="helium" amount="3828" />
+					<ware ware="hydrogen" amount="11509" />
+					<ware ware="methane" amount="21045" />
+					<ware ware="ore" amount="36642" />
+					<ware ware="silicon" amount="35496" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_quantumtubes_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_claytronics_nanite2" name="{414162,2721}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="33764570" average="39723024" max="45681478" />
+			<production time="1049" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedcomposites" amount="12386" />
+					<ware ware="energycells" amount="14456" />
+					<ware ware="plasmaconductors" amount="10421" />
+				</primary>
+			</production>
+			<production time="1049" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="131194" />
+					<ware ware="helium" amount="128443" />
+					<ware ware="methane" amount="157498" />
+					<ware ware="ore" amount="57551" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_claytronics_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_intermediate" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_claytronics_nanite4" name="{414162,2741}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="67529141" average="79446048" max="91362955" />
+			<production time="1049" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedcomposites" amount="24772" />
+					<ware ware="energycells" amount="28912" />
+					<ware ware="plasmaconductors" amount="20843" />
+				</primary>
+			</production>
+			<production time="1049" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="262395" />
+					<ware ware="helium" amount="256897" />
+					<ware ware="methane" amount="315004" />
+					<ware ware="ore" amount="115102" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_claytronics_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_intermediate" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_claytronics_nanite8" name="{414162,2781}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="135058282" average="158892096" max="182725910" />
+			<production time="1049" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedcomposites" amount="49544" />
+					<ware ware="energycells" amount="57825" />
+					<ware ware="plasmaconductors" amount="41686" />
+				</primary>
+			</production>
+			<production time="1049" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="524790" />
+					<ware ware="helium" amount="513795" />
+					<ware ware="methane" amount="630008" />
+					<ware ware="ore" amount="230204" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_claytronics_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_intermediate" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_computronicsubstrate_nanite2" name="{414162,2821}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="9284163" average="10922545" max="12560926" />
+			<production time="800" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="524" />
+					<ware ware="energycells" amount="1514" />
+					<ware ware="siliconcarbide" amount="341" />
+				</primary>
+			</production>
+			<production time="800" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="27975" />
+					<ware ware="helium" amount="11" />
+					<ware ware="hydrogen" amount="12298" />
+					<ware ware="methane" amount="3268" />
+					<ware ware="ore" amount="18451" />
+					<ware ware="silicon" amount="20898" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_computronicsubstrate_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_computronicsubstrate_nanite4" name="{414162,2841}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="18568326" average="21845089" max="25121853" />
+			<production time="800" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="1047" />
+					<ware ware="energycells" amount="3027" />
+					<ware ware="siliconcarbide" amount="682" />
+				</primary>
+			</production>
+			<production time="800" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="55902" />
+					<ware ware="helium" amount="22" />
+					<ware ware="hydrogen" amount="24572" />
+					<ware ware="methane" amount="6536" />
+					<ware ware="ore" amount="36867" />
+					<ware ware="silicon" amount="41761" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_computronicsubstrate_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_computronicsubstrate_nanite8" name="{414162,2881}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="37136651" average="43690178" max="50243706" />
+			<production time="800" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="2094" />
+					<ware ware="energycells" amount="6054" />
+					<ware ware="siliconcarbide" amount="1364" />
+				</primary>
+			</production>
+			<production time="800" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="111805" />
+					<ware ware="helium" amount="45" />
+					<ware ware="hydrogen" amount="49145" />
+					<ware ware="methane" amount="13072" />
+					<ware ware="ore" amount="73735" />
+					<ware ware="silicon" amount="83521" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_computronicsubstrate_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_metallicmicrolattice_nanite2" name="{414162,2921}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="234650" average="276058" max="317467" />
+			<production time="152" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="13" />
+					<ware ware="energycells" amount="40" />
+					<ware ware="siliconcarbide" amount="9" />
+				</primary>
+			</production>
+			<production time="152" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="699" />
+					<ware ware="hydrogen" amount="305" />
+					<ware ware="methane" amount="86" />
+					<ware ware="ore" amount="458" />
+					<ware ware="silicon" amount="522" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_metallicmicrolattice_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_metallicmicrolattice_nanite4" name="{414162,2941}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="469300" average="552116" max="634933" />
+			<production time="152" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="26" />
+					<ware ware="energycells" amount="79" />
+					<ware ware="siliconcarbide" amount="18" />
+				</primary>
+			</production>
+			<production time="152" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="1398" />
+					<ware ware="helium" amount="1" />
+					<ware ware="hydrogen" amount="610" />
+					<ware ware="methane" amount="173" />
+					<ware ware="ore" amount="916" />
+					<ware ware="silicon" amount="1045" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_metallicmicrolattice_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_metallicmicrolattice_nanite8" name="{414162,2981}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="938599" average="1104233" max="1269866" />
+			<production time="152" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="53" />
+					<ware ware="energycells" amount="158" />
+					<ware ware="siliconcarbide" amount="35" />
+				</primary>
+			</production>
+			<production time="152" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="2838" />
+					<ware ware="helium" amount="1" />
+					<ware ware="hydrogen" amount="1244" />
+					<ware ware="methane" amount="335" />
+					<ware ware="ore" amount="1866" />
+					<ware ware="silicon" amount="2117" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_metallicmicrolattice_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_siliconcarbide_nanite2" name="{414162,3021}" description="{414162,1302}" transport="container" volume="1" tags="module">
+			<price min="1560156" average="1835478" max="2110799" />
+			<production time="486" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="88" />
+					<ware ware="energycells" amount="257" />
+					<ware ware="siliconcarbide" amount="57" />
+				</primary>
+			</production>
+			<production time="486" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="4700" />
+					<ware ware="helium" amount="2" />
+					<ware ware="hydrogen" amount="2065" />
+					<ware ware="methane" amount="546" />
+					<ware ware="ore" amount="3099" />
+					<ware ware="silicon" amount="3508" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+			<component ref="prod_pla_siliconcarbide_nanite2_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_siliconcarbide_nanite4" name="{414162,3041}" description="{414162,1304}" transport="container" volume="1" tags="module">
+			<price min="3120313" average="3670955" max="4221598" />
+			<production time="486" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="176" />
+					<ware ware="energycells" amount="515" />
+					<ware ware="siliconcarbide" amount="114" />
+				</primary>
+			</production>
+			<production time="486" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="9401" />
+					<ware ware="helium" amount="4" />
+					<ware ware="hydrogen" amount="4131" />
+					<ware ware="methane" amount="1093" />
+					<ware ware="ore" amount="6197" />
+					<ware ware="silicon" amount="7015" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+			<component ref="prod_pla_siliconcarbide_nanite4_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="module_pla_prod_siliconcarbide_nanite8" name="{414162,3081}" description="{414162,1308}" transport="container" volume="1" tags="module">
+			<price min="6240626" average="7341910" max="8443195" />
+			<production time="486" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="352" />
+					<ware ware="energycells" amount="1030" />
+					<ware ware="siliconcarbide" amount="229" />
+				</primary>
+			</production>
+			<production time="486" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="18807" />
+					<ware ware="helium" amount="8" />
+					<ware ware="hydrogen" amount="8261" />
+					<ware ware="methane" amount="2195" />
+					<ware ware="ore" amount="12395" />
+					<ware ware="silicon" amount="14038" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_production" />
+					<ware ware="research_pla_nanite_03" />
+				</research>
+			</research>
+			<component ref="prod_pla_siliconcarbide_nanite8_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+
+		<!--Nanite research (task 006)-->
+		<ware id="research_pla_nanite_01" name="{414162,101}" description="{414162,102}" transport="research" volume="1" tags="research" sortorder="202">
+			<price min="1" average="1" max="1" />
+			<research time="600">
+				<primary>
+					<ware ware="claytronics" amount="100" />
+					<ware ware="energycells" amount="5000" />
+					<ware ware="microchips" amount="100" />
+					<ware ware="quantumtubes" amount="100" />
+				</primary>
+				<research>
+					<ware ware="research_module_production" />
+				</research>
+			</research>
+		</ware>
+
+		<ware id="research_pla_nanite_02" name="{414162,201}" description="{414162,202}" transport="research" volume="1" tags="research" sortorder="202">
+			<price min="1" average="1" max="1" />
+			<research time="900">
+				<primary>
+					<ware ware="claytronics" amount="300" />
+					<ware ware="computronicsubstrate" amount="50" />
+					<ware ware="energycells" amount="2000" />
+					<ware ware="microchips" amount="150" />
+				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
+			</research>
+		</ware>
+
+		<ware id="research_pla_nanite_03" name="{414162,301}" description="{414162,302}" transport="research" volume="1" tags="research" sortorder="202">
+			<price min="1" average="1" max="1" />
+			<research time="1200">
+				<primary>
+					<ware ware="claytronics" amount="1200" />
+					<ware ware="computronicsubstrate" amount="250" />
+					<ware ware="energycells" amount="3500" />
+					<ware ware="siliconcarbide" amount="300" />
+				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
+			</research>
+		</ware>
+
 		<!--Engines-->
 
 		<ware id="engine_pla_m_combat_01_mk4" name="{414160,2234}" description="{414160,2232}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
@@ -862,6 +2119,9 @@
 					<ware ware="metallicmicrolattice" amount="223" />
 					<ware ware="siliconcarbide" amount="38" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="4" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -872,6 +2132,9 @@
 					<ware ware="ore" amount="1511" />
 					<ware ware="silicon" amount="1716" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="engine_pla_m_combat_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -890,6 +2153,9 @@
 					<ware ware="metallicmicrolattice" amount="233" />
 					<ware ware="siliconcarbide" amount="38" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -900,6 +2166,9 @@
 					<ware ware="ore" amount="1444" />
 					<ware ware="silicon" amount="1646" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="engine_pla_m_travel_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -918,6 +2187,9 @@
 					<ware ware="metallicmicrolattice" amount="139" />
 					<ware ware="siliconcarbide" amount="24" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="2" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -928,6 +2200,9 @@
 					<ware ware="ore" amount="782" />
 					<ware ware="silicon" amount="912" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="engine_pla_s_combat_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -946,6 +2221,9 @@
 					<ware ware="metallicmicrolattice" amount="166" />
 					<ware ware="siliconcarbide" amount="29" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<production time="4" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -956,6 +2234,9 @@
 					<ware ware="ore" amount="931" />
 					<ware ware="silicon" amount="1089" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<component ref="engine_pla_s_combat_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -974,6 +2255,9 @@
 					<ware ware="metallicmicrolattice" amount="199" />
 					<ware ware="siliconcarbide" amount="33" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="8" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -984,6 +2268,9 @@
 					<ware ware="ore" amount="1398" />
 					<ware ware="silicon" amount="1575" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="engine_pla_l_allround_01_mk2_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1002,6 +2289,9 @@
 					<ware ware="metallicmicrolattice" amount="238" />
 					<ware ware="siliconcarbide" amount="39" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<production time="16" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1012,6 +2302,9 @@
 					<ware ware="ore" amount="1692" />
 					<ware ware="silicon" amount="1900" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<component ref="engine_pla_l_allround_01_mk3_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1485,6 +2778,9 @@
 					<ware ware="metallicmicrolattice" amount="43" />
 					<ware ware="siliconcarbide" amount="5" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1495,6 +2791,9 @@
 					<ware ware="ore" amount="83" />
 					<ware ware="silicon" amount="106" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="shield_pla_l_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1513,6 +2812,9 @@
 					<ware ware="metallicmicrolattice" amount="173" />
 					<ware ware="siliconcarbide" amount="24" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1523,6 +2825,9 @@
 					<ware ware="ore" amount="475" />
 					<ware ware="silicon" amount="595" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<component ref="shield_pla_l_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1541,6 +2846,9 @@
 					<ware ware="metallicmicrolattice" amount="676" />
 					<ware ware="siliconcarbide" amount="95" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_03" />
+				</research>
 			</production>
 			<production time="40" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1551,6 +2859,9 @@
 					<ware ware="ore" amount="1896" />
 					<ware ware="silicon" amount="2373" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_03" />
+				</research>
 			</production>
 			<component ref="shield_pla_l_standard_01_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1569,6 +2880,9 @@
 					<ware ware="metallicmicrolattice" amount="6" />
 					<ware ware="siliconcarbide" amount="1" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1579,6 +2893,9 @@
 					<ware ware="ore" amount="37" />
 					<ware ware="silicon" amount="42" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="shield_pla_m_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1597,6 +2914,9 @@
 					<ware ware="metallicmicrolattice" amount="58" />
 					<ware ware="siliconcarbide" amount="14" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1607,6 +2927,9 @@
 					<ware ware="ore" amount="194" />
 					<ware ware="silicon" amount="277" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<component ref="shield_pla_m_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1625,6 +2948,9 @@
 					<ware ware="metallicmicrolattice" amount="6" />
 					<ware ware="siliconcarbide" amount="1" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1635,6 +2961,9 @@
 					<ware ware="ore" amount="37" />
 					<ware ware="silicon" amount="42" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="shield_pla_m_standard_02_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1653,6 +2982,9 @@
 					<ware ware="metallicmicrolattice" amount="72" />
 					<ware ware="siliconcarbide" amount="13" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1663,6 +2995,9 @@
 					<ware ware="ore" amount="198" />
 					<ware ware="silicon" amount="269" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<component ref="shield_pla_m_standard_02_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1679,6 +3014,9 @@
 					<ware ware="energycells" amount="25" />
 					<ware ware="metallicmicrolattice" amount="14" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1686,6 +3024,9 @@
 					<ware ware="helium" amount="11" />
 					<ware ware="ore" amount="4" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="shield_pla_s_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1703,6 +3044,9 @@
 					<ware ware="metallicmicrolattice" amount="22" />
 					<ware ware="siliconcarbide" amount="6" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1712,6 +3056,9 @@
 					<ware ware="ore" amount="7" />
 					<ware ware="silicon" amount="43" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_02" />
+				</research>
 			</production>
 			<component ref="shield_pla_s_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -1730,6 +3077,9 @@
 					<ware ware="metallicmicrolattice" amount="58" />
 					<ware ware="siliconcarbide" amount="18" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_03" />
+				</research>
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -1740,6 +3090,9 @@
 					<ware ware="ore" amount="194" />
 					<ware ware="silicon" amount="305" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_03" />
+				</research>
 			</production>
 			<component ref="shield_pla_s_standard_01_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />

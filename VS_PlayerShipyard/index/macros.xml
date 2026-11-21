@@ -40,6 +40,38 @@
 	<entry name="buildmodule_pla_ships_m_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_ships_m_macro" />
 	<entry name="buildmodule_pla_ships_l_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_ships_l_macro" />
 
+	<!--Production (nanite, task 006)-->
+	<entry name="prod_pla_energycells_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_energycells_nanite2_macro" />
+	<entry name="prod_pla_energycells_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_energycells_nanite4_macro" />
+	<entry name="prod_pla_energycells_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_energycells_nanite8_macro" />
+	<entry name="prod_pla_refinedmetals_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_refinedmetals_nanite2_macro" />
+	<entry name="prod_pla_refinedmetals_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_refinedmetals_nanite4_macro" />
+	<entry name="prod_pla_refinedmetals_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_refinedmetals_nanite8_macro" />
+	<entry name="prod_pla_graphene_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_graphene_nanite2_macro" />
+	<entry name="prod_pla_graphene_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_graphene_nanite4_macro" />
+	<entry name="prod_pla_graphene_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_graphene_nanite8_macro" />
+	<entry name="prod_pla_hullparts_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_hullparts_nanite2_macro" />
+	<entry name="prod_pla_hullparts_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_hullparts_nanite4_macro" />
+	<entry name="prod_pla_hullparts_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_hullparts_nanite8_macro" />
+	<entry name="prod_pla_microchips_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_microchips_nanite2_macro" />
+	<entry name="prod_pla_microchips_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_microchips_nanite4_macro" />
+	<entry name="prod_pla_microchips_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_microchips_nanite8_macro" />
+	<entry name="prod_pla_quantumtubes_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_quantumtubes_nanite2_macro" />
+	<entry name="prod_pla_quantumtubes_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_quantumtubes_nanite4_macro" />
+	<entry name="prod_pla_quantumtubes_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_quantumtubes_nanite8_macro" />
+	<entry name="prod_pla_claytronics_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_claytronics_nanite2_macro" />
+	<entry name="prod_pla_claytronics_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_claytronics_nanite4_macro" />
+	<entry name="prod_pla_claytronics_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_claytronics_nanite8_macro" />
+	<entry name="prod_pla_computronicsubstrate_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_computronicsubstrate_nanite2_macro" />
+	<entry name="prod_pla_computronicsubstrate_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_computronicsubstrate_nanite4_macro" />
+	<entry name="prod_pla_computronicsubstrate_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_computronicsubstrate_nanite8_macro" />
+	<entry name="prod_pla_metallicmicrolattice_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite2_macro" />
+	<entry name="prod_pla_metallicmicrolattice_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite4_macro" />
+	<entry name="prod_pla_metallicmicrolattice_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_metallicmicrolattice_nanite8_macro" />
+	<entry name="prod_pla_siliconcarbide_nanite2_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_siliconcarbide_nanite2_macro" />
+	<entry name="prod_pla_siliconcarbide_nanite4_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_siliconcarbide_nanite4_macro" />
+	<entry name="prod_pla_siliconcarbide_nanite8_macro" value="extensions\PlayerShipyard\assets\structures\production\macros\prod_pla_siliconcarbide_nanite8_macro" />
+
 	<!--Units-->
 	<entry name="ship_pla_s_fighter_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_s\macros\ship_pla_s_fighter_01_a_macro" />
 	<entry name="ship_pla_s_fighter_02_a_macro" value="extensions\PlayerShipyard\assets\units\size_s\macros\ship_pla_s_fighter_02_a_macro" />
