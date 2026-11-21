@@ -1,599 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
-	<replace sel="/droplists/droplist[@id='hidden_common_lockbox']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
+	<!--Loot and Salvage drops on top of X4 9.00. Where 9.00 already drops rare mod parts, its chances and contents apply unchanged.-->
+	<!--Rare mod parts of all three tiers (T1 4, T2 2, T3 1 in 7), one at a time, used by the ship drops below-->
+	<add sel="/droplists/wares[@id='basket_wpsmod_rare_02']" pos="after">
+		<wares id="vs_basket_wpsmod_rare_t123" selection="random">
+			<select weight="4"><ware ware="modpart_enginefuelinjector_t1" amount="1"/></select>
+			<select weight="4"><ware ware="modpart_shieldgeneratorcoil_t1" amount="1"/></select>
+			<select weight="4"><ware ware="modpart_shipnanoweave_t1" amount="1"/></select>
+			<select weight="4"><ware ware="modpart_weaponchamber_t1" amount="1"/></select>
+			<select weight="2"><ware ware="modpart_enginefuelinjector_t2" amount="1"/></select>
+			<select weight="2"><ware ware="modpart_shieldgeneratorcoil_t2" amount="1"/></select>
+			<select weight="2"><ware ware="modpart_shipnanoweave_t2" amount="1"/></select>
+			<select weight="2"><ware ware="modpart_weaponchamber_t2" amount="1"/></select>
+			<select weight="1"><ware ware="modpart_enginefuelinjector_t3" amount="1"/></select>
+			<select weight="1"><ware ware="modpart_shieldgeneratorcoil_t3" amount="1"/></select>
+			<select weight="1"><ware ware="modpart_shipnanoweave_t3" amount="1"/></select>
+			<select weight="1"><ware ware="modpart_weaponchamber_t3" amount="1"/></select>
+		</wares>
+	</add>
+	<!--Ship types without a rare mod part drop in 9.00-->
+	<add sel="/droplists/droplist[@id='ship_small_pirate']">
 		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="10">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
+			<collectable><wares ref="vs_basket_wpsmod_rare_t123"/></collectable>
 		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='hidden_unusual_lockbox']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="20">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='hidden_rare_lockbox']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="50">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='exploration_drops']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="20">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='ship_small_military']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
+	</add>
+	<add sel="/droplists/droplist[@id='ship_small_civilian']">
 		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="10">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='ship_small_pirate']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="10">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='ship_small_civilian']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="10">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='ship_small_xenon']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="10">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='ship_large_military']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="50">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<replace sel="/droplists/droplist[@id='ship_large_xenon']/drop[@macro='sm_gen_wpsmod_rare_01_macro']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="50">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
-		</drop>
-	</replace>
-	<add sel="/droplists/droplist[@id='ship_small_khaak']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="10">
-			<collectable>
-				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
-				</wares>
-			</collectable>
+			<collectable><wares ref="vs_basket_wpsmod_rare_t123"/></collectable>
 		</drop>
 	</add>
 	<add sel="/droplists/droplist[@id='ship_medium_civilian']">
 		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="20">
+			<collectable><wares ref="vs_basket_wpsmod_rare_t123"/></collectable>
+		</drop>
+	</add>
+	<!--Magnetic material and unstable crystals from lockboxes: own drop, as a <wares ref> takes no added selections-->
+	<add sel="/droplists/droplist[@id='hidden_common_lockbox']">
+		<drop macro="sm_gen_wares_rare_01_macro" chance="1">
 			<collectable>
 				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
+					<select weight="1"><ware ware="inv_magneticmaterial" amount="1"/></select>
+					<select weight="1"><ware ware="inv_unstablecrystal" amount="1"/></select>
 				</wares>
 			</collectable>
 		</drop>
 	</add>
-	<add sel="/droplists/droplist[@id='ship_large_civilian']">
-		<drop macro="sm_gen_wpsmod_rare_01_macro" chance="50">
+	<add sel="/droplists/droplist[@id='hidden_unusual_lockbox']">
+		<drop macro="sm_gen_wares_common_01_macro" chance="24">
 			<collectable>
 				<wares selection="random">
-					<select weight="4">
-						<ware ware="modpart_enginefuelinjector_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shieldgeneratorcoil_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_shipnanoweave_t1" amount="1" />
-					</select>
-					<select weight="4">
-						<ware ware="modpart_weaponchamber_t1" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_enginefuelinjector_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shieldgeneratorcoil_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_shipnanoweave_t2" amount="1" />
-					</select>
-					<select weight="2">
-						<ware ware="modpart_weaponchamber_t2" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_enginefuelinjector_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shieldgeneratorcoil_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_shipnanoweave_t3" amount="1" />
-					</select>
-					<select weight="1">
-						<ware ware="modpart_weaponchamber_t3" amount="1" />
-					</select>
+					<select weight="1"><ware ware="inv_magneticmaterial" min="1" max="2"/></select>
+					<select weight="1"><ware ware="inv_unstablecrystal" min="1" max="2"/></select>
 				</wares>
 			</collectable>
 		</drop>
 	</add>
-	<add sel="/droplists/droplist[@id='hidden_common_lockbox']/drop[@macro='sm_gen_wares_rare_01_macro']/collectable/wares">
-		<select weight="1">
-			<ware ware="inv_magneticmaterial" amount="1"/>
-		</select>
-		<select weight="1">
-			<ware ware="inv_unstablecrystal" amount="1"/>
-		</select>
-	</add>
-	<add sel="/droplists/droplist[@id='hidden_unusual_lockbox']/drop[@macro='sm_gen_wares_common_01_macro']/collectable/wares">
-		<select weight="11">
-			<ware ware="inv_magneticmaterial" min="1" max="2"/>
-		</select>
-		<select weight="11">
-			<ware ware="inv_unstablecrystal" min="1" max="2"/>
-		</select>
-	</add>
-	<add sel="/droplists/droplist[@id='hidden_rare_lockbox']/drop[@macro='sm_gen_wares_common_01_macro']/collectable/wares">
-		<select weight="11">
-			<ware ware="inv_magneticmaterial" min="1" max="6"/>
-		</select>
-		<select weight="11">
-			<ware ware="inv_unstablecrystal" min="1" max="6"/>
-		</select>
+	<add sel="/droplists/droplist[@id='hidden_rare_lockbox']">
+		<drop macro="sm_gen_wares_common_01_macro" chance="24">
+			<collectable>
+				<wares selection="random">
+					<select weight="1"><ware ware="inv_magneticmaterial" min="1" max="6"/></select>
+					<select weight="1"><ware ware="inv_unstablecrystal" min="1" max="6"/></select>
+				</wares>
+			</collectable>
+		</drop>
 	</add>
 </diff>

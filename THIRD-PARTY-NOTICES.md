@@ -15,6 +15,8 @@ derived from Egosoft's satellite and resource probe macros, and to ware, ship
 and other library entries modelled on Egosoft's definitions.
 The prices and production recipes of the Player Shipyard engines and shields are derived from Egosoft's Terran equipment values. The nanite production methods in Player Shipyard re-state Egosoft's production recipes for the products concerned with shorter cycle times, and the prices and recipes of the nanite production modules are derived from Egosoft's production module values.
 
+`VS_LootAndSalvage/aiscripts/LockBoxCollector.xml` (the step that spawns a new lockbox) and `VS_LootAndSalvage/aiscripts/AbandonedShipExplorer.xml` (the step that sends a marine in a boarding pod to claim a ship) follow the sequence of script actions in Egosoft's X4: Foundations game files `md/placedobjects.xml` and `aiscripts/lib.respond.foundabandonedship.xml`, and reuse the short expressions and parameter values needed to call the same game functions, including the lockbox skill-factor formula. The comments and log text in these two files are the mod author's own. Egosoft's game files are not included in this repository, and the MIT licence of this repository does not cover them.
+
 The mods need a legitimate copy of the game, and of each DLC a mod depends on.
 
 ## Files not published
@@ -25,8 +27,6 @@ incomplete without them:
 
 - `VS_PlayerShipyard/t/0001.xml` (the English text page; it contains Egosoft
   text)
-- `VS_LootAndSalvage/md/notifications.xml` (re-states a block of an Egosoft
-  script; held back until it is rewritten)
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml` (patches a
   story script from a paid DLC)
 - everything under `VS_PlayerShipyard/assets/`

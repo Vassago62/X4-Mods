@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<aiscript name="AbandonedShipExplorer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd">
+<aiscript name="AbandonedShipExplorer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
 
 	<order id="AbandonedShipExplorer" name="{414155, 100}" category="navigation" infinite="true">
 		<params>
@@ -22,7 +22,6 @@
 		<requires>
 			<match shiptype="shiptype.lasertower" negate="true"/>
 		</requires>
-		<!--<location object="$anchorspace.{1}" position="$anchorspace.{2}" radius="1km" />-->
 		<location object="@this.$target" condition="this.$target? and @this.$target != null"/>
 	</order>
 
@@ -40,60 +39,65 @@
 	</interrupts>
 
 	<init>
-		<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
-
 		<set_value name="$debug_path" exact="'Abandoned Ship Explorer'"/>
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 Abandoned Ship Explorer script initialising...'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 Abandoned Ship Explorer script initialising...'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 		<set_command command="command.explore"/>
 		<set_command_action commandaction="commandaction.standingby"/>
 
-		<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
-		<set_value name="$marine_retries" exact="0"/>
 		<include_interrupt_actions ref="GetBlacklistgroup"/>
+		<create_list name="$unreachable"/>
 		<do_if value="$add_order_tag">
 			<do_if value="not this.$OldName?">
 				<set_value name="this.$OldName" exact="this.ship.knownname"/>
 			</do_if>
-			<set_object_name object="this.ship" name="'za - ' + this.ship.knownname + '\033#FFA2560B# [#ASE]\033X'"/>
-		</do_if>
-		<do_if value="not $anchorspace">
-			<set_value name="$anchorspace" exact="this.assignedcontrolled"/>
-			<do_if value="@$anchor.exists">
-				<set_value name="$anchorspace" exact="$anchor"/>
-			</do_if>
-			<do_elseif value="this.assignedcontrolled.jobmainsector">
-				<set_value name="$anchorspace" exact="this.assignedcontrolled.jobmainsector"/>
-			</do_elseif>
-			<do_elseif value="@this.assignedcontrolled.commander.sector">
-				<set_value name="$anchorspace" exact="this.assignedcontrolled.commander"/>
-			</do_elseif>
+			<set_object_name object="this.ship" name="'za - ' + this.$OldName + '\033#FFA2560B# [#ASE]\033X'"/>
 		</do_if>
 
-		<do_if value="$anchorspace.{1}.isclass.sector">
-			<set_value name="$targetsector" exact="$anchorspace.{1}" />
+		<!-- Anchor: the position picked in the order ([space, position]), otherwise this ship, its job sector or its commander. -->
+		<do_if value="typeof $anchorspace == datatype.list">
+			<set_value name="$anchorobject" exact="$anchorspace.{1}"/>
 		</do_if>
-		<do_elseif value="$anchorspace.{1}.isclass.zone">
-			<do_if value="$anchorspace.{1}.isclass.highway">
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%1 (%2) was sent to wait in an area inside a highway. This is not supported.  Destination Space: %3 (%4), Position: %5'.[this.ship.knownname, this.ship, $anchorspace.{1}.knownname, $anchorspace.{1}, $anchorspace.{2}]" output="false" append="true"/>
-				<set_value name="$abort"/>
-			</do_if>
-			<do_elseif value="$anchorspace.{1}.sector">
-				<set_value name="$targetsector" exact="$anchorspace.{1}.sector"/>
-				<create_position name="$position" space="$targetsector" value="$targetsector.coreposition" object="$anchorspace.{1}"/>
-			</do_elseif>
-			<do_else>
-				<debug_to_file directory="$debug_path" name="'debug'" text="'This situation where a zone is not in a sector is unaccounted for. Destination Space: %1 (%2), Position: %3'.[$anchorspace.{1}.knownname, $anchorspace.{1}, $anchorspace.{2}]" output="false" append="true"/>
-				<set_value name="$abort"/>
-			</do_else>
+		<do_elseif value="@$anchorspace.exists">
+			<set_value name="$anchorobject" exact="$anchorspace"/>
+		</do_elseif>
+		<do_elseif value="this.assignedcontrolled.jobmainsector">
+			<set_value name="$anchorobject" exact="this.assignedcontrolled.jobmainsector"/>
+		</do_elseif>
+		<do_elseif value="@this.assignedcontrolled.commander.sector">
+			<set_value name="$anchorobject" exact="this.assignedcontrolled.commander"/>
 		</do_elseif>
 		<do_else>
-			<debug_to_file directory="$debug_path" name="'debug'" text="'Input destination is not in a valid space. Destination Space: %1 (%2), Position: %3'.[@$anchorspace.{1}.knownname, $anchorspace.{1}, $anchorspace.{2}]" output="false" append="true"/>
+			<set_value name="$anchorobject" exact="this.assignedcontrolled"/>
+		</do_else>
+
+		<do_if value="@$anchorobject.isclass.highway">
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1 (%2) was sent to wait inside a highway. This is not supported.'.[this.ship.knownname, this.ship]" output="false" append="true" chance="$debugchance"/>
+			<set_value name="$abort"/>
+		</do_if>
+		<do_elseif value="@$anchorobject.isclass.sector">
+			<set_value name="$targetsector" exact="$anchorobject"/>
+		</do_elseif>
+		<do_elseif value="@$anchorobject.sector">
+			<set_value name="$targetsector" exact="$anchorobject.sector"/>
+		</do_elseif>
+		<do_else>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1 (%2): anchor %3 is not in a sector.'.[this.ship.knownname, this.ship, @$anchorobject.knownname]" output="false" append="true" chance="$debugchance"/>
 			<set_value name="$abort"/>
 		</do_else>
-		<do_if value="not $position?">
-			<set_value name="$position" exact="$targetsector.coreposition" />
+		<do_if value="$targetsector?">
+			<do_if value="typeof $anchorspace == datatype.list and $anchorobject == $targetsector">
+				<set_value name="$position" exact="$anchorspace.{2}"/>
+			</do_if>
+			<do_else>
+				<set_value name="$position" exact="$targetsector.coreposition"/>
+			</do_else>
 		</do_if>
 	</init>
+	<patch sinceversion="1">
+		<!-- version 1: no marine retry counter; failed targets are remembered -->
+		<remove_value name="$marine_retries"/>
+		<create_list name="$unreachable"/>
+	</patch>
 
 	<attention min="unknown">
 		<actions>
@@ -109,73 +113,55 @@
 				<resume label="FINISH"/>
 			</do_if>
 
-			<!--GET ALL ABANDONDED SHIPS-->
-			<create_list name="$targets"/>
-			<find_ship name="$targets" space="player.galaxy" multiple="true" trueowner="faction.ownerless" append="false" >
+			<!-- MARINES FIRST: without marines nothing can be claimed. Tell the player once, then wait at the anchor. -->
+			<do_if value="this.ship.people.{entityrole.marine}.{0}.count lt 1">
+				<do_if value="$show_message and not $marines_warned?">
+					<show_help custom="{414155, 108}.[this.ship.knownname]" duration="10s" position="2" allowclose="true"/>
+					<set_value name="$marines_warned"/>
+				</do_if>
+				<resume label="IDLE"/>
+			</do_if>
+			<remove_value name="$marines_warned"/>
+
+			<!-- ABANDONED SHIPS: ownerless, operational, S to XL, no pilot or crew left, capturable, not docked,
+				in a sector known to the player, reachable through known gates, not blacklisted, not failed before. -->
+			<find_ship name="$targets" space="player.galaxy" multiple="true" trueowner="faction.ownerless" append="false">
 				<match checkoperational="true"/>
 				<match class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]"/>
 			</find_ship>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 found %3 ownerless ships'.[player.age, this.ship.knownname, $targets.count]" output="false" append="true" chance="$debugchance"/>
 
-			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 Has found %3 abandonded ships'.[player.age, this.ship.knownname, $targets.count]" output="false" append="true"/>
-
-			<!--FIND NEAREST ABANDONDED SHIP-->
-			<do_if value="$targets.count gt 0">
-				<!--FILTER SHIPS IN BLACKLISTED SECTORS-->
-				<do_if value="this.ship.hasblacklist.{blacklisttype.sectoractivity}.{$blacklistgroup} or this.ship.hasblacklist.{blacklisttype.sectortravel}.{$blacklistgroup} or this.ship.hasblacklist.{blacklisttype.objectactivity}.{$blacklistgroup}">
-					<do_for_each name="$_target" in="$targets" reverse="true">
-						<do_if value="$_target.sector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{this.ship} or $_target.sector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{this.ship}">
-							<!--<debug_to_file directory="$debug_path" name="'debug'" text="'Sector %1, Activity blacklist %2, Travel blacklist %3'.[$target.sector.knownname, $target.sector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{this.ship}, $target.sector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{this.ship}]" output="false" append="true"/>-->
-							<remove_from_list name="$targets" list="[$_target]"/>
-						</do_if>
-					</do_for_each>
+			<do_for_each name="$_target" in="$targets" reverse="true">
+				<do_if value="not $_target.sector or not $_target.sector.isknown or $_target.pilot or $_target.people.count or not $_target.iscapturable or $_target.dock or $unreachable.indexof.{$_target}">
+					<remove_from_list name="$targets" exact="$_target"/>
 				</do_if>
-				<remove_value name="$_target"/>
+				<do_elseif value="this.ship.gatedistance.{$_target.sector}.{$blacklistgroup}.{this.ship} lt 0">
+					<remove_from_list name="$targets" exact="$_target"/>
+				</do_elseif>
+				<do_elseif value="$_target.sector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{this.ship} or $_target.sector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{this.ship}">
+					<remove_from_list name="$targets" exact="$_target"/>
+				</do_elseif>
+			</do_for_each>
+			<remove_value name="$_target"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 %3 abandoned ships left after filtering'.[player.age, this.ship.knownname, $targets.count]" output="false" append="true" chance="$debugchance"/>
 
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 Has filtered list down to %3 abandonded ships'.[player.age, this.ship.knownname, $targets.count]" output="false" append="true"/>
-
-				<do_if value="$targets.count == 0">
-					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 No valid targets available, idling in sector %3'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true"/>
-					<resume label="IDLE"/>
-				</do_if>
-				<do_if value="$targets.count gt 1">
-					<sort_list list="$targets" sortbyvalue="this.ship.distanceto.{loop.element}"/>
-				</do_if>
-				<set_value name="this.$target" exact="$targets.{1}"/>
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 Nearest target is %3 in sector %4'.[player.age, this.ship.knownname, this.$target.name, this.$target.sector.knownname]" output="false" append="true"/>
-			</do_if>
-			<do_else>
+			<do_if value="$targets.count == 0">
+				<remove_value name="$targets"/>
 				<resume label="IDLE"/>
-			</do_else>
-			<remove_value name="$targets"/>
-
-			<label name="MARINES"/>
-			<!--CHECK IF WE HAVE MARINES-->
-			<do_if value="this.ship.people.{entityrole.marine}.{0}.count lt 1">
-				<do_if value="$marine_retries gt 0">
-					<show_help custom="'%1 does not have enough marines to claim, starting to idle'.[this.ship.knownname]" duration="10s" force="true" position="2" allowclose="true"/>
-					<resume label="IDLE"/>
-				</do_if>
-				<do_else>
-					<show_help custom="'%1 does not have enough marines to claim, waiting 30s'.[this.ship.knownname]" duration="10s" force="true" position="2" allowclose="true"/>
-					<set_value name="$marine_retries" exact="$marine_retries+1"/>
-					<!--WAIT 30S AND TRY AGAIN-->
-					<wait exact="30s"/>
-					<resume label="MARINES"/>
-				</do_else>
 			</do_if>
-			<do_else>
-				<set_value name="$marine_retries" exact="0"/>
-			</do_else>
+
+			<!-- NEAREST BY TRAVEL: fewest gates first, then straight-line distance (float, so many gates cannot overflow the key) -->
+			<sort_list list="$targets" sortbyvalue="(this.ship.gatedistance.{loop.element.sector}.{$blacklistgroup}.{this.ship})f * 1000000000.0 + (this.ship.distanceto.{loop.element})f"/>
+			<set_value name="this.$target" exact="$targets.{1}"/>
+			<remove_value name="$targets"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 nearest target is %3 in sector %4'.[player.age, this.ship.knownname, this.$target.knownname, this.$target.sector.knownname]" output="false" append="true" chance="$debugchance"/>
 
 			<!--MOVE TO TARGET-->
-			<label name ="MOVE"/>
-			<!--<do_if value="this.ship.distanceto.{this.$target} gt 2km">-->
+			<label name="MOVE"/>
 			<get_safe_pos result="$finalpos" object="this.$target" zone="this.$target.zone" radius="this.ship.size + 1km" ignored="this.ship"/>
-
-			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Moving to target, %s away'.[player.age, this.ship.knownname, this.ship.distanceto.{this.$target}]" output="false" append="true"/>
-
-			<set_command_action commandaction="commandaction.flyingto" param="'%1 - %2'.[this.$target, this.$target.sector]"/>
-			<set_command command="command.move" param="'%1 - %2'.[this.$target, this.$target.sector]"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s moving to target, %s away'.[player.age, this.ship.knownname, this.ship.distanceto.{this.$target}]" output="false" append="true" chance="$debugchance"/>
+			<set_command_action commandaction="commandaction.flyingto" param="this.$target"/>
+			<set_command command="command.move" param="this.$target"/>
 
 			<run_script name="'move.generic'" result="$movesuccess">
 				<param name="destination" value="this.$target.zone"/>
@@ -184,115 +170,98 @@
 				<param name="debugchance" value="$debugchance"/>
 			</run_script>
 
-			<do_if value="$movesuccess">
-				<stop_moving object="this.ship"/>
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Starting to claim %s'.[player.age, this.ship.knownname, this.$target.knownname]" output="false" append="true"/>
-			</do_if>
-			<do_else>
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Move failed, restarting'.[player.age, this.ship.knownname]" output="false" append="true"/>
+			<do_if value="not $movesuccess">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s move failed, %s skipped until the next wait'.[player.age, this.ship.knownname, @this.$target.knownname]" output="false" append="true" chance="$debugchance"/>
+				<append_to_list name="$unreachable" exact="this.$target"/>
+				<remove_value name="$movesuccess"/>
+				<remove_value name="this.$target"/>
 				<resume label="MAIN"/>
-			</do_else>
+			</do_if>
 			<remove_value name="$movesuccess"/>
+			<stop_moving object="this.ship"/>
 
 			<!--CLAIM-->
-			<!--<do_if value="not $qc_check?">
-				<resume label="MARINES"/>
-			</do_if>-->
-			<do_if value="not this.$target?">
+			<do_if value="not @this.$target.isoperational or this.$target.trueowner != faction.ownerless">
+				<remove_value name="this.$target"/>
 				<resume label="MAIN"/>
 			</do_if>
+			<wait exact="3s"/>
 
-			<wait exact = "3s"/>
-
-			<do_if value="this.$target.trueowner == faction.ownerless">
-				<!--<run_script name="'lib.respond.foundabandonedship'">
-					<param name="abandonedship" value="$target"/>
-					<param name="debugchance" value="@$debugchance"/>
-				</run_script>-->
-
-				<!-- pick a marine -->
-				<set_value name="$marinetemplate" exact="this.ship.people.{entityrole.marine}.list.random"/>
-
-				<do_if value="$marinetemplate">
-
-					<find_npc_waypoint name="$slot" object="this.ship" tags="tag.npctransport"/>
-
-					<do_if value="$slot">
-						<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 creating marine from template %3'.[player.age, this.ship.knownname, $marinetemplate]" output="false" append="true"/>
-
-						<!-- instantiate the marine -->
-						<create_npc_from_template name="$marine" object="this.ship" slot="$slot" template="$marinetemplate" owner="this.trueowner"/>
-
-						<do_if value="$marine">
-							<debug_to_file directory="$debug_path" name="'debug'" text="'sending %s %s to claim %s %s for %s'.[$marine.knownname, $marine, this.$target.idcode, this.$target.knownname, $marine.owner]" output="false" append="true"/>
-							<!-- remove the marine from this ship's crew manifest -->
-							<remove_npc_template object="this.assignedcontrolled" template="$marinetemplate"/>
-
-							<create_ship name="$pod" macro="ship_gen_xs_boardingpod_01_a_macro" zone="this.ship.zone">
-								<owner exact="this.trueowner" overridenpc="true"/>
-								<safepos object="this.ship" z="-1m" allowyaxis="true"/>
-							</create_ship>
-
-							<assign_control_entity actor="$marine" object="$pod" post="controlpost.aipilot" transfer="true" init="true"/>
-
-							<start_script name="'move.claim'" object="$marine">
-								<param name="target" value="this.$target"/>
-								<param name="oldrole" value="entityrole.marine"/>
-								<param name="recycle" value="not this.isplayerowned"/>
-								<param name="debugchance" value="$debugchance"/>
-							</start_script>
-
-							<!--<set_value name="$qc_check"/>-->
-							<!--<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 Succeeded to create marine from template: %3 in object'.[player.age, this.ship.knownname, $marinetemplate]" output="false" append="true"/>-->
-						</do_if>
-						<do_else>
-							<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 failed to create marine from template: %3 in object'.[player.age, this.ship.knownname, $marinetemplate]" output="false" append="true"/>
-						</do_else>
-					</do_if>
-					<do_else>
-						<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 no available slot found on object'.[player.age, this.ship.knownname]" output="false" append="true"/>
-					</do_else>
+			<set_value name="$marinetemplate" exact="this.ship.people.{entityrole.marine}.list.random"/>
+			<find_npc_waypoint name="$slot" object="this.ship" tags="tag.npctransport"/>
+			<do_if value="$marinetemplate and $slot">
+				<create_npc_from_template name="$marine" object="this.ship" slot="$slot" template="$marinetemplate" owner="this.trueowner"/>
+				<do_if value="$marine">
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: sending %s to claim %s %s'.[player.age, $marine.knownname, this.$target.idcode, this.$target.knownname]" output="false" append="true" chance="$debugchance"/>
+					<remove_npc_template object="this.assignedcontrolled" template="$marinetemplate"/>
+					<create_ship name="$pod" macro="ship_gen_xs_boardingpod_01_a_macro" zone="this.ship.zone">
+						<owner exact="this.trueowner" overridenpc="true"/>
+						<safepos object="this.ship" z="-1m" allowyaxis="true"/>
+					</create_ship>
+					<assign_control_entity actor="$marine" object="$pod" post="controlpost.aipilot" transfer="true" init="true"/>
+					<start_script name="'move.claim'" object="$marine">
+						<param name="target" value="this.$target"/>
+						<param name="oldrole" value="entityrole.marine"/>
+						<param name="recycle" value="not this.isplayerowned"/>
+						<param name="debugchance" value="$debugchance"/>
+					</start_script>
+					<!-- wait for the claim (owner change) before looking for the next ship, at most 2 minutes -->
+					<wait exact="2min">
+						<interrupt>
+							<conditions>
+								<check_any>
+									<event_object_changed_true_owner object="this.$target"/>
+									<event_object_destroyed object="this.$target"/>
+								</check_any>
+							</conditions>
+						</interrupt>
+					</wait>
 				</do_if>
 				<do_else>
-					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 no marine found on object'.[player.age, this.ship.knownname]" output="false" append="true"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 could not spawn a marine (template %3), %4 skipped until the next wait'.[player.age, this.ship.knownname, $marinetemplate, this.$target.knownname]" output="false" append="true" chance="$debugchance"/>
+					<append_to_list name="$unreachable" exact="this.$target"/>
 				</do_else>
 			</do_if>
+			<do_else>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 has no marine or no pod slot (%3, %4), %5 skipped until the next wait'.[player.age, this.ship.knownname, $marinetemplate, $slot, this.$target.knownname]" output="false" append="true" chance="$debugchance"/>
+				<append_to_list name="$unreachable" exact="this.$target"/>
+			</do_else>
 
+			<remove_value name="$slot"/>
+			<remove_value name="$pod"/>
 			<remove_value name="$marine"/>
 			<remove_value name="$marinetemplate"/>
 			<remove_value name="this.$target"/>
 			<resume label="MAIN"/>
 
-			<!--IDLE-->
-			<label name ="IDLE"/>
-			<!--MOVE-->
+			<!--IDLE: wait at the anchor, then look again-->
+			<label name="IDLE"/>
 			<set_command command="command.move" param="$targetsector"/>
-			<set_command_action commandaction="commandaction.flyingto" param="$targetsector.knownname"/>
+			<set_command_action commandaction="commandaction.flyingto" param="$targetsector"/>
 			<run_script name="'move.generic'" result="$movesuccess">
 				<param name="destination" value="$targetsector"/>
 				<param name="position" value="$position"/>
 				<param name="recallsubordinates" value="true"/>
 				<param name="debugchance" value="$debugchance"/>
 			</run_script>
-
-			<do_if value="$movesuccess">
-				<wait exact="$wait_amount"/>
+			<do_if value="not $movesuccess">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s cannot reach its anchor in %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true" chance="$debugchance"/>
 			</do_if>
-			<do_else>
-				<resume label="IDLE"/>
-			</do_else>
+			<remove_value name="$movesuccess"/>
+			<set_command_action commandaction="commandaction.standingby"/>
+			<wait exact="$wait_amount"/>
+			<!-- ships that could not be reached get another chance after each wait -->
+			<clear_list list="$unreachable"/>
 			<resume label="MAIN"/>
 
 			<!--FINISH-->
 			<label name="FINISH"/>
-
 			<do_if value="$add_order_tag and this.$OldName?">
 				<set_object_name object="this.ship" name="this.$OldName"/>
 			</do_if>
 
 			<label name="CLEANUP"/>
 			<remove_value name="this.$OldName"/>
-			<remove_value name="$Ship"/>
 			<remove_value name="$marine"/>
 			<remove_value name="$marinetemplate"/>
 			<remove_value name="this.$target"/>
@@ -300,7 +269,7 @@
 			<label name="END"/>
 			<set_order_syncpoint_reached order="this.ship.order"/>
 			<wait exact="1ms"/>
-			<cancel_order order="this.ship.order" />
+			<cancel_order order="this.ship.order"/>
 
 		</actions>
 	</attention>

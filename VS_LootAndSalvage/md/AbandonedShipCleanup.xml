@@ -8,7 +8,7 @@
 				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 				<set_value name="$debug_path" exact="'AbandonedShipCleanup'"/>
 				<set_value name="$DebugFileName" exact="'debug'"/>
-				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'[%1] - AbandonedShipCleanup Started'.[player.age]" append="false"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'[%1] - AbandonedShipCleanup Started'.[player.age]" append="false" chance="@global.$VS_LootAndSalvage_Debug"/>
 
 				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
@@ -17,7 +17,7 @@
 					<match checkoperational="true"/>
 					<match class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]"/>
 				</find_ship>
-				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Found %2 ships'.[player.age, $_FoundShips.count]" append="true"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Found %2 ships'.[player.age, $_FoundShips.count]" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
 
 				<do_if value="$_FoundShips.count gt 0">
 					<do_for_each name="$_FoundShip" in="$_FoundShips" reverse="true">
@@ -26,14 +26,14 @@
 						</do_if>
 					</do_for_each>
 				</do_if>
-				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Filtered to %2 newly abandoned ships'.[player.age, $_FoundShips.count]" append="true"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Filtered to %2 newly abandoned ships'.[player.age, $_FoundShips.count]" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
 
 				<do_for_each name="$_FoundShip" in="$_FoundShips">
-					<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 was abandoned %3 ago'.[player.age, $_FoundShip.name, player.age - $_FoundShip.$ejected]" append="true"/>
+					<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 was abandoned %3 ago'.[player.age, $_FoundShip.name, player.age - $_FoundShip.$ejected]" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
 					
-					<!--IF AGE GT 10MIN APPLY DAMAGE-->
+					<!--Abandoned for more than 60 min: 25 % chance per check (every 10 min) to be destroyed-->
 					<do_if value="player.age - $_FoundShip.$ejected gt 60min">
-						<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 was destroyed'.[player.age, $_FoundShip.name]" append="true"/>
+						<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 was destroyed'.[player.age, $_FoundShip.name]" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
 						<destroy_object object="$_FoundShip" chance="25"/>
 					</do_if>
 				</do_for_each>

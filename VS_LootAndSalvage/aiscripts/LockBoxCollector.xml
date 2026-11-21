@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
-<aiscript name="lockboxcollector" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+<aiscript name="lockboxcollector" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="2">
 	<order id="LockBoxCollector" name="{414155,6}" description="{414155,6}" category="navigation" infinite="true">
 		<params>
-			<param name="destination" type="position" text="{414155, 10006}" comment="Area to deploy Sat Grid. Position">
+			<param name="destination" type="position" text="{414155, 10006}" comment="Sector to collect lockboxes in">
 				<input_param name="class" value="class.sector"/>
 			</param>
-			<param name="hqdeposit" default="false" type="bool" text="Deposit to HQ"/>
-			<param name="deposit_theshold" type="number" default="500" text="Deposit Threshold" comment="Deposit Threshold">
+			<param name="hqdeposit" default="false" type="bool" text="{414155, 109}" comment="Deposit to HQ"/>
+			<param name="deposit_theshold" type="number" default="500" text="{414155, 110}" comment="Deposit threshold. The param keeps its old name: running orders in saves store it.">
 				<input_param name="min" value="100"/>
 				<input_param name="max" value="2000"/>
 				<input_param name="step" value="10"/>
@@ -34,7 +34,7 @@
 	</interrupts>
 	<init>
 		<set_value name="$debug_path" exact="'lockbox_collector'"/>
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Script initialising...'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Script initialising...'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 		<set_order_syncpoint_reached order="this.ship.order"/>
 		<set_command_action commandaction="commandaction.standingby"/>
 
@@ -47,16 +47,17 @@
 			</do_if>
 			<do_else>
 				<debug_text text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s This situation where a zone is not in a sector is unaccounted for. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, $destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true" chance="$debugchance"/>
 				<set_value name="$abort"/>
 			</do_else>
 		</do_elseif>
 		<do_else>
 			<debug_text text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" filter="error"/>
-			<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Input destination is not in a valid space. Destination Space: %3 (%4), Position: %5'.[player.age, this.ship.knownname, @$destination.{1}.knownname, $destination.{1}, $destination.{2}]" output="false" append="true" chance="$debugchance"/>
 			<set_value name="$abort"/>
 		</do_else>
 		<set_value name="$inittime" exact="player.age" />
+		<create_list name="$unreachable"/>
 
 		<do_if value="this.ship.isclass.[class.ship_xs]">
 			<set_value name="$range" exact="2500"/>
@@ -78,22 +79,29 @@
 			<set_value name="$hqdeposit" exact="false"/>
 		</do_if>
 
-		<do_if value="$add_order_tag">
+		<do_if value="$add_order_tag and $targetsector?">
 			<do_if value="not this.$OldName?">
 				<set_value name="this.$OldName" exact="this.ship.knownname"/>
 			</do_if>
-			<set_object_name object="this.ship" name="'zl - ' + this.ship.name + '\033#FFA2560B# [' + $targetsector.knownname + ']\033X'"/>
+			<set_object_name object="this.ship" name="'zl - ' + this.$OldName + '\033#FFA2560B# [' + $targetsector.knownname + ']\033X'"/>
 		</do_if>
 
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Range for collection is %sm'.[player.age, this.ship.knownname, $range]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Range for collection is %sm'.[player.age, this.ship.knownname, $range]" output="false" append="true" chance="$debugchance"/>
 	</init>
+	<patch sinceversion="2">
+		<!-- version 2: lockboxes that could not be reached are remembered -->
+		<create_list name="$unreachable"/>
+	</patch>
 
 	
 <attention min="unknown">
 	<actions>
 		
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script started'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script started'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 		<set_value name="$spawnchance_n" exact="30"/>
+		<do_if value="$abort?">
+			<resume label="abort"/>
+		</do_if>
 		
 		<!-- START ******************************************************************************* -->
 		<label name="start"/>
@@ -102,12 +110,12 @@
 		<set_command_action commandaction="commandaction.flying"/>
 		<set_value name="$ship" exact="this.ship"/>
 		
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s exploring %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s exploring %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true" chance="$debugchance"/>
 
 		<!-- MOVE TO START -->
 		<do_if value="$destination and (this.ship.sector != $targetsector)">
 			<!-- Command Info -->
-			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s moving to: %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s moving to: %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true" chance="$debugchance"/>
 			<set_command command="command.movetozone" param="$targetsector"/>
 
 			<run_script name="'move.generic'" result="$movesuccess">
@@ -122,10 +130,10 @@
 				</do_if>
 
 				<debug_text text="'Unable to reach destination. Aborting.'" chance="$debugchance"/>
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s %s'.[player.age, this.ship.knownname, 'Unable to reach destination. Aborting.']" output="false" append="true"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s %s'.[player.age, this.ship.knownname, 'Unable to reach destination. Aborting.']" output="false" append="true" chance="$debugchance"/>
 
 				<set_value name="$abort"/>
-				<resume label="finish"/>
+				<resume label="abort"/>
 			</do_if>
 		</do_if>
 		<remove_value name="$movesuccess"/>
@@ -135,8 +143,16 @@
 
 		<create_list name="$targets"/>
 		<find_object name="$targets" space="$targetsector" class="class.lockbox" multiple="true" append="false"/>
+		<!-- Leave story, mission and trap lockboxes alone (same test in md/PlayerLootBoxCollector.xml): spawned by a mission, holding scripted cargo,
+			timeline or audio log entries, trap lockbox macro, or a drop list other than the generic lockbox ones. Also skip lockboxes this ship could not reach recently. -->
+		<do_for_each name="$lb" in="$targets" reverse="true">
+			<do_if value="$lb.ismission or $lb.wares.count or $lb.timeline.count or $lb.audiologs.count or ($lb.macro == macro.sm_gen_lockbox_trap_01_macro) or (@$lb.drop and not ['hidden_common_lockbox', 'hidden_unusual_lockbox', 'hidden_rare_lockbox', 'hidden_luxury_lockbox'].indexof.{$lb.drop}) or $unreachable.indexof.{$lb}">
+				<remove_from_list name="$targets" exact="$lb"/>
+			</do_if>
+		</do_for_each>
+		<remove_value name="$lb"/>
 		
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Found %s targets in %s'.[player.age, $ship.knownname, $targets.count, $targetsector.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Found %s targets in %s'.[player.age, $ship.knownname, $targets.count, $targetsector.knownname]" output="false" append="true" chance="$debugchance"/>
 		
 		<set_value name="$target" exact="-1"/>
 
@@ -150,42 +166,47 @@
 		<do_else>
 			<!--SPAWN LOCKBOX - RANDOM CHANCE-->
 			<set_value name="$averagelockboxdistinsector" exact="$ship.sector.averagedistancetolockbox"/>
-			<set_value name="$skillfactor" exact="[($ship.combinedskill)f / ($averagelockboxdistinsector / 1000.0), 1.0].min"/>
-			<debug_text text="'skill factor: %s. average lockbox dist: %sm, crew skill: %s'.[$skillfactor, $averagelockboxdistinsector, $ship.combinedskill]" chance="$debugchance"/>
-			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s skill factor: %s. average lockbox dist: %sm, crew skill: %s'.[player.age, $ship.knownname, $skillfactor, $averagelockboxdistinsector, $ship.combinedskill]" output="false" append="true"/>
-			
+			<!-- -1 m means this sector has no lockbox type: nothing is spawned, next look in 1-2 min -->
+			<set_value name="$skillfactor" exact="if $averagelockboxdistinsector gt 0 then [($ship.combinedskill)f / ($averagelockboxdistinsector / 1000.0), 1.0].min else 0.0"/>
+			<!-- the chance grows by 10 with every empty look and drops back to 30 once a lockbox is found -->
 			<set_value name="$spawnchance" exact="[($spawnchance_n * $skillfactor)i, 100].min"/>
-			<debug_text text="'total points, capped at 100: %s'.[$spawnchance]" chance="$debugchance"/>
-			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s spawn chance, capped at 100: %s'.[player.age, $ship.knownname, $spawnchance]" chance="$debugchance" output="false" append="true"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s no lockbox left in %s; new lockbox chance %s (base %s, crew skill %s, lockbox spacing %sm)'.[player.age, $ship.knownname, $ship.sector.knownname, $spawnchance, $spawnchance_n, $ship.combinedskill, $averagelockboxdistinsector]" output="false" append="true" chance="$debugchance"/>
 
 			<do_if value="($averagelockboxdistinsector gt 0) and $spawnchance" chance="$spawnchance">
 				<set_value name="$lockboxmacro" exact="$ship.sector.typicallockboxmacro"/>
 
-					<do_if value="@$lockboxmacro.isclass.lockbox">
+				<do_if value="@$lockboxmacro.isclass.lockbox">
+					<!-- clearance for the new crate: its own size if known, else 100 m -->
 					<set_value name="$radius" exact="100m"/>
-					
-						<do_if value="$lockboxmacro.boundingbox.exists">
+					<do_if value="$lockboxmacro.boundingbox.exists">
 						<set_value name="$radius" exact="$lockboxmacro.boundingbox.max.length"/>
-						<debug_text text="'lockbox %s has a bounding box with size %sm'.[$lockboxmacro, $radius]" chance="$debugchance"/>
-						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s lockbox %s has a bounding box with size %sm'.[player.age, $ship.knownname, $lockboxmacro, $radius]" chance="$debugchance" output="false" append="true"/>
 					</do_if>
-					
+
+					<!-- place it near the far end of this ship's radar, so it still has to fly there -->
 					<set_value name="$offset" min="$ship.maxradarrange * 0.85" max="$ship.maxradarrange * 0.95"/>
-					
-					<!-- spawn a lockbox at the edge of $ship's radar range. allow spawning above or below $ship. -->
 					<create_lockbox name="$lockbox" macro="$lockboxmacro" sector="$ship.sector">
 						<safepos object="$ship" exact="$offset" radius="$radius"/>
 					</create_lockbox>
-					
-					<debug_text text="player.age + ': lockbox: %s %s %s spawned at some point %sm away from %s %s %s in sector %s'.[$lockboxmacro, @$lockbox.knownname, $lockbox, $offset, @$ship.idcode, @$ship.knownname, $ship, @$ship.sector.knownname]" chance="$debugchance"/>
-					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s lockbox: %s %s %s spawned at some point %sm away from %s %s %s in sector %s'.[player.age, $ship.knownname, $lockboxmacro, @$lockbox.knownname, $lockbox, $offset, @$ship.idcode, @$ship.knownname, $ship, @$ship.sector.knownname]" output="false" append="true"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s new lockbox %s (%s) placed %sm out, clearance %sm'.[player.age, $ship.knownname, @$lockbox.knownname, $lockboxmacro, $offset, $radius]" output="false" append="true" chance="$debugchance"/>
 				</do_if>
 				<do_else>
-					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s typical lockbox not a lockbox'.[player.age, $ship.knownname]" output="false" append="true"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s typical lockbox not a lockbox'.[player.age, $ship.knownname]" output="false" append="true" chance="$debugchance"/>
 				</do_else>
 			</do_if>
 			<set_value name="$spawnchance_n" exact="$spawnchance_n+10"/>
-			<wait min="2s" max="5s"/>
+			<!-- lockboxes that could not be reached get another chance, at most every 5 minutes so a lasting failure does not loop
+				($unreachable_cleared is set when the first entry is added; it is only missing on a save made before that, which then retries once at once) -->
+			<do_if value="$unreachable.count and (not $unreachable_cleared? or (player.age ge $unreachable_cleared + 5min))">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s retrying %s lockboxes it could not reach'.[player.age, $ship.knownname, $unreachable.count]" output="false" append="true" chance="$debugchance"/>
+				<clear_list list="$unreachable"/>
+				<set_value name="$unreachable_cleared" exact="player.age"/>
+			</do_if>
+			<do_if value="$averagelockboxdistinsector le 0">
+				<wait min="1min" max="2min"/>
+			</do_if>
+			<do_else>
+				<wait min="2s" max="5s"/>
+			</do_else>
 			<resume label="main_loop"/>
 		</do_else>
 		
@@ -194,15 +215,28 @@
 		<set_command_action commandaction="commandaction.flyingto" param="$target"/>
 		<get_safe_pos result="$finalpos" object="$target" zone="$target.zone" radius="this.ship.size + 1km" ignored="this.ship"/>
 			
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Moving to target, %s away'.[player.age, this.ship.knownname, this.ship.distanceto.{$target}]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Moving to target, %s away'.[player.age, this.ship.knownname, this.ship.distanceto.{$target}]" output="false" append="true" chance="$debugchance"/>
 
-		<run_script name="'move.generic'">
+		<run_script name="'move.generic'" result="$movesuccess">
 			<param name="destination" value="$target.zone"/>
 			<param name="position" value="$finalpos"/>
 			<param name="debugchance" value="$debugchance"/>
 		</run_script>
+		<do_if value="not $movesuccess or not $target.exists">
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s could not reach lockbox %s, skipped for a while'.[player.age, this.ship.knownname, $target]" output="false" append="true" chance="$debugchance"/>
+			<do_if value="$target.exists">
+				<append_to_list name="$unreachable" exact="$target"/>
+				<!-- start the 5 minute retry timer with the first entry, so the first retry also waits -->
+				<do_if value="not $unreachable_cleared?">
+					<set_value name="$unreachable_cleared" exact="player.age"/>
+				</do_if>
+			</do_if>
+			<remove_value name="$movesuccess"/>
+			<resume label="finish"/>
+		</do_if>
+		<remove_value name="$movesuccess"/>
 			
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Collecting Lockbox'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Collecting Lockbox'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 			
 		<!--<write_to_logbook category="general" title="{414155, 1}" text="{414155, 2}.[this.ship.knownname]" />-->
 
@@ -216,7 +250,7 @@
 			<match_distance object="this.ship" max="$range"/>
 		</find_object>
 			
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s There are %s drops to collect'.[player.age, this.ship.knownname, $drops.count]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s There are %s drops to collect'.[player.age, this.ship.knownname, $drops.count]" output="false" append="true" chance="$debugchance"/>
 
 		<do_all exact="$drops.count" counter="$di">
 			<set_value name="$drop" exact="$drops.{$di}"/>
@@ -260,7 +294,7 @@
 		<remove_value name="$wares"/>
 		<remove_value name="$allow"/>
 			
-		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Has finished collecting drops'.[player.age, this.ship.knownname]" output="false" append="true"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Has finished collecting drops'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 			
 		<!-- AWARD EXP -->
 		<!--<apply_experience entity="this.ship.pilot" experience="'lockboxcollector'" factor="1.0"/>-->
@@ -276,7 +310,7 @@
 				<set_value name="$tot_inv" exact="$tot_inv+this.ship.pilot.inventory.{$ware}.count"/>
 			</do_all>
 			<do_if value="$tot_inv gt $deposit_theshold">
-				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s depositing to HQ'.[player.age, this.ship.knownname]" output="false" append="true"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s depositing to HQ'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 				<create_order id="'DepositInventory'" object="this.ship" immediate="true" />
 			</do_if>
 		</do_if>
@@ -290,11 +324,27 @@
 		<remove_value name = "$target"/>
 
 		<resume label="main_loop"/>
-		
+
+		<!-- ABORT: invalid sector, or the sector cannot be reached; the order ends -->
+		<label name="abort"/>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s order ended'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+		<do_if value="$add_order_tag and this.$OldName?">
+			<set_object_name object="this.ship" name="this.$OldName"/>
+			<remove_value name="this.$OldName"/>
+		</do_if>
+		<!-- a default (standing) order would restart after a return, so cancel it; any other order is cancelled as well -->
+		<do_if value="@this.assignedcontrolled.defaultorder == this.assignedcontrolled.order">
+			<cancel_order order="this.assignedcontrolled.defaultorder"/>
+		</do_if>
+		<do_else>
+			<set_order_syncpoint_reached order="this.ship.order"/>
+			<wait exact="1ms"/>
+			<cancel_order order="this.ship.order"/>
+		</do_else>
 	</actions>
 </attention>
 <on_abort>
-	<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script aborted'.[player.age, this.ship.knownname]" output="false" append="true"/>
+	<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s script aborted'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
 	<do_if value="$add_order_tag and this.$OldName?">
 		<set_object_name object="this.ship" name="this.$OldName"/>
 		<remove_value name="this.$OldName"/>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--Loot and Salvage bail rebalance, targeted patches of md.Notifications PlayerOwnedShipAttacks (X4 9.00).
+		Changes for targets not owned by the player: own eject chance (about 18-79 %); no capital-ship divisor; NPC attackers keep the /4 divisor,
+		the player's fleet does not; per check 1 to about 14-60 % of the crew bails (35 % at neutral factors); pilots of capital ships and of ships
+		attacked by NPCs bail too; a pilot who stays may lose morale; next check after 5-10 s instead of 30 s.
+		Player-owned targets keep the 9.00 rules: 9.00 eject chance and divisors, 1-3 crew per check, 30 s retry, no morale loss.
+		All abandoned ships are marked with $ejected (read by AbandonedShipCleanup and VS_Cheats).
+		Everything else, including $donotscuttle, tag.mandatory, $targetpilotskill and the spacesuit for player-owned crews, stays as in 9.00.
+		MAINTENANCE: keep synced with md/conversations.xml ($maysurrender).-->
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']/actions/do_if[@value='$target.iscapturable']" pos="before">
+		<debug_to_file directory="'loot_and_salvage'" name="'notifications'" text="'%s: bail check (%s): %s (%s) attacked by %s (%s)'.[player.age, event.name, $target.knownname, $target.idcode, $attacker.knownname, $attacker.idcode]" output="false" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
+	</add>
+	<!--Eject chance 46 % times five factors: crew skill and pilot morale 0.8-1.0, attacker skill 1.0-1.2, hull size ratio and battle state 0.8-1.2 (about 18-79 %).
+		Overrides the 9.00 value set just before, except for player-owned targets. The factors also scale the crew count below.-->
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value='$attacker != player.occupiedship']" pos="before">
+		<set_value name="$vs_skill_mult" exact="[[(75 - $target.combinedskill)f / 75.0, 1.2].min, 0.8].max"/>
+		<set_value name="$vs_morale_mult" exact="[[(75 - $target.pilot.skill.morale)f / 75.0, 1.2].min, 0.8].max"/>
+		<set_value name="$vs_threat_mult" exact="[[(75 + $attacker.combinedskill)f / 75.0, 1.2].min, 0.8].max"/>
+		<set_value name="$vs_hull_mult" exact="[[($target.maxhull)f / [($attacker.maxhull)f, 1.0].max, 1.2].min, 0.8].max"/>
+		<set_value name="$vs_battle_mult" exact="[[1.0 + (($attacker.shieldpercentage + $attacker.hullpercentage) - ($target.shieldpercentage + $target.hullpercentage)) / 500.0, 1.2].min, 0.8].max"/>
+		<do_if value="not $target.isplayerowned">
+			<set_value name="$ejectchance" exact="(46.0 * $vs_skill_mult * $vs_morale_mult * $vs_threat_mult * $vs_hull_mult * $vs_battle_mult)i"/>
+		</do_if>
+	</add>
+	<!--Divide by 4 only when an NPC attacks (9.00, kept for player-owned targets: whenever the attacker is not the ship the player flies)-->
+	<replace sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value='$attacker != player.occupiedship']/@value">if $target.isplayerowned then ($attacker != player.occupiedship) else (not $attacker.isplayerowned)</replace>
+	<!--Capital ships: no extra divisor, except for player-owned targets-->
+	<replace sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value='$target.iscapitalship']/@value">$target.iscapitalship and $target.isplayerowned</replace>
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value='$target.trueowner == faction.xenon']" pos="after">
+		<debug_to_file directory="'loot_and_salvage'" name="'notifications'" text="'%s: eject chance %s; factors skill %s, morale %s, threat %s, hull %s, battle %s'.[player.age, $ejectchance, $vs_skill_mult, $vs_morale_mult, $vs_threat_mult, $vs_hull_mult, $vs_battle_mult]" output="false" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
+	</add>
+	<!--Crew bailing per check, targets not owned by the player: 1 to 35 % of the crew scaled by the same factors (about 14-60 %, at least 3), instead of 1-3.
+		Overrides the 9.00 value set just before.-->
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//do_else/set_value[@name='$numcrewbailing']" pos="after">
+		<do_if value="not $target.isplayerowned">
+			<set_value name="$numcrewbailing" min="1" max="[([$maxcrewbailing, [$maxcrewbailing * 0.35 * $vs_skill_mult * $vs_morale_mult * $vs_threat_mult * $vs_hull_mult * $vs_battle_mult, 3].max].min)i, 1].max"/>
+		</do_if>
+	</add>
+	<!--The pilot bails once the last crew leave, also on capital ships and when an NPC is the attacker-->
+	<replace sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value=&quot;($numcrewbailing ge $target.people.count) and not $target.iscapitalship and not $target.isplayerowned and ($attacker.isplayerowned or @$attacker.signal.{'foundabandonedship'}.response.id == 'claim')&quot;]/@value">($numcrewbailing ge $target.people.count) and not $target.isplayerowned</replace>
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//set_value[@name='$eject']" pos="before">
+		<debug_to_file directory="'loot_and_salvage'" name="'notifications'" text="'%s: %s crew bail, pilot bails: %s'.[player.age, $numcrewbailing, $pilotbail?]" output="false" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
+	</add>
+	<!--Targets not owned by the player: a pilot who stays loses morale (half the time); next check after 5-10 s instead of 30 s (overrides the 9.00 value)-->
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//set_value[@name='$target.pilot.$nextcapturechance'][@exact='player.age + 30s']" pos="before">
+		<apply_experience entity="$target.pilot" experience="'pilot_scared'" factor="1.0" chance="if $target.isplayerowned then 0 else 50"/>
+	</add>
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//set_value[@name='$target.pilot.$nextcapturechance'][@exact='player.age + 30s']" pos="after">
+		<do_if value="not $target.isplayerowned">
+			<set_value name="$target.pilot.$nextcapturechance" min="player.age + 5s" max="player.age + 10s"/>
+		</do_if>
+	</add>
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//do_if[@value='not @$pilotbail']">
+		<debug_to_file directory="'loot_and_salvage'" name="'notifications'" text="'%s: next check at %s, pilot morale %s'.[player.age, $target.pilot.$nextcapturechance, $target.pilot.skill.morale]" output="false" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
+	</add>
+	<!--Mark the abandoned ship-->
+	<add sel="//cue[@name='PlayerOwnedShipAttacks']//eject_npcs[@object='$target']" pos="after">
+		<set_value name="$target.$ejected" exact="player.age"/>
+	</add>
+</diff>

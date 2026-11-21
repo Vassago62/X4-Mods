@@ -14,6 +14,10 @@
 		<t id="104">Time to wait before retrying</t>
 		<t id="105">Add Order tag?</t>
 		<t id="106">Use Global Blacklist?</t>
+		<t id="107">%1 has been claimed</t>
+		<t id="108">%1 has no marines to claim abandoned ships. It waits at its anchor and looks again.</t>
+		<t id="109">Deposit to HQ</t>
+		<t id="110">Deposit threshold</t>
 		<t id="197">\033#B600CCCC#</t>
 		<t id="198">\033#FF00CC66#</t>
 		<t id="199">\033X</t>

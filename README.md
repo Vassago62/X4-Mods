@@ -23,7 +23,7 @@ mod's `content.xml`.
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
-| Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Adds a clean-up script for abandoned ships and changes some lockbox drops. | none | none |
+| Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research and nanite production modules. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
 | DLC Patches | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate and Boron DLCs, and some Ventures wares. Adds production methods and icons, and grants some blueprints. | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
@@ -216,6 +216,153 @@ separate from this switch.
 - After you remove the mod, Basic traders keep the range they were given. They
   keep it until you reissue the order.
 
+## Loot and Salvage capture and collectors
+
+This part covers how ships are captured, the two collector orders, the drops
+and the debug output. The rules come from the mod's own files. The numbers are
+estimates from the formulas. None of this has been tested in the game yet.
+
+### Ships that NPCs own
+
+When a ship is attacked, its crew can bail out. When the last crew member
+leaves, the pilot can bail out too. The ship is then ownerless. You can claim
+it, or your marines can board it.
+
+- A check happens every 5 to 10 seconds while the ship is under attack.
+- Each check has a chance that crew bail out. The chance is about 18 to 79 %.
+  Crew skill, pilot morale, attacker skill, hull size and the state of the
+  battle move it up or down.
+- When crew bail out, about 14 to 60 % of the crew leave. The base is 35 %, and
+  the same factors scale it. At least one crew member leaves.
+- Capital ships have no extra penalty. Their pilots bail out once the crew are
+  gone.
+- A pilot who stays may lose morale.
+- Attacks by you or your fleet run at the full rate. Attacks by NPCs run at
+  about a quarter of the rate. Fights between NPCs leave fewer ownerless ships,
+  but some still happen.
+- Xenon ships are still harder to capture. They bail out at a lower rate.
+
+### Your own ships
+
+Your own ships keep the base game's rules. The chance, the crew per check, the
+gap between checks and the morale effect are the same as in the base game.
+Crew of your own ships leave in spacesuits.
+
+### Protections
+
+These are the same as in the base game:
+
+- Pilots that the game marks as story characters are not scuttled.
+- Mandatory turrets and shields are never destroyed.
+
+### Hailing and claiming
+
+- You can hail a ship and ask it to surrender. Large ships can surrender too,
+  not only small and medium ones.
+- The option appears when the ship has no shield or its shield is below 20 %,
+  and its hull is below 75 %.
+- Your marines claim an abandoned ship at once. They do not fly to it or attach.
+  A message says that the ship has been claimed.
+- NPC marines still fly a boarding pod to the ship and attach. They show no
+  message.
+
+### Clean-up
+
+A ship that a crew left behind is removed if nobody claims it. After 60
+minutes, the clean-up checks every 10 minutes. Each check has a 25 % chance to
+destroy the ship.
+
+### Lockbox Collector
+
+The Lockbox Collector is an order for a ship. It flies to lockboxes in one
+sector, opens them and collects the drops.
+
+- It collects ordinary lockboxes of every rarity. It also collects special
+  crates that appear in normal sectors.
+- It skips story, research, trap and mission crates. These stay where they are.
+- If a sector has no lockbox type, the ship waits 1 to 2 minutes between looks.
+- If the sector is invalid or cannot be reached, the order ends. Its name is
+  restored. A standing (default) order is cancelled too, so it does not start
+  again.
+- A lockbox it cannot reach is skipped. It is tried again at most every 5
+  minutes.
+- "Deposit to HQ" sends the cargo to your headquarters when the pilot's
+  inventory is above the "Deposit threshold".
+- When your own ship opens lockboxes near you, the same skip rules apply.
+
+### Abandoned Ship Explorer
+
+The Abandoned Ship Explorer is an order for a ship with marines. It looks for
+ownerless ships and sends its marines to claim them.
+
+- Marines come first. Without marines, the ship only waits. If "Show Messages?"
+  is on, it shows one message about this. Adding marines makes it start again.
+- It looks only at sectors that you know, and only at sectors it can reach
+  through known gates.
+- It skips ships that have a pilot or crew, ships that are docked, and ships
+  that cannot be captured.
+- It picks the nearest ship by number of gates, then by distance.
+- It sends a marine in a boarding pod. After the pod launches, it waits up to 2
+  minutes for the owner to change.
+- If it cannot reach a ship, or has no free pod slot, it skips that ship until
+  its next wait.
+- Its anchor is the position set in the order. Without one, it uses its job
+  sector, its commander's sector or its own sector.
+- Between searches it waits the time set in "How long to wait?". The default
+  is 60 seconds.
+
+### Drops
+
+- Where X4 9.00 already drops rare mod parts, the 9.00 chances and contents
+  apply. Each drop is rolled once.
+- The mod also adds rare mod parts to small pirate ships (10 % chance), small
+  civilian ships (10 %) and medium civilian ships (20 %).
+- Magnetic material and unstable crystals drop from lockboxes. Common lockboxes
+  give a small chance. Unusual and rare lockboxes give more, with larger
+  amounts.
+
+### Salvage counter
+
+The objects recycled statistic goes up only when your own ships deliver scrap
+successfully.
+
+### Debug output
+
+Loot and Salvage writes its md debug output only when it is switched on.
+
+1. Open `md\LootAndSalvage_Debug.xml` in the mod folder. In your game, this is
+   `extensions\LootAndSalvage\md\`. In this repository, it is
+   `VS_LootAndSalvage\md\`.
+2. Change `exact="0"` to `exact="100"`.
+3. Start X4 with the `-scriptlogfiles` option. Without it, no files are written.
+4. Start a game or load a save. The switch is applied on each start and load.
+5. When you are done, set the value back to `0`.
+
+The switch covers three folders. `loot_and_salvage` holds the bail checks and
+the hail checks. `lockbox_collector` holds the output of your own lockbox
+opening. `AbandonedShipCleanup` holds the clean-up output.
+
+The Lockbox Collector and the Abandoned Ship Explorer each have their own
+"Print debug output" option. It is off by default. The Lockbox Collector writes
+to `lockbox_collector`, and the explorer writes to `Abandoned Ship Explorer`.
+
+### Saves
+
+- Running orders keep working. The order ids, names and settings did not
+  change.
+- Both orders have an upgrade step for saves made before this version.
+- A save made in the middle of a marine claim or a scrap delivery may resume at
+  a different step. This is not yet tested.
+
+### Compatibility
+
+Another mod that changes the same lines of these scripts can conflict with this
+mod.
+
+### Planned next
+
+Marine auto-restock is planned as task 008b2. It is not in this version.
+
 ## Install and build
 
 Build the mods from the source files. The projects copy the files into your
@@ -257,8 +404,6 @@ incomplete.
   files remain there. The ships reference Egosoft's Terran DLC ship definitions
   and models by name. No Egosoft model or ship definition file is in this
   repository or in the mod.
-- `VS_LootAndSalvage/md/notifications.xml`. It re-states a block of an Egosoft
-  script and is held back until it is rewritten.
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml`. It patches a
   story script from a paid DLC.
 - Other files under any `assets/` folder: models, textures and full game
@@ -281,9 +426,31 @@ that are not in the clone, so a build from a clone may report missing files.
   the ship's Equip order in the order list. The ship then tries the next
   station. A time limit that moves on by itself is a planned follow-up. Not yet
   confirmed in game.
+- Loot and Salvage: the eject, crew and capture numbers are estimates from the
+  formulas. They are not measured in game.
+- Loot and Salvage: some game features used by the scripts are not yet confirmed
+  in game. These are the time ranges in waits, the chance setting on claims and
+  hail options, and the rounding of the eject chance.
+- Loot and Salvage: whether a cancelled standing Lockbox Collector order stays
+  cancelled is not yet confirmed in game.
+- Loot and Salvage: the filter for story, research, trap and mission crates
+  works from each crate's properties. A crate with other properties may still be
+  collected. Not yet confirmed in game.
+- Loot and Salvage: within one number of gates, the distance order is approximate.
+  It may be off by a few hundred metres.
+- Loot and Salvage: the Abandoned Ship Explorer flies to a ship before it checks
+  for a free pod slot. A failed claim can waste a trip.
+- Loot and Salvage: the distance order for ships three or more gates away is not
+  yet confirmed in game.
+- Loot and Salvage: a save made in the middle of a marine claim or a scrap
+  delivery may resume at a different step. Not yet tested in game.
+- Loot and Salvage: the lockbox opening for your own ship still has the Paranid
+  story step from version 2. It may run in a flow it was not written for.
+- Loot and Salvage: where the debug files are written in the game is not yet
+  confirmed.
+- Loot and Salvage version 3 has not been playtested yet.
 - Some selectors do not match in 9.00. The game logs errors for
-  `order.assist.xml`, two selectors in `libraries/drops.xml`, and two in
-  `libraries/equipmentmods.xml`.
+  `order.assist.xml` and for two selectors in `libraries/equipmentmods.xml`.
 - Some item names show a text reference, `{414157,901}`, because that text
   does not exist.
 - Several patches are whole-block copies from 2022. Some do not match 9.00 and
@@ -297,13 +464,11 @@ that are not in the clone, so a build from a clone may report missing files.
 - Debug files are off by default, with these exceptions:
   - The Satellite Grid writes its debug files only when "Print debug output" is
     ticked in the grid order's advanced settings.
-  - Loot and Salvage writes its conversation debug to the `satellite_grid`
-    folder. That output is switched by `md/LootAndSalvage_Debug.xml`. The value
-    there is 0 (off). Set it to 100 to turn it on. It applies when the game
-    starts or loads.
-  - Other Loot and Salvage debug files, in the `lockbox_collector`,
-    `Abandoned Ship Explorer` and `AbandonedShipCleanup` folders, are still
-    written. They are not yet switched off.
+  - Loot and Salvage's md debug output (the `loot_and_salvage`,
+    `lockbox_collector` and `AbandonedShipCleanup` folders) is switched by
+    `md/LootAndSalvage_Debug.xml`. The value there is 0 (off). Set it to 100 to
+    turn it on. The two orders use their own "Print debug output" option. See
+    "Loot and Salvage capture and collectors".
 - The Cheats mod can add a Terran ware without requiring the Terran DLC. The
   option is off by default.
 - The mod's S and M engines and shields fit its S and M ships. This comes from
@@ -411,6 +576,43 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-21: Loot and Salvage capture rework and fixes
+
+- Loot and Salvage is now version 3.
+- Ships that NPCs own: crews bail out in checks every 5 to 10 seconds. More crew
+  leave per check, scaled by the fight. Capital ships have no extra penalty, and
+  their pilots bail out too. A pilot who stays may lose morale. The rules are
+  described in "Loot and Salvage capture and collectors".
+- Ships you own use the base game's bail rules.
+- Story pilots are not scuttled, mandatory equipment is not destroyed, and crews
+  of your own ships leave in spacesuits. These protections are back.
+- Large ships can be hailed to surrender too.
+- Your marines claim an abandoned ship at once, with a message. NPC marines work
+  as before.
+- Lockbox Collector: skips story, research, trap and mission crates, and collects
+  special crates. It ends the order on an invalid or unreachable sector, and it
+  does not restart as a standing order. It retries unreachable lockboxes at most
+  every 5 minutes.
+- Abandoned Ship Explorer is now version 1. It checks for marines first and shows
+  one message. It uses only known sectors. It skips ships with a pilot or crew,
+  docked ships and ships that cannot be captured. It goes to the nearest ship by
+  gates, then by distance.
+- Drops: where the game already drops rare mod parts, its chances apply, rolled
+  once. The mod's own rare mod part drops are on small pirate, small civilian and
+  medium civilian ships. Magnetic material and unstable crystals drop from
+  lockboxes. Ships no longer roll a rare mod part twice.
+- The drop file no longer has selectors that do not match in 9.00.
+- Salvage: the objects recycled statistic counts only successful deliveries by
+  your own ships.
+- Debug output is off by default. All Loot and Salvage debug output is now behind
+  a switch or an option. The bail and hail debug files moved from the
+  `satellite_grid` folder to `loot_and_salvage`.
+- The bail rules are now small patches to the game's file, not a full copy of a
+  block of it.
+- Old saves: running orders keep working. A save made in the middle of a marine
+  claim or a scrap delivery may resume at a different step. Not yet tested in
+  game.
 
 ### 2026-11-21: Fleet Tools trade range and fixes
 

@@ -23,9 +23,6 @@ x64/
 # into the mods locally; see THIRD-PARTY-NOTICES.md.
 # Egosoft encyclopedia text (ship and race descriptions with names changed).
 /VS_PlayerShipyard/t/0001.xml
-# Re-states a whole block of an Egosoft script; held back until it is
-# rewritten as targeted patches.
-/VS_LootAndSalvage/md/notifications.xml
 # Replaces cues of a story script from a paid DLC (Tides of Avarice).
 /VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml
 

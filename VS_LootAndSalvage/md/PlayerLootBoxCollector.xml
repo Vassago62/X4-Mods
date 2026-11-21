@@ -36,6 +36,13 @@
 				<find_object name="$targets" space="player.sector" class="class.lockbox" multiple="true">
 					<match_distance object="player.ship" max="$range"/>
 				</find_object>
+				<!-- Leave story, mission and trap lockboxes alone (same test in aiscripts/LockBoxCollector.xml) -->
+				<do_for_each name="$lb" in="$targets" reverse="true">
+					<do_if value="$lb.ismission or $lb.wares.count or $lb.timeline.count or $lb.audiologs.count or ($lb.macro == macro.sm_gen_lockbox_trap_01_macro) or (@$lb.drop and not ['hidden_common_lockbox', 'hidden_unusual_lockbox', 'hidden_rare_lockbox', 'hidden_luxury_lockbox'].indexof.{$lb.drop})">
+						<remove_from_list name="$targets" exact="$lb"/>
+					</do_if>
+				</do_for_each>
+				<remove_value name="$lb"/>
 
 				<do_all exact="$targets.count" counter="$di">
 					<set_value name="$target" exact="$targets.{$di}"/>
@@ -59,21 +66,13 @@
 						<show_help custom="{414155, 3}.[player.ship.knownname]"/>
 						<write_to_logbook category="general" title="{414155, 1}" text="{414155, 2}.[player.ship.knownname]" />
 
-						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Opening Lockbox %s'.[player.age, player.ship.knownname, $target]" output="false" append="true"/>
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s Opening Lockbox %s'.[player.age, player.ship.knownname, $target]" output="false" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
 						
 						<spawn_drop object="$target"/>
 						<!--<open_lockbox object="player" lockbox="$target"/>-->
 						<destroy_object object="$target" explosion="false"/>
 
-						<!-- COLLECT DROPS -->
-						<create_list name="$drops"/>
-						<find_object name="$drops" space="player.ship.sector" class="class.collectable" multiple="true">
-							<match_distance object="player.ship" max="$range"/>
-						</find_object>
-
-						<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s There are %s drops to collect'.[player.age, player.ship.knownname, $drops.count]" output="false" append="true"/>
-						
-						<apply_experience entity="player" experience="'ship_opened_lockbox'" factor="1.0"/>
+						<apply_experience entity="player.entity" experience="'ship_opened_lockbox'" factor="1.0"/>
 						<apply_experience object="player.ship" role="entityrole.service" experience="'ship_opened_lockbox'" factor="1.0"/>
 						<set_value name="stat.lockboxes_opened" operation="add"/>
 					</do_if>

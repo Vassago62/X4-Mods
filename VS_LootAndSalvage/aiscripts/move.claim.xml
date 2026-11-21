@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--Loot and Salvage: the player's marines claim abandoned ships at once (no flight to and attach on the target); other factions as in 9.00.
+		The resume and the message use chance, so no lines are added beyond the existing patch.-->
 	<add sel="/aiscript/attention[@min='visible']/actions/label[@name='move']" pos="after">
-		<resume label="claim"/>
+		<resume label="claim" chance="if this.trueowner == faction.player then 100 else 0"/>
 	</add>
 	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='$target.isoperational']" pos="before">
 		<label name="claim"/>
 	</add>
 	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='this.ship == $target']">
-		<show_help custom="'%1 has been claimed'.[this.ship.knownname]" duration="10s" force="true" position="2" allowclose="true"/>
+		<show_help custom="{414155, 107}.[this.ship.knownname]" duration="10s" position="2" allowclose="true" chance="if this.trueowner == faction.player then 100 else 0"/>
 	</add>
 	<add sel="/aiscript/attention[@min='unknown']/actions/label[@name='move']" pos="after">
-		<resume label="claim"/>
+		<resume label="claim" chance="if this.trueowner == faction.player then 100 else 0"/>
 	</add>
 	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='$target.isoperational']" pos="before">
 		<label name="claim"/>
 	</add>
 	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='this.ship == $target']">
-		<do_if value="this.trueowner == faction.player">
-			<show_help custom="'%1 has been claimed'.[this.ship.knownname]" duration="10s" force="true" position="2" allowclose="true"/>
-		</do_if>
+		<show_help custom="{414155, 107}.[this.ship.knownname]" duration="10s" position="2" allowclose="true" chance="if this.trueowner == faction.player then 100 else 0"/>
 	</add>
 </diff>
