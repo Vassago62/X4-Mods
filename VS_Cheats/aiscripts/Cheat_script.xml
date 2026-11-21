@@ -118,10 +118,8 @@
 			<do_if value="$add_start_bps">
 				<add_blueprints wares="ware.module_pla_equip_dockarea_m_01"/>
 				<add_blueprints wares="ware.module_pla_equip_l_01"/>
-				<add_blueprints wares="ware.module_pla_equip_xl_01"/>
 				<add_blueprints wares="ware.module_pla_build_m_01"/>
 				<add_blueprints wares="ware.module_pla_build_l_01"/>
-				<add_blueprints wares="ware.module_pla_build_xl_01"/>
 				<add_blueprints wares="ware.module_ter_pier_02"/>
 				<add_blueprints wares="ware.thruster_gen_s_combat_01_mk1"/>
 				<add_blueprints wares="ware.thruster_gen_m_combat_01_mk1"/>

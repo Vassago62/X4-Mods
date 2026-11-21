@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
 	<add sel="/groups">
-		<group id="ships_xenon" name="Xenon Ships" tags="buildable" />
 		<group id="ships_player" name="Player Ships" tags="buildable" />
 	</add>
 </diff>

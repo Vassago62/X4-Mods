@@ -173,12 +173,6 @@
     <Xml Include="assets\props\Engines\macros\engine_pla_s_combat_01_mk1_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_pla_xl_allround_01_mk1_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_tfm_xl_allround_01_mk1_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk3_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -210,9 +204,6 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk2_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_xl_standard_01_mk1_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\props\WeaponSystems\mining\macros\weapon_pla_m_mining_01_mk1_macro.xml">
@@ -248,16 +239,10 @@
     <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_equip_m_dockarea_01_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_equip_xl_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
     <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_ships_l_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_ships_m_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_ships_xl_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\units\size_l\macros\ship_pla_l_destroyer_01_a_macro.xml">
@@ -284,18 +269,6 @@
     <Xml Include="assets\units\size_l\macros\storage_pla_l_trans_container_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\units\size_l\ship_pla_l_destroyer_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_l\ship_pla_l_miner_liquid_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_l\ship_pla_l_miner_solid_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_l\ship_pla_l_research_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
     <Xml Include="assets\units\size_m\macros\ship_pla_m_frigate_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -306,12 +279,6 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\units\size_m\macros\ship_pla_m_trans_container_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_m\macros\ship_xen_m_fighter_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_m\macros\ship_xen_m_miner_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\units\size_m\macros\storage_pla_m_frigate_01_a_macro.xml">
@@ -326,18 +293,6 @@
     <Xml Include="assets\units\size_m\macros\storage_pla_m_trans_container_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\units\size_m\ship_pla_m_frigate_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_m\ship_pla_m_miner_liquid_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_m\ship_pla_m_miner_solid_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_m\ship_pla_m_trans_container_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
     <Xml Include="assets\units\size_s\macros\ship_pla_s_fighter_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -347,68 +302,8 @@
     <Xml Include="assets\units\size_s\macros\ship_pla_s_scout_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\units\size_s\macros\ship_xen_s_fighter_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_s\macros\ship_xen_s_fighter_02_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_s\macros\ship_xen_s_scout_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_s\ship_pla_s_fighter_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_s\ship_pla_s_fighter_02.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_s\ship_pla_s_scout_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\storage_xen_xl_carrier_02_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\ship_pla_xl_carrier_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\ship_pla_xl_carrier_02_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\ship_pla_xl_destroyer_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\ship_xen_xl_carrier_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\ship_xen_xl_destroyer_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\storage_xen_xl_carrier_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\macros\storage_xen_xl_destroyer_01_a_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\ship_pla_xl_carrier_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\ship_pla_xl_carrier_02.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\ship_pla_xl_destroyer_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\ship_xen_xl_carrier_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\units\size_xl\ship_xen_xl_destroyer_01.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
     <Xml Include="content.xml">
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="index\components.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="index\macros.xml">
@@ -475,28 +370,16 @@
     <None Include="assets\fx\gui\textures\ships\ship_pla_s_scout_01_a_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\ships\ship_pla_xl_carrier_01_a_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
-    <None Include="assets\fx\gui\textures\ships\ship_pla_xl_destroyer_01_a_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
     <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_equip_l_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_equip_m_dockarea_01_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_equip_xl_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
     <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_ships_l_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_ships_m_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
-    <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_ships_xl_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_l_allround_01_mk1_macro.gz">
@@ -515,9 +398,6 @@
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk2_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
-    <None Include="assets\fx\gui\textures\upgrades\engine_pla_xl_allround_01_mk1_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk1_macro.gz">
@@ -551,9 +431,6 @@
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk3_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_xl_standard_01_mk1_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk3_macro.gz">

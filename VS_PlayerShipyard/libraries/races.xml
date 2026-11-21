@@ -2,10 +2,6 @@
 <!--Last exported: 22.12.2021 15:54:52-->
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
 	<add sel="/races">
-		<!--<race id="xenon_override" name="{20202,601}" description="{20202,602}" shortname="{20202,603}">
-			<icon active="race_xenon" inactive="race_xenon" />
-			<trail brightness="1" contrast="1" saturation="0.8" hue="0" />
-		</race>-->
 		<race id="player" name="{414158,701}" description="{414158,702}" shortname="{414158,703}" names="20304" tags="workforce">
 			<character height="1.83" width="0.25">
 				<speed slowwalk="0.87" walk="1.47" run="3.8" acceleration="4" />

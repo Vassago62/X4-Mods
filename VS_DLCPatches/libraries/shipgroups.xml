@@ -29,13 +29,7 @@
 		</group>-->
 
 		<!-- Military / Combat -->
-		<!--<group name="pla_destroyer_xl">
-			<select macro="ship_pla_xl_destroyer_01_a_macro"/>
-		</group>
-		<group name="pla_carrier_xl">
-			<select macro="ship_pla_xl_carrier_01_a_macro"/>
-		</group>
-		<group name="pla_destroyer_l">
+		<!--<group name="pla_destroyer_l">
 			<select macro="ship_pla_l_destroyer_01_a_macro"/>
 		</group>
 		<group name="pla_frigate_m">

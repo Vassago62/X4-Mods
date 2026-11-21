@@ -13,10 +13,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -24,20 +22,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -58,13 +49,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -76,17 +60,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -98,17 +72,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -117,7 +80,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_trade']/player/blueprints">
@@ -135,10 +97,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -146,20 +106,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -180,13 +133,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -198,17 +144,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -220,17 +156,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -239,7 +164,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_fight']/player/blueprints">
@@ -257,10 +181,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -268,20 +190,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -302,13 +217,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -320,17 +228,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -342,17 +240,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -361,7 +248,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_discover']/player/blueprints">
@@ -379,10 +265,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -390,20 +274,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -424,13 +301,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -442,17 +312,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -464,17 +324,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -483,7 +332,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_scientist']/player/blueprints">
@@ -501,10 +349,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -512,20 +358,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -546,13 +385,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -564,17 +396,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -586,17 +408,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -605,7 +416,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_split1']/player/blueprints">
@@ -623,10 +433,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -634,20 +442,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -668,13 +469,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -686,17 +480,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -708,17 +492,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -727,7 +500,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_split2']/player/blueprints">
@@ -745,10 +517,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -756,20 +526,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -790,13 +553,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -808,17 +564,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -830,17 +576,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -849,7 +584,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_pirate1']/player/blueprints">
@@ -867,10 +601,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -878,20 +610,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -912,13 +637,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -930,17 +648,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -952,17 +660,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -971,7 +668,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_pirate2']/player/blueprints">
@@ -989,10 +685,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -1000,20 +694,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -1034,13 +721,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -1052,17 +732,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -1074,17 +744,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -1093,7 +752,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_terran1']/player/blueprints">
@@ -1111,10 +769,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -1122,20 +778,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -1156,13 +805,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -1174,17 +816,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -1196,17 +828,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -1215,7 +836,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='x4ep1_gamestart_terran2']/player/blueprints">
@@ -1233,10 +853,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -1244,20 +862,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<!--<ware ware="module_ter_pier_02"/>-->
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -1278,13 +889,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -1296,17 +900,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -1318,17 +912,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -1337,7 +920,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='custom_budgeted']/player/blueprints">
@@ -1355,10 +937,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -1366,20 +946,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -1400,13 +973,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -1418,17 +984,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -1440,17 +996,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -1459,7 +1004,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 	<add sel="/gamestarts/gamestart[@id='custom_creative']/player/blueprints">
@@ -1475,10 +1019,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -1486,20 +1028,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -1520,13 +1055,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -1538,17 +1066,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -1560,17 +1078,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -1579,7 +1086,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 
@@ -1596,10 +1102,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -1607,20 +1111,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -1641,13 +1138,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -1659,17 +1149,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -1681,17 +1161,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -1700,7 +1169,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 
@@ -1717,10 +1185,8 @@
 		<ware ware="module_ter_def_tube_01"/>
 		<ware ware="module_pla_equip_dockarea_m_01"/>
 		<ware ware="module_pla_equip_l_01"/>
-		<ware ware="module_pla_equip_xl_01"/>
 		<ware ware="module_pla_build_m_01"/>
 		<ware ware="module_pla_build_l_01"/>
-		<ware ware="module_pla_build_xl_01"/>
 		<ware ware="module_pla_def_base_01"/>
 		<ware ware="module_pla_dock_m_01"/>
 		<ware ware="module_pla_prod_energycells_01"/>
@@ -1728,20 +1194,13 @@
 		<ware ware="module_pla_build_l_01"/>
 		<ware ware="module_ter_pier_02"/>
 
-		<ware ware="engine_xen_l_allround_01_mk1"/>
-		<ware ware="engine_xen_m_combat_01_mk1"/>
-		<ware ware="engine_xen_m_travel_01_mk1"/>
-		<ware ware="engine_xen_s_combat_01_mk1"/>
-		<ware ware="engine_xen_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_combat_01_mk1"/>
 		<ware ware="engine_pla_m_travel_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk1"/>
 		<ware ware="engine_pla_s_combat_01_mk2"/>
 		<ware ware="engine_pla_l_allround_01_mk1"/>
 		<ware ware="engine_pla_l_allround_01_mk2"/>
-		<ware ware="engine_pla_xl_allround_01_mk1"/>
 		<ware ware="engine_pla_m_yacht_01_mk1"/>
-		<ware ware="engine_tfm_xl_allround_01_mk1"/>
 
 		<ware ware="thruster_gen_s_combat_01_mk1"/>
 		<ware ware="thruster_gen_m_combat_01_mk1"/>
@@ -1762,13 +1221,6 @@
 		<ware ware="thruster_gen_s_combat_01_mk2"/>
 		<ware ware="thruster_gen_xl_allround_01_mk2"/>
 
-		<ware ware="ship_xen_m_fighter_01_a"/>
-		<ware ware="ship_xen_m_miner_01_a"/>
-		<ware ware="ship_xen_s_fighter_01_a"/>
-		<ware ware="ship_xen_s_fighter_02_a"/>
-		<ware ware="ship_xen_s_scout_01_a"/>
-		<ware ware="ship_xen_xl_carrier_01_a"/>
-		<ware ware="ship_xen_xl_destroyer_01_a"/>
 		<ware ware="ship_pla_m_frigate_01_a"/>
 		<ware ware="ship_pla_m_miner_liquid_01_a"/>
 		<ware ware="ship_pla_m_miner_solid_01_a"/>
@@ -1780,17 +1232,7 @@
 		<ware ware="ship_pla_l_miner_solid_01_a"/>
 		<ware ware="ship_pla_l_research_01_a"/>
 		<ware ware="ship_pla_l_destroyer_01_a"/>
-		<ware ware="ship_pla_xl_carrier_01_a"/>
-		<ware ware="ship_pla_xl_carrier_02_a"/>
-		<ware ware="ship_pla_xl_destroyer_01_a"/>
 
-		<ware ware="turret_xen_l_laser_01_mk1"/>
-		<ware ware="turret_xen_m_beam_02_mk1"/>
-		<ware ware="turret_xen_m_laser_01_mk1"/>
-		<ware ware="turret_xen_m_laser_02_mk1"/>
-		<ware ware="weapon_xen_m_laser_01_mk1"/>
-		<ware ware="weapon_xen_m_mining_01_mk1"/>
-		<ware ware="weapon_xen_s_laser_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_01_mk1"/>
 		<ware ware="turret_pla_m_yacht_02_mk1"/>
 		<ware ware="turret_pla_l_laser_01_mk1"/>
@@ -1802,17 +1244,6 @@
 		<ware ware="weapon_pla_m_mining_01_mk1"/>
 		<ware ware="weapon_pla_s_laser_01_mk1"/>
 
-		<ware ware="shield_xen_l_standard_01_mk1"/>
-		<ware ware="shield_xen_l_standard_01_mk2"/>
-		<ware ware="shield_xen_l_standard_01_mk3"/>
-		<ware ware="shield_xen_m_standard_01_mk1"/>
-		<ware ware="shield_xen_m_standard_01_mk2"/>
-		<ware ware="shield_xen_m_standard_02_mk1"/>
-		<ware ware="shield_xen_m_standard_02_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk1"/>
-		<ware ware="shield_xen_s_standard_01_mk2"/>
-		<ware ware="shield_xen_s_standard_01_mk3"/>
-		<ware ware="shield_xen_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk1"/>
 		<ware ware="shield_pla_l_standard_01_mk2"/>
 		<ware ware="shield_pla_m_standard_01_mk1"/>
@@ -1821,7 +1252,6 @@
 		<ware ware="shield_pla_m_standard_02_mk2"/>
 		<ware ware="shield_pla_s_standard_01_mk1"/>
 		<ware ware="shield_pla_s_standard_01_mk2"/>
-		<ware ware="shield_pla_xl_standard_01_mk1"/>
 		<ware ware="shield_pla_m_yacht_01_mk1"/>
 	</add>
 </diff>
