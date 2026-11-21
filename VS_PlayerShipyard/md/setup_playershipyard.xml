@@ -47,14 +47,6 @@
 									ware.module_arg_stor_liquid_l_01,
 									ware.module_arg_stor_solid_l_01,
 									
-									ware.engine_pla_m_combat_01_mk1, 
-									ware.engine_pla_m_travel_01_mk1, 
-									ware.engine_pla_s_combat_01_mk1, 
-									ware.engine_pla_s_combat_01_mk2, 
-									ware.engine_pla_l_allround_01_mk1, 
-									ware.engine_pla_l_allround_01_mk2, 
-									ware.engine_pla_m_yacht_01_mk1, 
-									
 									ware.thruster_gen_s_combat_01_mk1, 
 									ware.thruster_gen_m_combat_01_mk1, 
 									ware.thruster_gen_l_allround_01_mk1, 
@@ -95,19 +87,7 @@
 									ware.weapon_pla_m_laser_01_mk1, 
 									ware.weapon_pla_m_mining_01_mk1, 
 									ware.weapon_pla_s_laser_01_mk1, 
-									ware.weapon_ter_l_destroyer_01_mk1, 
-									
-									ware.shield_pla_l_standard_01_mk1, 
-									ware.shield_pla_l_standard_01_mk2, 
-									ware.shield_pla_l_standard_01_mk3, 
-									ware.shield_pla_m_standard_01_mk1, 
-									ware.shield_pla_m_standard_01_mk2, 
-									ware.shield_pla_m_standard_02_mk1, 
-									ware.shield_pla_m_standard_02_mk2, 
-									ware.shield_pla_s_standard_01_mk1, 
-									ware.shield_pla_s_standard_01_mk2, 
-									ware.shield_pla_s_standard_01_mk3, 
-									ware.shield_pla_m_yacht_01_mk1]"/>
+									ware.weapon_ter_l_destroyer_01_mk1]"/>
 			</actions>
 		</cue>
 

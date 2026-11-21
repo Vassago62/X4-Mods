@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 3) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Adds a clean-up script for abandoned ships and changes some lockbox drops. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Adds scripts for trade and mining fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. Grants its blueprints on a new game. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
+| Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
 | DLC Patches | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate and Boron DLCs, and some Ventures wares. Adds production methods and icons, and grants some blueprints. | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
@@ -114,17 +114,56 @@ that are not in the clone, so a build from a clone may report missing files.
   the game files and is not yet confirmed in game. They no longer fit Xenon,
   Kha'ak or XS drone slots. The two `shield_pla_m_standard_02` shields stay
   L-ship medium shields.
-- The 11 ships use the Terran ships' flight values: mass, inertia, drag,
-  acceleration factors, jerk and steering. Hull, storage and hangar values
-  stay the mod's own. The values are flight and engine parameters taken from
-  Egosoft's 9.00 ship and engine macros; these files stay local and are not
-  published. The L liquid miner uses 0.3 for one steering point where
-  Egosoft's file has 30.
-- The mod's engines keep their own thrust, boost and travel values. The L
-  ships have one engine instead of three. The three S ships have fewer engines
-  than before. Ships with the mod's yacht engine or mk2 engines are expected
-  to be much faster than the Terran originals. How the older boost values
-  work with the 9.00 engine properties is untested.
+- The 11 ships use the Terran ships' flight values for acceleration factors,
+  jerk and steering. Their mass and drag are changed too. Mass and forward and
+  reverse drag are about 9% lower. Inertia and the other drags are about 17%
+  lower. The result is estimated at about 10% more top speed and about 20%
+  more turning and sideways speed than the Terran ship with a vanilla engine
+  of the same size. Sideways acceleration is only about 10% better. Hull,
+  storage and hangar values stay the mod's own. The values are flight and
+  engine parameters taken from Egosoft's 9.00 ship and engine macros; these
+  files stay local and are not published. The L liquid miner's steering
+  differs from Egosoft's file at one point. This was not checked again in
+  task 004.
+- The mod's mk1 engines are about 9% stronger than the matching Terran mk3
+  engine. Ships with them are estimated at about 20% faster than the Terran
+  originals. The S mk2, L mk2 and yacht engines have about 20% more thrust
+  again. Ships with them are estimated at about 44% faster. The L ships have
+  one engine instead of three. The three S ships have fewer engines than
+  before. The M travel engine is compared with the Terran M travel engine, not
+  a combat engine. It is slower than a combat engine on top speed and boost,
+  and faster on travel drive. On the frigate, it is estimated at about 6%
+  lower top speed and about 30% lower boost than the stock frigate with its
+  combat engine. Its boost and travel values come from the matching Terran
+  engine. How they work with the 9.00 engine properties is untested.
+- The mod's shields are about 20% better than the Terran shield of the same
+  size and mark. The yacht shield is compared with the Terran M mk3 shield.
+  Some shields are much weaker than before, for example the S mk3 and yacht
+  shields. The three L shields have the disruption stability of the Terran L
+  shields.
+- Engine and shield blueprints are not granted on a new game. Their prices
+  rise in proportion to the benefit over the Terran equivalent. For example, a
+  shield about 20% better than the Terran shield costs about 1.2 times that
+  shield's price. A blueprint costs ten times the item's average price.
+  Whether Terran and Pioneer faction representatives list them is not yet
+  confirmed in game.
+- Each custom engine and shield has two production recipes. The default recipe
+  uses Terran intermediate goods, scaled to the benefit. The "Player" recipe
+  uses raw materials, with about 15% more material. Choose the "Player" build
+  method in game as the preferred build method, globally or per station, to
+  use the raw recipe. Whether the equipment dock follows that setting is not
+  yet confirmed in game.
+- Terran and Pioneer NPCs could in principle fit these items. The items use
+  the same NPC use threshold as Terran mk3 equipment. Whether NPC ships carry
+  them is not yet confirmed in game.
+- The two M shields named `shield_pla_m_standard_01_mk1` and `_mk2` are linked
+  to their `_02_` twins, as the Terran M shields are. Expected: they are not
+  listed on their own, and buying the `_02_` shield also gives the `_01_`
+  shield. Not yet confirmed in game.
+- Old saves keep the blueprints they already have. No script removes
+  blueprints from them, and the new engine and shield blueprints are not added
+  to them. Ships in an old save are expected to get the new handling values.
+  This is not yet tested.
 - The L destroyer's three main-gun slots take the Terran destroyer main
   battery. A new game grants its blueprint, but the battery must still be
   produced. The blueprint needs the Terran DLC. The Cheats mod's start-blueprint
@@ -136,6 +175,33 @@ that are not in the clone, so a build from a clone may report missing files.
   this repository".
 
 ## Changelog
+
+### 2026-11-21: Player Shipyard engine, shield and handling rebalance
+
+- The 11 Player Shipyard ships are estimated at about 10% faster than the
+  Terran ships they are based on. They turn and move sideways about 20%
+  better. Sideways acceleration is about 10% better. The figures come from a
+  model of the game's flight values. They are not yet confirmed in game.
+- The mod's engines are about 9% stronger than the matching Terran mk3 engine.
+  The S mk2, L mk2 and yacht engines have about 20% more thrust again. Their
+  boost and travel values now come from the matching Terran engine.
+- The M travel engine is compared with the Terran M travel engine. It is
+  slower than a combat engine on top speed and boost, and faster on travel
+  drive.
+- The mod's shields are about 20% better than the Terran shield of the same
+  size and mark. Some shields are much weaker than before, for example the S
+  mk3 and yacht shields. The three L shields get the disruption stability of
+  the Terran L shields.
+- Engine and shield blueprints are no longer granted on a new game. Buy them
+  from Terran and Pioneer faction representatives. Their prices rise with the
+  benefit. Ships, modules, thrusters, turrets and weapons are still granted.
+- Each custom engine and shield has a default recipe, which uses Terran
+  intermediate goods, and a "Player" recipe, which uses raw materials and
+  about 15% more material. Choose the "Player" build method in game to use the
+  raw recipe.
+- Start a new game to get the new blueprint rules. Existing saves keep the
+  blueprints they already have. The new engine and shield blueprints are not
+  added to them.
 
 ### 2026-11-21: Player Shipyard equipment fit and flight values
 

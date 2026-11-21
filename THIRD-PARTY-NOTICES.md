@@ -13,6 +13,7 @@ from Egosoft's `order.trade.routine.advanced.xml`.
 The same applies to the two satellite macros in `VS_SatelliteGrid`, which are
 derived from Egosoft's satellite and resource probe macros, and to ware, ship
 and other library entries modelled on Egosoft's definitions.
+The prices and production recipes of the Player Shipyard engines and shields are derived from Egosoft's Terran equipment values.
 
 The mods need a legitimate copy of the game, and of each DLC a mod depends on.
 
