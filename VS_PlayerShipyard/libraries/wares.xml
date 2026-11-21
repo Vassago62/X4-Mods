@@ -853,7 +853,7 @@
 
 		<!--Engines-->
 
-		<ware id="engine_pla_m_combat_01_mk1" name="{414160,2234}" description="{414160,2232}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
+		<ware id="engine_pla_m_combat_01_mk4" name="{414160,2234}" description="{414160,2232}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
 			<price min="904532" average="1005035" max="1105539" />
 			<production time="4" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -873,7 +873,7 @@
 					<ware ware="silicon" amount="1716" />
 				</primary>
 			</production>
-			<component ref="engine_pla_m_combat_01_mk1_macro" amount="1" />
+			<component ref="engine_pla_m_combat_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -881,7 +881,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="engine_pla_m_travel_01_mk1" name="{414160,2434}" description="{414160,2432}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
+		<ware id="engine_pla_m_travel_01_mk4" name="{414160,2434}" description="{414160,2432}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
 			<price min="866678" average="962976" max="1059274" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -901,7 +901,7 @@
 					<ware ware="silicon" amount="1646" />
 				</primary>
 			</production>
-			<component ref="engine_pla_m_travel_01_mk1_macro" amount="1" />
+			<component ref="engine_pla_m_travel_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -909,7 +909,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="engine_pla_s_combat_01_mk1" name="{414160,1234}" description="{414160,1232}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
+		<ware id="engine_pla_s_combat_01_mk4" name="{414160,1234}" description="{414160,1232}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
 			<price min="473957" average="526619" max="579281" />
 			<production time="2" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -929,7 +929,7 @@
 					<ware ware="silicon" amount="912" />
 				</primary>
 			</production>
-			<component ref="engine_pla_s_combat_01_mk1_macro" amount="1" />
+			<component ref="engine_pla_s_combat_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -937,7 +937,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="engine_pla_s_combat_01_mk2" name="{414160,1244}" description="{414160,1242}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
+		<ware id="engine_pla_s_combat_01_mk5" name="{414160,1244}" description="{414160,1242}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
 			<price min="568749" average="631943" max="695137" />
 			<production time="4" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -957,7 +957,7 @@
 					<ware ware="silicon" amount="1089" />
 				</primary>
 			</production>
-			<component ref="engine_pla_s_combat_01_mk2_macro" amount="1" />
+			<component ref="engine_pla_s_combat_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -965,7 +965,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="engine_pla_l_allround_01_mk1" name="{414160,3034}" description="{414160,3032}" group="engines" transport="equipment" volume="1" tags="engine equipment">
+		<ware id="engine_pla_l_allround_01_mk2" name="{414160,3034}" description="{414160,3032}" group="engines" transport="equipment" volume="1" tags="engine equipment">
 			<price min="841842" average="935380" max="1028918" />
 			<production time="8" amount="1" method="default" name="{20206,101}" dismantlefactor="10">
 				<primary>
@@ -985,7 +985,7 @@
 					<ware ware="silicon" amount="1575" />
 				</primary>
 			</production>
-			<component ref="engine_pla_l_allround_01_mk1_macro" amount="1" />
+			<component ref="engine_pla_l_allround_01_mk2_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -993,7 +993,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="engine_pla_l_allround_01_mk2" name="{414160,3044}" description="{414160,3042}" group="engines" transport="equipment" volume="1" tags="engine equipment">
+		<ware id="engine_pla_l_allround_01_mk3" name="{414160,3044}" description="{414160,3042}" group="engines" transport="equipment" volume="1" tags="engine equipment">
 			<price min="1010210" average="1122456" max="1234702" />
 			<production time="16" amount="1" method="default" name="{20206,101}" dismantlefactor="10">
 				<primary>
@@ -1013,7 +1013,7 @@
 					<ware ware="silicon" amount="1900" />
 				</primary>
 			</production>
-			<component ref="engine_pla_l_allround_01_mk2_macro" amount="1" />
+			<component ref="engine_pla_l_allround_01_mk3_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1476,7 +1476,7 @@
 		</ware>
 
 		<!--Shields-->
-		<ware id="shield_pla_l_standard_01_mk1" name="{414161,3034}" description="{414161,3032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_l_standard_01_mk4" name="{414161,3034}" description="{414161,3032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="121525" average="135028" max="148531" />
 			<production time="20" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -1496,7 +1496,7 @@
 					<ware ware="silicon" amount="106" />
 				</primary>
 			</production>
-			<component ref="shield_pla_l_standard_01_mk1_macro" amount="1" />
+			<component ref="shield_pla_l_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1504,7 +1504,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_l_standard_01_mk2" name="{414161,3074}" description="{414161,3072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_l_standard_01_mk5" name="{414161,3074}" description="{414161,3072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="473899" average="526554" max="579209" />
 			<production time="20" amount="1" method="default" name="{20206,101}" dismantlefactor="1.47">
 				<primary>
@@ -1524,7 +1524,7 @@
 					<ware ware="silicon" amount="595" />
 				</primary>
 			</production>
-			<component ref="shield_pla_l_standard_01_mk2_macro" amount="1" />
+			<component ref="shield_pla_l_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1532,7 +1532,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_l_standard_01_mk3" name="{414161,3084}" description="{414161,3082}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_l_standard_01_mk6" name="{414161,3084}" description="{414161,3082}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="1217950" average="1353278" max="1488606" />
 			<production time="40" amount="1" method="default" name="{20206,101}" dismantlefactor="1.47">
 				<primary>
@@ -1552,7 +1552,7 @@
 					<ware ware="silicon" amount="2373" />
 				</primary>
 			</production>
-			<component ref="shield_pla_l_standard_01_mk3_macro" amount="1" />
+			<component ref="shield_pla_l_standard_01_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1560,7 +1560,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_m_standard_01_mk1" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_m_standard_01_mk4" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="44428" average="49364" max="54300" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -1580,7 +1580,7 @@
 					<ware ware="silicon" amount="42" />
 				</primary>
 			</production>
-			<component ref="shield_pla_m_standard_01_mk1_macro" amount="1" />
+			<component ref="shield_pla_m_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1588,7 +1588,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_m_standard_01_mk2" name="{414161,2074}" description="{414161,2072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_m_standard_01_mk5" name="{414161,2074}" description="{414161,2072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="199759" average="221954" max="244149" />
 			<production time="10" amount="1" method="default" name="{20206,101}" dismantlefactor="1.79">
 				<primary>
@@ -1608,7 +1608,7 @@
 					<ware ware="silicon" amount="277" />
 				</primary>
 			</production>
-			<component ref="shield_pla_m_standard_01_mk2_macro" amount="1" />
+			<component ref="shield_pla_m_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1616,7 +1616,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_m_standard_02_mk1" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_m_standard_02_mk4" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="44428" average="49364" max="54300" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -1636,7 +1636,7 @@
 					<ware ware="silicon" amount="42" />
 				</primary>
 			</production>
-			<component ref="shield_pla_m_standard_02_mk1_macro" amount="1" />
+			<component ref="shield_pla_m_standard_02_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1644,7 +1644,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_m_standard_02_mk2" name="{414161,2074}" description="{414161,2072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_m_standard_02_mk5" name="{414161,2074}" description="{414161,2072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="198058" average="220064" max="242070" />
 			<production time="10" amount="1" method="default" name="{20206,101}" dismantlefactor="1.79">
 				<primary>
@@ -1664,7 +1664,7 @@
 					<ware ware="silicon" amount="269" />
 				</primary>
 			</production>
-			<component ref="shield_pla_m_standard_02_mk2_macro" amount="1" />
+			<component ref="shield_pla_m_standard_02_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1672,7 +1672,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_s_standard_01_mk1" name="{414161,1034}" description="{414161,1032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_s_standard_01_mk4" name="{414161,1034}" description="{414161,1032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="3617" average="4019" max="4421" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -1687,7 +1687,7 @@
 					<ware ware="ore" amount="4" />
 				</primary>
 			</production>
-			<component ref="shield_pla_s_standard_01_mk1_macro" amount="1" />
+			<component ref="shield_pla_s_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1695,7 +1695,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_s_standard_01_mk2" name="{414161,1074}" description="{414161,1072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_s_standard_01_mk5" name="{414161,1074}" description="{414161,1072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="29423" average="32692" max="35961" />
 			<production time="10" amount="1" method="default" name="{20206,101}" dismantlefactor="1.82">
 				<primary>
@@ -1713,7 +1713,7 @@
 					<ware ware="silicon" amount="43" />
 				</primary>
 			</production>
-			<component ref="shield_pla_s_standard_01_mk2_macro" amount="1" />
+			<component ref="shield_pla_s_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />
@@ -1721,7 +1721,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_s_standard_01_mk3" name="{414161,1084}" description="{414161,1082}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+		<ware id="shield_pla_s_standard_01_mk6" name="{414161,1084}" description="{414161,1082}" group="shields" transport="equipment" volume="1" tags="equipment shield">
 			<price min="143774" average="159749" max="175724" />
 			<production time="20" amount="1" method="default" name="{20206,101}" dismantlefactor="1.82">
 				<primary>
@@ -1741,7 +1741,7 @@
 					<ware ware="silicon" amount="305" />
 				</primary>
 			</production>
-			<component ref="shield_pla_s_standard_01_mk3_macro" amount="1" />
+			<component ref="shield_pla_s_standard_01_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
 			<owner faction="pioneers" />

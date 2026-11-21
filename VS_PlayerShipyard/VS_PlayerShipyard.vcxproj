@@ -152,58 +152,58 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <Xml Include="assets\props\Engines\macros\engine_pla_l_allround_01_mk3_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\Engines\macros\engine_pla_s_combat_01_mk5_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="assets\props\Engines\macros\engine_pla_l_allround_01_mk2_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_pla_s_combat_01_mk2_macro.xml">
+    <Xml Include="assets\props\Engines\macros\engine_pla_m_combat_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_pla_l_allround_01_mk1_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_pla_m_combat_01_mk1_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_pla_m_travel_01_mk1_macro.xml">
+    <Xml Include="assets\props\Engines\macros\engine_pla_m_travel_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\props\Engines\macros\engine_pla_m_yacht_01_mk1_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_pla_s_combat_01_mk1_macro.xml">
+    <Xml Include="assets\props\Engines\macros\engine_pla_s_combat_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk3_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk6_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk3_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk6_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk1_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk2_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk5_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk1_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk2_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk5_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk1_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk2_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk5_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_yacht_01_mk1_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk1_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk2_macro.xml">
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk5_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\props\WeaponSystems\mining\macros\weapon_pla_m_mining_01_mk1_macro.xml">
@@ -382,58 +382,58 @@
     <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_ships_m_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\engine_pla_l_allround_01_mk1_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_l_allround_01_mk2_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_combat_01_mk1_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\engine_pla_l_allround_01_mk3_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_travel_01_mk1_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_combat_01_mk4_macro.gz">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_travel_01_mk4_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_yacht_01_mk1_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk2_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk5_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk1_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk4_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk1_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk4_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk2_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk5_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_01_mk1_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_01_mk4_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_01_mk2_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_01_mk5_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_02_mk1_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_02_mk4_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_02_mk2_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_02_mk5_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_yacht_01_mk1_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk1_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk4_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk2_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk5_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk3_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk6_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
-    <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk3_macro.gz">
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk6_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\turret_pla_l_laser_01_mk1_macro.gz">

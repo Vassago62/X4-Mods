@@ -125,10 +125,11 @@ that are not in the clone, so a build from a clone may report missing files.
   files stay local and are not published. The L liquid miner's steering
   differs from Egosoft's file at one point. This was not checked again in
   task 004.
-- The mod's mk1 engines are about 9% stronger than the matching Terran mk3
-  engine. Ships with them are estimated at about 20% faster than the Terran
-  originals. The S mk2, L mk2 and yacht engines have about 20% more thrust
-  again. Ships with them are estimated at about 44% faster. The L ships have
+- The mod's S and M Mk4 engines are about 9% stronger than the matching Terran
+  mk3 engine of the same role. The L Mk2 engine is about 9% stronger than the
+  Terran L all-round engine. Ships with them are estimated at about 20% faster
+  than the Terran originals. The S Mk5, L Mk3 and yacht engines have about 20%
+  more thrust again. Ships with them are estimated at about 44% faster. The L ships have
   one engine instead of three. The three S ships have fewer engines than
   before. The M travel engine is compared with the Terran M travel engine, not
   a combat engine. It is slower than a combat engine on top speed and boost,
@@ -138,7 +139,7 @@ that are not in the clone, so a build from a clone may report missing files.
   engine. How they work with the 9.00 engine properties is untested.
 - The mod's shields are about 20% better than the Terran shield of the same
   size and mark. The yacht shield is compared with the Terran M mk3 shield.
-  Some shields are much weaker than before, for example the S mk3 and yacht
+  Some shields are much weaker than before, for example the S Mk6 and yacht
   shields. The three L shields have the disruption stability of the Terran L
   shields.
 - Engine and shield blueprints are not granted on a new game. Their prices
@@ -156,14 +157,17 @@ that are not in the clone, so a build from a clone may report missing files.
 - Terran and Pioneer NPCs could in principle fit these items. The items use
   the same NPC use threshold as Terran mk3 equipment. Whether NPC ships carry
   them is not yet confirmed in game.
-- The two M shields named `shield_pla_m_standard_01_mk1` and `_mk2` are linked
-  to their `_02_` twins, as the Terran M shields are. Expected: they are not
-  listed on their own, and buying the `_02_` shield also gives the `_01_`
-  shield. Not yet confirmed in game.
-- Old saves keep the blueprints they already have. No script removes
-  blueprints from them, and the new engine and shield blueprints are not added
-  to them. Ships in an old save are expected to get the new handling values.
-  This is not yet tested.
+- The two M shields named `shield_pla_m_standard_01_mk4` and `_mk5` are linked
+  to their `_02_` twins, `shield_pla_m_standard_02_mk4` and `_mk5`, as the
+  Terran M shields are. Expected: they are not listed on their own, and buying
+  the `_02_` shield also gives the `_01_` shield. Not yet confirmed in game.
+- Old saves keep the blueprints they already have, except for the engines and
+  shields that were renamed. Player Shipyard version 2 renamed them, so a save
+  made before version 2 keeps none of them. Fitted ones are dropped, and their
+  blueprints are gone, because the old ids no longer exist. No script removes
+  blueprints from old saves, and the new engine and shield blueprints are not
+  added to them. Ships in an old save are expected to get the new handling
+  values. This is not yet tested.
 - The L destroyer's three main-gun slots take the Terran destroyer main
   battery. A new game grants its blueprint, but the battery must still be
   produced. The blueprint needs the Terran DLC. The Cheats mod's start-blueprint
@@ -175,6 +179,22 @@ that are not in the clone, so a build from a clone may report missing files.
   this repository".
 
 ## Changelog
+
+### 2026-11-21: Player Shipyard engine and shield marks renumbered
+
+- The custom engines and shields have new marks. The S combat engines are Mk4
+  and Mk5. The M combat and M travel engines are Mk4. The L all-round engines
+  are Mk2 and Mk3. The yacht engine stays Mk1.
+- The custom shields are Mk4, Mk5 and Mk6 for S and L, and Mk4 and Mk5 for M.
+  The yacht shield stays Mk1.
+- Each new mark follows on from the Terran item it is based on, so the numbers
+  continue the Terran series instead of starting again at Mk1.
+- The ids of the renamed engines and shields changed to match. Mk6 is a new
+  mark name in the mod's text.
+- Player Shipyard is now version 2.
+- Old saves: the engines and shields were renamed in version 2, so a save made
+  before version 2 keeps none of them. Fitted ones are dropped, and their
+  blueprints are gone. Start a new game to get the renamed items.
 
 ### 2026-11-21: Player Shipyard engine, shield and handling rebalance
 
