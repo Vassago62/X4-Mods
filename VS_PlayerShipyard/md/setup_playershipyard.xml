@@ -95,15 +95,18 @@
 									ware.weapon_pla_m_laser_01_mk1, 
 									ware.weapon_pla_m_mining_01_mk1, 
 									ware.weapon_pla_s_laser_01_mk1, 
+									ware.weapon_ter_l_destroyer_01_mk1, 
 									
 									ware.shield_pla_l_standard_01_mk1, 
 									ware.shield_pla_l_standard_01_mk2, 
+									ware.shield_pla_l_standard_01_mk3, 
 									ware.shield_pla_m_standard_01_mk1, 
 									ware.shield_pla_m_standard_01_mk2, 
 									ware.shield_pla_m_standard_02_mk1, 
 									ware.shield_pla_m_standard_02_mk2, 
 									ware.shield_pla_s_standard_01_mk1, 
 									ware.shield_pla_s_standard_01_mk2, 
+									ware.shield_pla_s_standard_01_mk3, 
 									ware.shield_pla_m_yacht_01_mk1]"/>
 			</actions>
 		</cue>

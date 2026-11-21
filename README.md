@@ -110,23 +110,47 @@ that are not in the clone, so a build from a clone may report missing files.
   off.
 - The Cheats mod can add a Terran ware without requiring the Terran DLC. The
   option is off by default.
-- In game version 9.00, the mod's own S and M engines and shields cannot be
-  fitted to its S and M ships. The 9.00 S and M slots need `advanced`
-  equipment, and the mod's engines and shields are still `standard`. Vanilla
-  S and M engines and shields fit. The L ships are not affected. This comes
-  from the game files and is not yet confirmed in game. A fix is planned.
-- The ships keep the mod's own hull, mass and storage values, but now use the
-  Terran ships' engine mounts. The L ships have one engine instead of three.
-  The three S ships have fewer engines than before. Expect lower speed.
-- The L destroyer's three main-gun slots take Terran destroyer main batteries
-  only. The mod does not grant that blueprint.
-- The ship macros do not set the newer 9.00 flight properties, so handling is
-  untested.
+- The mod's S and M engines and shields fit its S and M ships. This comes from
+  the game files and is not yet confirmed in game. They no longer fit Xenon,
+  Kha'ak or XS drone slots. The two `shield_pla_m_standard_02` shields stay
+  L-ship medium shields.
+- The 11 ships use the Terran ships' flight values: mass, inertia, drag,
+  acceleration factors, jerk and steering. Hull, storage and hangar values
+  stay the mod's own. The values are flight and engine parameters taken from
+  Egosoft's 9.00 ship and engine macros; these files stay local and are not
+  published. The L liquid miner uses 0.3 for one steering point where
+  Egosoft's file has 30.
+- The mod's engines keep their own thrust, boost and travel values. The L
+  ships have one engine instead of three. The three S ships have fewer engines
+  than before. Ships with the mod's yacht engine or mk2 engines are expected
+  to be much faster than the Terran originals. How the older boost values
+  work with the 9.00 engine properties is untested.
+- The L destroyer's three main-gun slots take the Terran destroyer main
+  battery. A new game grants its blueprint, but the battery must still be
+  produced. The blueprint needs the Terran DLC. The Cheats mod's start-blueprint
+  option adds it too, even without the Terran DLC installed.
+- The 11 ships now set the 9.00 jerk and steering curve properties too.
+  Handling is not yet tested in game.
 - Player Shipyard needs its unpublished assets and English text to work fully.
   DLC Patches lacks one patch file, the Pirate story patch. See "What is not in
   this repository".
 
 ## Changelog
+
+### 2026-11-21: Player Shipyard equipment fit and flight values
+
+- The mod's S and M engines and six S and M shields now use Egosoft's generic
+  9.00 equipment parts. They fit the S and M ships. They no longer fit Xenon,
+  Kha'ak or XS drone slots.
+- All seven mod engines get the 9.00 boost, travel effect, and braking and
+  strafing settings. The five S and M engines also use the 9.00 boost effect.
+- The 11 ships take the Terran ships' flight values: mass, inertia, drag,
+  acceleration factors, jerk and steering. The seven S and M ships also get the
+  9.00 engine glow setting. Hull, storage and hangar values are unchanged.
+- The new game grants the Terran destroyer main battery and the S and L mk3
+  shield blueprints. The Cheats start-blueprint option also adds the battery.
+- Start a new game. Existing saves do not get the new blueprints. In an
+  existing save, equipment on changed slots may be dropped.
 
 ### 2026-11-21: Player Shipyard ships use Terran models
 
