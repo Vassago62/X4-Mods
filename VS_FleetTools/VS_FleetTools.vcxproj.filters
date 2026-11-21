@@ -116,5 +116,12 @@
     <Xml Include="assets\props\storagemodules\macros\storage_tel_s_fighter_02_b_macro.xml" />
     <Xml Include="assets\props\storagemodules\macros\storage_tel_s_scout_02_a_macro.xml" />
     <Xml Include="assets\props\storagemodules\macros\storage_tel_s_scout_02_b_macro.xml" />
+    <Xml Include="aiscripts\move.undock.xml" />
+    <Xml Include="aiscripts\order.trade.perform.xml" />
+    <Xml Include="aiscripts\order.trade.routine.advanced.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_arg_xl_carrier_02_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_gen_m_tugboat_01_a_macro.xml" />
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_l_trans_container_03_a_macro.xml" />
+    <Xml Include="md\FleetTools_Debug.xml" />
   </ItemGroup>
 </Project>

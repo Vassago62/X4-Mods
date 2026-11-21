@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--Task 008a: no "all trades done" message for ships whose default order is Expert AutoTrade (as vanilla Basic/Advanced)-->
+	<replace sel="/aiscript/attention/actions/do_else/do_if[@value=&quot;this.isplayerowned and this.shouldinformplayer and (@this.ship.defaultorder.id != 'TradeRoutine') and (@this.ship.defaultorder.id != 'TradeRoutine_Basic') and (@this.ship.defaultorder.id != 'TradeRoutine_Advanced') and (@this.ship.defaultorder.id != 'Middleman')&quot;]/@value">this.isplayerowned and this.shouldinformplayer and (@this.ship.defaultorder.id != 'TradeRoutine') and (@this.ship.defaultorder.id != 'TradeRoutine_Basic') and (@this.ship.defaultorder.id != 'TradeRoutine_Advanced') and (@this.ship.defaultorder.id != 'TradeRoutine_Expert') and (@this.ship.defaultorder.id != 'Middleman')</replace>
+</diff>

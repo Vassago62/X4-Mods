@@ -24,7 +24,7 @@ mod's `content.xml`.
 |---|---|---|---|---|---|---|
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Adds a clean-up script for abandoned ships and changes some lockbox drops. | none | none |
-| Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Adds scripts for trade and mining fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
+| Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research and nanite production modules. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
 | DLC Patches | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate and Boron DLCs, and some Ventures wares. Adds production methods and icons, and grants some blueprints. | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
@@ -126,6 +126,95 @@ own the normal blueprint for:
 - Items already fitted are not affected.
 - NPC factions are not affected, as far as the game files show. This is not yet
   confirmed in game.
+
+## Fleet Tools trade range and fleets
+
+### Trade range
+
+An auto-trade order has a range. The range is how many jumps a ship may go
+from its home sector to find a trade. The game shows skill as stars, from 0
+to 5. The range uses the better of two skills: the pilot's piloting skill and
+the trade manager's management skill.
+
+Range in jumps = stars x multiplier. The multipliers are 1 for Basic, 2 for
+Advanced and 4 for Expert.
+
+| Stars | Basic | Advanced | Expert |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 1 | 1 | 2 | 4 |
+| 2 | 2 | 4 | 8 |
+| 3 | 3 | 6 | 12 |
+| 4 | 4 | 8 | 16 |
+| 5 | 5 | 10 | 20 |
+
+- Under 1 star, the ship stays in its home sector.
+- Basic has no range setting. It always uses its maximum range. A Basic ship
+  with 1 star or more now leaves its sector. Before this change, Basic ships
+  always stayed in their sector.
+- Advanced and Expert have a range slider. The slider goes up to the maximum
+  in the table. A new order starts at the maximum.
+- Orders saved before this change keep the range they store. This applies to
+  Advanced and Expert orders. The new maximum applies once you move the slider.
+- Station-assigned traders keep the vanilla range. That is the number of
+  stars, with no multiplier.
+- An assisting ship uses the range of the trade order at the top of the chain.
+  Its own skill sets the stars. For example, a 2-star assistant under an
+  Expert commander can trade up to 8 jumps away.
+- Expert needs a pilot with 4 stars. It is not offered for spacesuits.
+- Expert at 4 or 5 stars is meant to reach the whole map. This is an estimate
+  from the map layout. It is not yet tested in game.
+
+### Fleet names
+
+The trade and mining fleet scripts name each fleet from its order. The script
+renames the fleet when the order or its wares change.
+
+- A name you give a fleet is never overwritten.
+- A fleet with an empty name is named again by the script. To hand a fleet back
+  to the script, clear its name.
+- A fleet named by an older version of this mod keeps the script name only if
+  the name matches the old text exactly. Any other name counts as yours.
+
+### Universal cargo
+
+- The universal cargo basket lists more wares, including ore and gas. Traders
+  in the basket can buy and sell these mined wares. A mining hub can therefore
+  ship its output to other traders.
+- Three more base-game hulls can carry liquid and solid wares: the Argon XL
+  carrier, the Teladi L container and the tugboat.
+- NPC traders that use the same basket are affected too. For example, an NPC
+  refinery's traders can buy ore from a player hub. This is intended.
+- DLC Patches makes the same change to the DLC hulls. That mod needs the DLCs
+  it patches.
+- This change does not make traders load fuller. Cargo use is planned as a
+  separate task.
+
+### Debug output
+
+Debug output is off by default. The fleet scripts write debug files only when
+it is switched on.
+
+1. Open `md\FleetTools_Debug.xml` in the mod folder. In your game, this is
+   `extensions\FleetTools\md\`. In this repository, it is
+   `VS_FleetTools\md\`.
+2. Change `exact="0"` to `exact="100"`.
+3. Start X4 with the `-scriptlogfiles` option. Without it, no files are written.
+4. Start a game or load a save. The switch is applied on each start and load.
+5. When you are done, set the value back to `0`.
+
+The trade order also has its own "Print debug output" option. That option is
+separate from this switch.
+
+### Compatibility and removal
+
+- Fleet Tools patches these vanilla scripts: `order.trade.routine`,
+  `order.trade.routine.advanced`, `order.assist`, `order.trade.perform` and
+  `move.undock`. It also patches `aicompat`, the game's list of AI script
+  versions. It changes the cargo settings of three storage hulls.
+- Another mod that patches the same lines can conflict with this mod.
+- After you remove the mod, Basic traders keep the range they were given. They
+  keep it until you reissue the order.
 
 ## Install and build
 
@@ -296,8 +385,58 @@ that are not in the clone, so a build from a clone may report missing files.
   versions are added for the modules you own, as each tier is researched.
 - NPC factions are not gated, as far as the game files show. Whether NPC
   production and fitting of these items changes is not yet confirmed in game.
+- Fleet Tools: the game may report an unnamed fleet as an empty name, or as a
+  default name such as "Fleet N". The script assumes an empty name. If the game
+  reports a default name, a cleared name is not named again. Not yet confirmed
+  in game.
+- Fleet Tools: adopting names from the older version needs an exact text match.
+  If the game stores a name in another form, an older fleet counts as yours.
+  Not yet confirmed in game.
+- Fleet Tools: subordinates of an Expert commander trade at Expert range. Not
+  yet confirmed in game.
+- Fleet Tools: a 4-star pilot is expected to meet the Expert skill gate. Not yet
+  confirmed in game.
+- Fleet Tools: when a commander is destroyed and its fleet is handed on, an
+  assisting ship may use the x1 range until its assist order restarts. Not yet
+  confirmed in game.
+- Fleet Tools: 4 and 5 star searches cover many sectors. Their processing cost
+  is not measured.
+- Fleet Tools: NPC traders that use the basket may now buy mined wares from
+  player hubs. Not yet confirmed in game.
+- Fleet Tools: the Expert order uses the Advanced order icon.
+- Fleet Tools: old saves with running Expert or Basic orders are not yet tested.
+  Saves from before vanilla script version 7 may have their range cut to the
+  stars once. Not yet confirmed in game.
+- Fleet Tools: where the fleet debug files are written, and how often, is not
+  yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-21: Fleet Tools trade range and fixes
+
+- Fleet Tools is now version 2.
+- Auto-trade range now depends on skill. The range is the stars of the better
+  of pilot and trade manager, times 1 for Basic, 2 for Advanced and 4 for
+  Expert. Under 1 star, the ship stays in its home sector.
+- Basic ships now leave their sector when they have 1 star or more. Basic has
+  no slider and always uses its maximum range.
+- Advanced and Expert have a range slider up to their maximum. Orders saved
+  before this change keep their stored range until you move the slider.
+- Station-assigned traders keep the vanilla range.
+- Expert is added to the vanilla trade lists. Subordinates of an Expert
+  commander now trade instead of following it. Assist works with Expert again
+  in 9.00.
+- An Expert order no longer sends an "all trades done" message after each run.
+  It undocks in the same way as Advanced.
+- Expert is not offered for spacesuits.
+- The Expert order icon path is fixed. The icon is the Advanced icon.
+- Three more base-game hulls carry liquid and solid wares: the Argon XL carrier,
+  the Teladi L container and the tugboat.
+- Fleet debug output is off by default. It is switched by
+  `md/FleetTools_Debug.xml`.
+- Trade and mining fleets no longer overwrite a name you gave. A fleet with an
+  empty name is named again.
+- Old saves: Basic orders keep their range until they are reissued.
 
 ### 2026-11-21: Satellite Grid restock fix
 

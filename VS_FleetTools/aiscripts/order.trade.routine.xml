@@ -12,9 +12,13 @@
 		</do_if>
 	</add>
 
-	<replace sel="/aiscript/order/params/param[@name='maxbuy']/input_param[@name='max']/@value">[@this.ship.commander.tradenpc.skill.management/3, @this.ship.pilot.skill.piloting].max</replace>
-	<replace sel="/aiscript/order/params/param[@name='maxsell']/input_param[@name='max']/@value">[@this.ship.commander.tradenpc.skill.management/3, @this.ship.pilot.skill.piloting].max</replace>
-	<replace sel="/aiscript/init/do_if[@value='this.isplayerowned']/set_value[@name='$maxrange']/@exact">[@this.ship.commander.tradenpc.skill.management/3, @this.ship.pilot.skill.piloting].max</replace>
+	<!--Task 008a trade range: jumps = stars of the better of pilot (piloting) and manager (management), skill 0-15 / 3 = 0-5 stars,
+		times 1 (Basic, and the internal TradeRoutine of station traders), 2 (Advanced) or 4 (Expert). Under 1 star = 0 = own sector.
+		The calling order is the current order, or when this ship assists (order 'Assist') the trade order that order resolved through the whole command chain (its $baseorder param, 9.00 order.assist.xml:150-164).
+		Attribute values only: no lines are added, so the line numbers in vanilla aicompat.xml are not shifted further.-->
+	<replace sel="/aiscript/init/do_if[@value='this.isplayerowned']/set_value[@name='$maxrange']/@exact">([@this.assignedcontrolled.commander.tradenpc.skill.management, @this.skill.piloting].max / 3) * (if (if @this.assignedcontrolled.order.id == 'Assist' then @this.assignedcontrolled.order.$baseorder.id else @this.assignedcontrolled.order.id) == 'TradeRoutine_Expert' then 4 else (if (if @this.assignedcontrolled.order.id == 'Assist' then @this.assignedcontrolled.order.$baseorder.id else @this.assignedcontrolled.order.id) == 'TradeRoutine_Advanced' then 2 else 1))</replace>
+	<!--Basic has no range setting (internal maxbuy/maxsell 0): like station traders it always trades at its maximum range-->
+	<replace sel="/aiscript/init/do_if[@value='this.isplayerowned']/do_if[@value='not @this.assignedcontrolled.commander.isclass.station']/@value">not @this.assignedcontrolled.commander.isclass.station and ((if @this.assignedcontrolled.order.id == 'Assist' then @this.assignedcontrolled.order.$baseorder.id else @this.assignedcontrolled.order.id) != 'TradeRoutine_Basic')</replace>
 </diff>
 <!--<do_if value="(this.assignedcontrolled.order.id == 'TradeRoutine') or (this.assignedcontrolled.order.id == 'TradeRoutine_Basic') or (this.assignedcontrolled.order.id == 'TradeRoutine_Advanced')">
 	<set_value name="$thisorder" exact="this.assignedcontrolled.order"/>

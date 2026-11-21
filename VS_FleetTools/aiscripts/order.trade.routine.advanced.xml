@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--Task 008a trade range: Advanced reaches 2 jumps per star of the better of pilot and manager (vanilla: 1 per star)-->
+	<replace sel="/aiscript/order/params/param[@name='maxbuy']/@default">[([@this.ship.commander.tradenpc.skill.management, @this.ship.pilot.skill.piloting].max / 3) * 2, 0].max</replace>
+	<replace sel="/aiscript/order/params/param[@name='maxbuy']/input_param[@name='max']/@value">[([@this.ship.commander.tradenpc.skill.management, @this.ship.pilot.skill.piloting].max / 3) * 2, 0].max</replace>
+	<replace sel="/aiscript/order/params/param[@name='maxsell']/@default">([@this.ship.commander.tradenpc.skill.management, @this.ship.pilot.skill.piloting].max / 3) * 2</replace>
+	<replace sel="/aiscript/order/params/param[@name='maxsell']/input_param[@name='max']/@value">([@this.ship.commander.tradenpc.skill.management, @this.ship.pilot.skill.piloting].max / 3) * 2</replace>
+</diff>

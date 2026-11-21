@@ -161,6 +161,15 @@
     <Xml Include="aiscripts\order.trade.routine.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="aiscripts\move.undock.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="aiscripts\order.trade.perform.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="aiscripts\order.trade.routine.advanced.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="assets\props\storagemodules\macros\storage_arg_s_fighter_03_a_macro.xml" />
     <Xml Include="assets\props\storagemodules\macros\storage_arg_s_fighter_04_a_macro.xml" />
     <Xml Include="assets\props\storagemodules\macros\storage_arg_s_trans_container_01_b_macro.xml">
@@ -243,6 +252,15 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\props\storagemodules\macros\storage_tel_s_trans_container_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_arg_xl_carrier_02_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_gen_m_tugboat_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\props\storagemodules\macros\storage_tel_l_trans_container_03_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="assets\units\size_l\macros\storage_arg_l_trans_container_01_a_macro.xml">
@@ -401,6 +419,9 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="md\CreateMiningFleet.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="md\FleetTools_Debug.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
   </ItemGroup>

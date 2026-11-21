@@ -8,7 +8,7 @@
 				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 				<set_value name="$debug_path" exact="'CreateMiningFleet'"/>
 				<set_value name="$DebugFileName" exact="'debug'"/>
-				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'[%1] - CreateMiningFleet Started'.[player.age]" append="false"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'[%1] - CreateMiningFleet Started'.[player.age]" append="false" chance="@global.$VS_FleetTools_Debug"/>
 
 				<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
@@ -17,7 +17,7 @@
 					<match checkoperational="true"/>
 					<match class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]"/>
 				</find_ship>
-				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Found %2 ships'.[player.age, $_FoundShips.count]" append="true"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Found %2 ships'.[player.age, $_FoundShips.count]" append="true" chance="@global.$VS_FleetTools_Debug"/>
 
 				<do_if value="$_FoundShips.count gt 0">
 					<do_for_each name="$_FoundShip" in="$_FoundShips" reverse="true">
@@ -26,10 +26,10 @@
 						</do_if>
 					</do_for_each>
 				</do_if>
-				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Filtered to %2 lead ships'.[player.age, $_FoundShips.count]" append="true"/>
+				<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Filtered to %2 lead ships'.[player.age, $_FoundShips.count]" append="true" chance="@global.$VS_FleetTools_Debug"/>
 
 				<do_for_each name="$_FoundShip" in="$_FoundShips">
-					<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 has %3 subordinates'.[player.age, $_FoundShip.name, $_FoundShip.subordinates.count]" append="true"/>
+					<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - %2 has %3 subordinates'.[player.age, $_FoundShip.name, $_FoundShip.subordinates.count]" append="true" chance="@global.$VS_FleetTools_Debug"/>
 					
 					<set_value name="$_FleetName" exact="'\033#FF03A1FC#MiningRoutine ~ Sector %1 ['.[$_FoundShip.defaultorder.$range.knownname]"/>
 					<do_if value="@$_FoundShip.defaultorder.$warebasket.count gt 0">
@@ -48,12 +48,39 @@
 					<do_else>
 						<set_value name="$_FleetName" exact="'\033#FF03A1FC#MiningRoutine ~ Sector %1 [%2]'.[$_FoundShip.defaultorder.$range.knownname, $_FoundShip.defaultorder.$warebasket]"/>
 					</do_else>
-					<do_if value="$_FoundShip.fleet.name != $_FleetName">
-						<set_object_fleet_name object="$_FoundShip" name="$_FleetName"/>
-						<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Fleet name updated'.[player.age]" append="true"/>
+					<!-- Task 008a: never overwrite a name the player gave. On the fleet commander, $vs_ft_fleetname is the fleet name as read back
+						after this script last named it and $vs_ft_fleetsource the generated text it set; $vs_ft_playernamed marks a fleet to leave alone.
+						A fleet is named when its name is empty, or when it still carries this script's last name and the generated text has changed. -->
+					<do_if value="not $_FoundShip.$vs_ft_playernamed? or ($_FoundShip.fleet.name == '')">
+						<do_if value="($_FoundShip.fleet.name != '') and $_FoundShip.$vs_ft_fleetname? and ($_FoundShip.fleet.name != $_FoundShip.$vs_ft_fleetname)">
+							<!-- renamed by the player since: leave it alone from now on -->
+							<set_value name="$_FoundShip.$vs_ft_playernamed" exact="true"/>
+							<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Fleet %2 was renamed by the player, skipped from now on'.[player.age, $_FoundShip.fleet.name]" append="true" chance="@global.$VS_FleetTools_Debug"/>
+						</do_if>
+						<do_elseif value="not $_FoundShip.$vs_ft_fleetname? and ($_FoundShip.fleet.name == $_FleetName)">
+							<!-- named by an earlier version of this script: adopt -->
+							<set_value name="$_FoundShip.$vs_ft_fleetname" exact="$_FoundShip.fleet.name"/>
+							<set_value name="$_FoundShip.$vs_ft_fleetsource" exact="$_FleetName"/>
+						</do_elseif>
+						<do_elseif value="($_FoundShip.fleet.name == '') or ($_FoundShip.$vs_ft_fleetname? and (@$_FoundShip.$vs_ft_fleetsource != $_FleetName))">
+							<do_if value="$_FoundShip.$vs_ft_playernamed?">
+								<!-- empty name counts as unnamed: manage this fleet again -->
+								<remove_value name="$_FoundShip.$vs_ft_playernamed"/>
+							</do_if>
+							<set_object_fleet_name object="$_FoundShip" name="$_FleetName"/>
+							<set_value name="$_FoundShip.$vs_ft_fleetname" exact="$_FoundShip.fleet.name"/>
+							<set_value name="$_FoundShip.$vs_ft_fleetsource" exact="$_FleetName"/>
+							<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Fleet name updated'.[player.age]" append="true" chance="@global.$VS_FleetTools_Debug"/>
+						</do_elseif>
+						<do_elseif value="not $_FoundShip.$vs_ft_fleetname?">
+							<!-- first sight of a fleet whose name was not made by this script: the player's -->
+							<set_value name="$_FoundShip.$vs_ft_playernamed" exact="true"/>
+							<debug_to_file directory="$debug_path" name="$DebugFileName" text="'%1 - Fleet %2 has a name of its own, skipped'.[player.age, $_FoundShip.fleet.name]" append="true" chance="@global.$VS_FleetTools_Debug"/>
+						</do_elseif>
 					</do_if>
 				</do_for_each>
 
+				<remove_value name="$_FoundShips"/>
 
 			</actions>
 		</cue>

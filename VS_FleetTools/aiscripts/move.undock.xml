@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<!--Task 008a: Expert AutoTrade thinks before it moves, like vanilla Basic/Advanced ($blockingorders, 9.00 move.undock.xml:56 and the version 5 patch at :81)-->
+	<replace sel="/aiscript/init/set_value[@name='$blockingorders']/@exact">['Wait', 'Escort', 'TradeRoutine', 'TradeRoutine_Basic', 'TradeRoutine_Advanced', 'TradeRoutine_Expert', 'Middleman', 'MiningRoutine', 'MiningRoutine_Basic', 'MiningRoutine_Advanced', 'MiningRoutine_Expert']</replace>
+	<replace sel="/aiscript/patch[@sinceversion='5']/set_value[@name='$blockingorders']/@exact">['Wait', 'Escort', 'TradeRoutine', 'TradeRoutine_Basic', 'TradeRoutine_Advanced', 'TradeRoutine_Expert', 'Middleman', 'MiningRoutine', 'MiningRoutine_Basic', 'MiningRoutine_Advanced', 'MiningRoutine_Expert']</replace>
+</diff>
