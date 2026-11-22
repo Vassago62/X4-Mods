@@ -18,6 +18,14 @@
 		<t id="108">%1 has no marines to claim abandoned ships. It waits at its anchor and looks again.</t>
 		<t id="109">Deposit to HQ</t>
 		<t id="110">Deposit threshold</t>
+		<t id="111">%1 is restocking %2 marines at %3 for %4.</t>
+		<t id="112">%1 found no station that can supply marines. It waits at its anchor and tries again.</t>
+		<t id="113">%1 cannot pay for marines \(limit %2 per restock\). It waits at its anchor and tries again.</t>
+		<t id="114">%1 has no launch slot for boarding pods and cannot claim ships until one is free.</t>
+		<t id="115">Restock marines?</t>
+		<t id="116">Max marines</t>
+		<t id="117">Max price per restock</t>
+		<t id="118">%1 paid for marines at %2 but none arrived. Marine restock is stopped for this order.</t>
 		<t id="197">\033#B600CCCC#</t>
 		<t id="198">\033#FF00CC66#</t>
 		<t id="199">\033X</t>

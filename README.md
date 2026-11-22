@@ -295,8 +295,14 @@ sector, opens them and collects the drops.
 The Abandoned Ship Explorer is an order for a ship with marines. It looks for
 ownerless ships and sends its marines to claim them.
 
-- Marines come first. Without marines, the ship only waits. If "Show Messages?"
-  is on, it shows one message about this. Adding marines makes it start again.
+- Marines come first. Any marine counts, whatever its skill tier. Without
+  marines, the ship only waits. If "Show Messages?" is on, it shows one message
+  about this. Adding marines makes it start again. The restock option below can
+  add them for you.
+- Before it picks a target, it looks for a free launch slot for boarding pods.
+  If there is none, it writes a debug line and carries on. When a claim starts
+  and no slot is free, it shows one message. It does not repeat the message
+  until a slot is free again.
 - It looks only at sectors that you know, and only at sectors it can reach
   through known gates.
 - It skips ships that have a pilot or crew, ships that are docked, and ships
@@ -310,6 +316,86 @@ ownerless ships and sends its marines to claim them.
   sector, its commander's sector or its own sector.
 - Between searches it waits the time set in "How long to wait?". The default
   is 60 seconds.
+
+#### Marine restock
+
+Restock is off by default. Turn on "Restock marines?" in the order to use it.
+It is not yet tested in game.
+
+Restock starts only when all of these are true:
+
+- The ship has no marines. Restock does not top up a few marines.
+- The ship belongs to you.
+- The ship has free space for crew.
+
+The explorer then looks for a station, in this order:
+
+1. Your own stations first. They cost nothing. Their marines come from the
+   station's workforce, which can lower that station's production.
+2. Then other known stations that are not hostile. The station must have a ship
+   trader, as shipyards, wharfs and equipment docks do. It must be able to equip
+   and supply this ship's class, and have crew. For a small or medium ship, the
+   station must allow docking. The station must also be reachable. The nearest
+   comes first: fewest gates, then distance.
+
+The number of marines is the smallest of these:
+
+- the free space for crew on the ship,
+- "Max marines" (default 10, from 1 to 50),
+- the free crew at the station,
+- what "Max price per restock" allows,
+- your money.
+
+Own stations are free. Other stations cost an estimated 5,000 to 10,000 Cr per
+marine, at a normal price factor. A station with more free crew gives a lower
+estimate. A station's build price factor scales the estimate. The estimate does
+not use menu discounts. Set "Max price per restock" to 0 to never buy from other
+factions. Own stations are still used.
+
+The explorer orders the marines as a build at that station. The ship's Equip
+order then runs. The ship flies to the station, docks and waits while the
+marines are added. The game charges once, when the build starts. It refunds any
+marine it could not add. The mod never moves money itself.
+
+When the build is done, the explorer starts again and carries on with its search.
+
+If something goes wrong:
+
+- A station that does not accept the order is skipped. The explorer tries the
+  next one. After 5 stations fail, it waits for the "How long to wait?" time,
+  then starts the search again with a fresh list.
+- If the Equip order has not taken over the ship within 10 seconds, the restock
+  is removed. No money is taken.
+- A station that takes at least half the cost, or gives money back, without
+  sending marines is skipped until marines are on board. If at least half the
+  cost was taken, restocking also stops for this order. The stop lasts until
+  the order ends or a new explorer order starts.
+- A station that takes less than half the cost without sending marines is
+  skipped until marines come aboard, or until the explorer finds no station and
+  waits.
+- If a refit is still running when the explorer runs again, it waits up to 30
+  minutes from the order. Then it cancels the refit. If the game cannot cancel
+  it, the explorer tries again up to 5 times, 30 seconds apart. After that it
+  stops restocking for this order.
+- While the Equip order runs, the explorer does not act. So a refit that never
+  ends keeps the ship docked. To move on, cancel the ship's Equip order in the
+  order list. The explorer then removes the restock.
+
+The restock uses these messages. They need "Show Messages?" to be on.
+
+- 111: a restock is ordered. It gives the amount, the station and the price.
+- 112: no station can supply marines. The explorer waits and tries again.
+- 113: the ship cannot pay for any marine within "Max price per restock" and
+  your money. The explorer waits and tries again.
+- 118: money was taken, but no marines arrived. Restock is stopped for this
+  order.
+
+Messages 111 to 113 show once until marines are on board. Message 118 shows
+once per order. Message 108 does not show straight after 118.
+
+With "Print debug output" on, the restock writes each step to the "Abandoned
+Ship Explorer" log. The log shows the marines and the money before and after
+each restock.
 
 ### Drops
 
@@ -357,11 +443,8 @@ to `lockbox_collector`, and the explorer writes to `Abandoned Ship Explorer`.
 ### Compatibility
 
 Another mod that changes the same lines of these scripts can conflict with this
-mod.
-
-### Planned next
-
-Marine auto-restock is planned as task 008b2. It is not in this version.
+mod. Marine restock uses the game's ship trader and Equip order. Another mod that
+changes those can conflict with it.
 
 ## Install and build
 
@@ -440,6 +523,25 @@ that are not in the clone, so a build from a clone may report missing files.
   It may be off by a few hundred metres.
 - Loot and Salvage: the Abandoned Ship Explorer flies to a ship before it checks
   for a free pod slot. A failed claim can waste a trip.
+- Loot and Salvage: marine restock is not yet tested in game. Not yet confirmed:
+  the game accepts the marine order, the charge matches the estimate, and the
+  refund covers marines that cannot be added.
+- Loot and Salvage: the stop and the skipped-station list assume the explorer
+  order keeps the same identity during the refit. Not yet confirmed in game.
+- Loot and Salvage: restock uses the net change of all your money during the
+  trip. Trade income or spending in that time can cause a false stop, or hide a
+  charge. At most one charge can be hidden per reachable station, and each one
+  is capped by "Max price per restock". Keep your money steady when you test.
+- Loot and Salvage: a charge cannot be undone once the refit is processing.
+  Cancelling the refit later does not give the money back.
+- Loot and Salvage: the price per marine is an estimate. The real charge can
+  differ.
+- Loot and Salvage: restock works only at zero marines. It does not add marines
+  to a ship that still has some.
+- Loot and Salvage: if you replace the explorer order during a refit, the new
+  order may stop restocking when money was taken. Not yet confirmed in game.
+- Loot and Salvage: the pod slot check at the claim may give a wrong answer for
+  a ship in a far, unloaded sector. Not yet confirmed in game.
 - Loot and Salvage: the distance order for ships three or more gates away is not
   yet confirmed in game.
 - Loot and Salvage: a save made in the middle of a marine claim or a scrap
@@ -576,6 +678,31 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-22: Abandoned Ship Explorer marine restock
+
+- The Abandoned Ship Explorer is now version 2. Loot and Salvage stays at
+  version 3.
+- Marine check: any marine counts, whatever its skill tier. Before, only one
+  tier counted, so higher-tier marines did not count.
+- Before it picks a target, the explorer looks for a free boarding pod slot. If
+  there is none, it logs this in debug only. If no slot is free when a claim
+  starts, it shows one message and skips that ship.
+- New option "Restock marines?" (off by default). When the ship has no marines,
+  it can buy marines at a station. Own stations come first and are free. Other
+  stations cost an estimated 5,000 to 10,000 Cr per marine. The game charges
+  once and refunds marines it could not add. The mod never moves money itself.
+- New options "Max marines" (default 10) and "Max price per restock" (default
+  100,000 Cr; 0 = never buy from other factions).
+- Restock safeguards: a station that takes money without sending marines is
+  skipped, and restocking stops for that order. A refit that is still running
+  is cancelled after 30 minutes. Stations that do not accept the order are
+  skipped.
+- New messages 111, 112, 113 and 118, and a message when no boarding pod slot is
+  free at a claim. Message 108 does not show straight after a restock stop.
+- Old saves: running orders keep working. The new options take their defaults
+  (off, 10 and 100,000 Cr). Not yet tested in game.
+- Marine restock is not yet tested in game.
 
 ### 2026-11-21: Loot and Salvage capture rework and fixes
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<aiscript name="AbandonedShipExplorer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+<aiscript name="AbandonedShipExplorer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="2">
 
 	<order id="AbandonedShipExplorer" name="{414155, 100}" category="navigation" infinite="true">
 		<params>
@@ -16,6 +16,21 @@
 			<param name="add_order_tag" text="{414155, 105}" comment="Add Order tag?" type="bool" default="true"/>
 			<param name="debugchance" type="bool" default="0" advanced="true" text="{414155, 10086}" comment="Print debug output">
 				<input_param name="truevalue" value="100"/>
+			</param>
+			<param name="restock_marines" text="{414155, 115}" comment="Restock marines when none are left?" type="bool" default="false">
+				<patch value="false" sinceversion="2"/>
+			</param>
+			<param name="max_marines" text="{414155, 116}" comment="Most marines bought per restock" type="number" default="10">
+				<input_param name="min" value="1"/>
+				<input_param name="max" value="50"/>
+				<input_param name="step" value="1"/>
+				<patch value="10" sinceversion="2"/>
+			</param>
+			<param name="max_restock_price" text="{414155, 117}" comment="Most money spent per restock (0 = never buy)" type="money" default="100000Cr">
+				<input_param name="min" value="0Cr"/>
+				<input_param name="max" value="10000000Cr"/>
+				<input_param name="step" value="10000Cr"/>
+				<patch value="100000Cr" sinceversion="2"/>
 			</param>
 		</params>
 		<skill min="0"/>
@@ -109,19 +124,62 @@
 			<set_command command="command.explore"/>
 			<set_command_action commandaction="commandaction.calculating"/>
 
+			<!-- RESTOCK RESULT: a restock was ordered before this order restarted; resolve it first,
+				also before FINISH, so no queued build is left behind that could be charged later -->
+			<do_if value="this.$vs_ase_pending?">
+				<resume label="RESTOCK_CHECK"/>
+			</do_if>
+
 			<do_if value="$abort?">
 				<resume label="FINISH"/>
 			</do_if>
 
-			<!-- MARINES FIRST: without marines nothing can be claimed. Tell the player once, then wait at the anchor. -->
-			<do_if value="this.ship.people.{entityrole.marine}.{0}.count lt 1">
-				<do_if value="$show_message and not $marines_warned?">
+			<!-- RESTOCK STOP: set for this order after money was taken without marines; a stop left by an earlier order is dropped -->
+			<do_if value="this.$vs_ase_stopped? and this.$vs_ase_stopped != this.ship.order">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock stop from an earlier order dropped'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+				<remove_value name="this.$vs_ase_stopped"/>
+				<remove_value name="this.$vs_ase_stopmsg"/>
+			</do_if>
+			<!-- RESTOCK LISTS: tied to the order like the stop; a cancel runs on_abort, not CLEANUP, so lists left by an earlier order are dropped here -->
+			<do_if value="this.$vs_ase_order? and this.$vs_ase_order != this.ship.order">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock lists from an earlier order dropped'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+				<remove_value name="this.$vs_ase_nodelivery"/>
+				<remove_value name="this.$vs_ase_said"/>
+				<remove_value name="this.$vs_ase_blacklist"/>
+				<remove_value name="this.$vs_ase_attempts"/>
+				<remove_value name="this.$vs_ase_order"/>
+			</do_if>
+
+			<!-- POD SLOT (information only): the claim checks the slot again and skips the target if there is none -->
+			<do_if value="true" chance="$debugchance">
+				<find_npc_waypoint name="$slot" object="this.ship" tags="tag.npctransport"/>
+				<do_if value="not $slot">
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 found no boarding pod slot at its anchor, searches anyway'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+				</do_if>
+				<remove_value name="$slot"/>
+			</do_if>
+
+			<!-- MARINES FIRST (all skill tiers): restock if allowed, otherwise tell the player once and wait at the anchor -->
+			<do_if value="this.ship.people.{entityrole.marine}.count lt 1">
+				<do_if value="@$restock_marines and this.ship.isplayerowned and this.ship.people.free gt 0 and not this.$vs_ase_stopped?">
+					<resume label="RESTOCK"/>
+				</do_if>
+				<!-- after a restock stop that showed message 118, that message already explains the wait -->
+				<do_if value="$show_message and not $marines_warned? and not this.$vs_ase_stopmsg?">
 					<show_help custom="{414155, 108}.[this.ship.knownname]" duration="10s" position="2" allowclose="true"/>
 					<set_value name="$marines_warned"/>
 				</do_if>
 				<resume label="IDLE"/>
 			</do_if>
+			<!-- marines on board: any restock episode is over -->
 			<remove_value name="$marines_warned"/>
+			<remove_value name="this.$vs_ase_said"/>
+			<remove_value name="this.$vs_ase_blacklist"/>
+			<remove_value name="this.$vs_ase_attempts"/>
+			<remove_value name="this.$vs_ase_nodelivery"/>
+			<remove_value name="this.$vs_ase_order"/>
+			<!-- the stop stays (118 does not repeat), but 108 may show again once these marines are used up -->
+			<remove_value name="this.$vs_ase_stopmsg"/>
 
 			<!-- ABANDONED SHIPS: ownerless, operational, S to XL, no pilot or crew left, capturable, not docked,
 				in a sector known to the player, reachable through known gates, not blacklisted, not failed before. -->
@@ -190,6 +248,7 @@
 			<set_value name="$marinetemplate" exact="this.ship.people.{entityrole.marine}.list.random"/>
 			<find_npc_waypoint name="$slot" object="this.ship" tags="tag.npctransport"/>
 			<do_if value="$marinetemplate and $slot">
+				<remove_value name="$noslot_warned"/>
 				<create_npc_from_template name="$marine" object="this.ship" slot="$slot" template="$marinetemplate" owner="this.trueowner"/>
 				<do_if value="$marine">
 					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: sending %s to claim %s %s'.[player.age, $marine.knownname, this.$target.idcode, this.$target.knownname]" output="false" append="true" chance="$debugchance"/>
@@ -225,6 +284,11 @@
 			<do_else>
 				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 has no marine or no pod slot (%3, %4), %5 skipped until the next wait'.[player.age, this.ship.knownname, $marinetemplate, $slot, this.$target.knownname]" output="false" append="true" chance="$debugchance"/>
 				<append_to_list name="$unreachable" exact="this.$target"/>
+				<!-- no launch slot for boarding pods: tell the player once until a slot is found again -->
+				<do_if value="not $slot and $show_message and not $noslot_warned?">
+					<show_help custom="{414155, 114}.[this.ship.knownname]" duration="10s" position="2" allowclose="true"/>
+					<set_value name="$noslot_warned"/>
+				</do_if>
 			</do_else>
 
 			<remove_value name="$slot"/>
@@ -233,6 +297,329 @@
 			<remove_value name="$marinetemplate"/>
 			<remove_value name="this.$target"/>
 			<resume label="MAIN"/>
+
+			<!--RESTOCK CHECK: state on the pilot survives the restart after the Equip order -->
+			<label name="RESTOCK_CHECK"/>
+			<set_value name="$build" exact="@this.$vs_ase_build"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock pending at %3: build exists %4, processing %5, ordered %6 ago'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname, @$build.exists, @$build.isprocessing, player.age - @this.$vs_ase_time]" output="false" append="true" chance="$debugchance"/>
+			<do_if value="@$build.exists and $build.isprocessing and player.age lt @this.$vs_ase_time + 30min">
+				<wait exact="30s"/>
+				<resume label="RESTOCK_CHECK"/>
+			</do_if>
+			<do_if value="@$build.exists">
+				<!-- the Equip order ended (or never started) without finishing: never leave a build that could be charged later -->
+				<do_if value="$build.isprocessing">
+					<abort_build build="$build" container="$build.object"/>
+					<!-- abort only works while the build can be aborted: if it still runs, keep the restock pending and look again (bounded) -->
+					<do_if value="@$build.exists and $build.isprocessing">
+						<do_if value="@this.$vs_ase_aborts lt 5">
+							<set_value name="this.$vs_ase_aborts" exact="@this.$vs_ase_aborts + 1"/>
+							<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock build at %3 could not be aborted yet (try %4), waits'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname, this.$vs_ase_aborts]" output="false" append="true" chance="$debugchance"/>
+							<wait exact="30s"/>
+							<resume label="RESTOCK_CHECK"/>
+						</do_if>
+						<!-- retries used up and the build still runs: it may still be charged, so no second build may follow (stop set below) -->
+						<set_value name="$unaborted"/>
+					</do_if>
+				</do_if>
+				<do_else>
+					<remove_build object="$build.object" build="$build"/>
+				</do_else>
+				<do_if value="$unaborted?">
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock build at %3 not delivered and could not be aborted'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname]" output="false" append="true" chance="$debugchance"/>
+				</do_if>
+				<do_else>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock build at %3 not delivered, removed'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname]" output="false" append="true" chance="$debugchance"/>
+				</do_else>
+			</do_if>
+			<set_value name="$marines" exact="this.ship.people.{entityrole.marine}.count"/>
+			<set_value name="$paid" exact="@this.$vs_ase_money - player.money"/>
+			<!-- PROBE: marines and money before/after; money difference is what the player paid -->
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock at %3: marines %4 -> %5, money %6 -> %7 (paid %8, expected at most %9)'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname, @this.$vs_ase_before, $marines, @this.$vs_ase_money, player.money, $paid, @this.$vs_ase_cost]" output="false" append="true" chance="$debugchance"/>
+			<do_if value="$marines gt @this.$vs_ase_before">
+				<remove_value name="this.$vs_ase_blacklist"/>
+				<remove_value name="this.$vs_ase_attempts"/>
+			</do_if>
+			<do_else>
+				<!-- $paid is the net change of all player money during the trip (trade income and other spending included),
+					so these tests are approximate; they compare it with half the cost of this restock -->
+				<do_if value="not this.$vs_ase_order?">
+					<set_value name="this.$vs_ase_order" exact="this.ship.order"/>
+				</do_if>
+				<!-- STOP: at least half the cost was taken but no marines arrived; no more restocks for this order -->
+				<do_if value="@this.$vs_ase_cost gt 0Cr and $paid ge @this.$vs_ase_cost / 2">
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 paid %3 (at least half the cost %4) at %5 but got no marines, restocking stopped for this order'.[player.age, this.ship.knownname, $paid, @this.$vs_ase_cost, @this.$vs_ase_pending.knownname]" output="false" append="true" chance="$debugchance"/>
+					<!-- the stop itself is the once flag: the message shows only when this order was not stopped before -->
+					<do_if value="$show_message and @this.$vs_ase_stopped != this.ship.order">
+						<show_help custom="{414155, 118}.[this.ship.knownname, @this.$vs_ase_pending.knownname]" duration="10s" position="2" allowclose="true"/>
+						<set_value name="this.$vs_ase_stopmsg"/>
+					</do_if>
+					<set_value name="this.$vs_ase_stopped" exact="this.ship.order"/>
+				</do_if>
+				<!-- NO DELIVERY: at least half the cost was taken or gained without marines, so this station is skipped until marines are on board
+					(the clean slate after a wait does not clear this list; the order end and a new order do). A free restock (cost 0) never lands here. -->
+				<do_if value="@this.$vs_ase_cost gt 0Cr and ($paid ge @this.$vs_ase_cost / 2 or $paid le -(@this.$vs_ase_cost / 2))">
+					<do_if value="not this.$vs_ase_nodelivery?">
+						<create_list name="this.$vs_ase_nodelivery"/>
+					</do_if>
+					<do_if value="@this.$vs_ase_pending and not this.$vs_ase_nodelivery.indexof.{this.$vs_ase_pending}">
+						<append_to_list name="this.$vs_ase_nodelivery" exact="this.$vs_ase_pending"/>
+					</do_if>
+					<set_value name="this.$vs_ase_attempts" exact="@this.$vs_ase_attempts + 1"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock at %3 moved money (%4, at least half the cost %5) without marines, skipped until marines are on board (attempt %6)'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname, $paid, @this.$vs_ase_cost, this.$vs_ase_attempts]" output="false" append="true" chance="$debugchance"/>
+				</do_if>
+				<!-- less than half the cost moved, or a free restock (Equip cancelled, no takeover, short of money, unrelated trade): ordinary blacklist, cleared by the clean slate after the wait -->
+				<do_else>
+					<do_if value="not this.$vs_ase_blacklist?">
+						<create_list name="this.$vs_ase_blacklist"/>
+					</do_if>
+					<do_if value="@this.$vs_ase_pending and not this.$vs_ase_blacklist.indexof.{this.$vs_ase_pending}">
+						<append_to_list name="this.$vs_ase_blacklist" exact="this.$vs_ase_pending"/>
+					</do_if>
+					<set_value name="this.$vs_ase_attempts" exact="@this.$vs_ase_attempts + 1"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock at %3 brought no marines and moved less than half the cost (%4 of %5), blacklisted (attempt %6)'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname, $paid, @this.$vs_ase_cost, this.$vs_ase_attempts]" output="false" append="true" chance="$debugchance"/>
+				</do_else>
+			</do_else>
+			<!-- the build could not be aborted: stop without the money test (after the money stop, so its message 118 still shows) -->
+			<do_if value="$unaborted?">
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock build at %3 could not be aborted, restocking stopped for this order'.[player.age, this.ship.knownname, @this.$vs_ase_pending.knownname]" output="false" append="true" chance="$debugchance"/>
+				<set_value name="this.$vs_ase_stopped" exact="this.ship.order"/>
+			</do_if>
+			<remove_value name="this.$vs_ase_pending"/>
+			<remove_value name="this.$vs_ase_build"/>
+			<remove_value name="this.$vs_ase_time"/>
+			<remove_value name="this.$vs_ase_before"/>
+			<remove_value name="this.$vs_ase_money"/>
+			<remove_value name="this.$vs_ase_cost"/>
+			<remove_value name="this.$vs_ase_aborts"/>
+			<remove_value name="$build"/>
+			<remove_value name="$marines"/>
+			<remove_value name="$paid"/>
+			<remove_value name="$unaborted"/>
+			<resume label="MAIN"/>
+
+			<!--RESTOCK: buy marines at the best station that can supply them -->
+			<label name="RESTOCK"/>
+			<!-- start each pass without leftovers from a pass that was undone (RESTOCK_END is skipped after an order) -->
+			<remove_value name="$stations"/>
+			<remove_value name="$station"/>
+			<remove_value name="$own"/>
+			<remove_value name="$others"/>
+			<remove_value name="$amount"/>
+			<remove_value name="$avail"/>
+			<remove_value name="$cap"/>
+			<remove_value name="$ratio"/>
+			<remove_value name="$unit"/>
+			<remove_value name="$cost"/>
+			<remove_value name="$ammo"/>
+			<remove_value name="$build"/>
+			<remove_value name="$nomoney"/>
+			<!-- the lists below belong to this order (dropped in MAIN when the order changes) -->
+			<do_if value="not this.$vs_ase_order?">
+				<set_value name="this.$vs_ase_order" exact="this.ship.order"/>
+			</do_if>
+			<do_if value="not this.$vs_ase_blacklist?">
+				<create_list name="this.$vs_ase_blacklist"/>
+			</do_if>
+			<do_if value="not this.$vs_ase_nodelivery?">
+				<create_list name="this.$vs_ase_nodelivery"/>
+			</do_if>
+			<do_if value="not this.$vs_ase_said?">
+				<set_value name="this.$vs_ase_said" exact="table[]"/>
+			</do_if>
+			<set_value name="$result" exact="'none'"/>
+			<do_if value="@this.$vs_ase_attempts ge 5">
+				<set_value name="$result" exact="'gaveup'"/>
+				<resume label="RESTOCK_END"/>
+			</do_if>
+			<set_value name="$wanted" exact="[this.ship.people.free, $max_marines].min"/>
+
+			<find_station name="$stations" space="player.galaxy" canequipclass="this.ship.class" cansupplyclass="this.ship.class" canbuildfor="faction.player" hascontrolentity="controlpost.shiptrader" knownto="faction.player" multiple="true">
+				<match mayattack="this.ship" negate="true"/>
+				<match_relation_to object="this.ship" relation="enemy" comparison="not"/>
+			</find_station>
+			<do_for_each name="$candidate" in="$stations" reverse="true">
+				<do_if value="this.$vs_ase_blacklist.indexof.{$candidate} or this.$vs_ase_nodelivery.indexof.{$candidate} or not $candidate.sector">
+					<remove_from_list name="$stations" exact="$candidate"/>
+				</do_if>
+				<do_elseif value="not this.ship.iscapitalship and not $candidate.dockingallowed.{this.ship}">
+					<remove_from_list name="$stations" exact="$candidate"/>
+				</do_elseif>
+				<do_elseif value="this.ship.gatedistance.{$candidate.sector}.{$blacklistgroup}.{this.ship} lt 0">
+					<remove_from_list name="$stations" exact="$candidate"/>
+				</do_elseif>
+				<do_elseif value="$candidate.sector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{this.ship}">
+					<remove_from_list name="$stations" exact="$candidate"/>
+				</do_elseif>
+			</do_for_each>
+			<remove_value name="$candidate"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 wants %3 marines, %4 candidate stations'.[player.age, this.ship.knownname, $wanted, $stations.count]" output="false" append="true" chance="$debugchance"/>
+			<!-- fewest gates, then distance (same key as the target search); then own stations (free) moved to the front, order kept -->
+			<sort_list list="$stations" sortbyvalue="(this.ship.gatedistance.{loop.element.sector}.{$blacklistgroup}.{this.ship})f * 1000000000.0 + (this.ship.distanceto.{loop.element})f"/>
+			<create_list name="$own"/>
+			<create_list name="$others"/>
+			<do_for_each name="$candidate" in="$stations">
+				<do_if value="$candidate.isplayerowned">
+					<append_to_list name="$own" exact="$candidate"/>
+				</do_if>
+				<do_else>
+					<append_to_list name="$others" exact="$candidate"/>
+				</do_else>
+			</do_for_each>
+			<append_list_elements name="$own" other="$others"/>
+			<set_value name="$stations" exact="$own"/>
+			<remove_value name="$candidate"/>
+			<remove_value name="$own"/>
+			<remove_value name="$others"/>
+
+			<do_for_each name="$station" in="$stations">
+				<!-- WORKFORCE (race-free amount and per-race table; the larger reading is used, giving the higher price) -->
+				<set_value name="$avail_races" exact="0"/>
+				<set_value name="$cap_races" exact="0"/>
+				<do_if value="@$station.workforce.amounts">
+					<do_for_each name="$race" valuename="$n" in="$station.workforce.amounts">
+						<set_value name="$avail_races" operation="add" exact="$n"/>
+					</do_for_each>
+				</do_if>
+				<do_if value="@$station.workforce.capacities">
+					<do_for_each name="$race" valuename="$n" in="$station.workforce.capacities">
+						<set_value name="$cap_races" operation="add" exact="$n"/>
+					</do_for_each>
+				</do_if>
+				<set_value name="$avail" exact="[@$station.workforce.amount, $avail_races].max"/>
+				<set_value name="$cap" exact="[@$station.workforce.capacity, $cap_races].max"/>
+				<set_value name="$amount" exact="[$wanted, $avail].min"/>
+				<do_if value="$amount lt 1">
+					<continue/>
+				</do_if>
+				<!-- PRICE: own stations free; elsewhere the vanilla hire formula without hiring discounts -->
+				<do_if value="$station.isplayerowned">
+					<set_value name="$unit" exact="0Cr"/>
+				</do_if>
+				<do_else>
+					<do_if value="$max_restock_price le 0Cr">
+						<continue/>
+					</do_if>
+					<set_value name="$ratio" exact="if $cap gt 0 then [($avail)f / ($cap)f, 1.0].min else 0.0"/>
+					<set_value name="$unit" exact="(ware.crew.maxprice - (ware.crew.maxprice - ware.crew.minprice) * $ratio) * $station.buildpricefactor"/>
+					<do_if value="$unit le 0Cr">
+						<set_value name="$unit" exact="ware.crew.maxprice"/>
+					</do_if>
+					<set_value name="$amount" exact="[$amount, ($max_restock_price / $unit)i, (player.money / $unit)i].min"/>
+					<do_if value="$amount lt 1">
+						<set_value name="$nomoney"/>
+						<continue/>
+					</do_if>
+				</do_else>
+				<set_value name="$cost" exact="$unit * $amount"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 at %3: workforce %4/%5 (races %6/%7), factor %8, %9 marines at %10 each'.[player.age, this.ship.knownname, $station.knownname, @$station.workforce.amount, @$station.workforce.capacity, $avail_races, $cap_races, @$station.buildpricefactor, $amount, $unit]" output="false" append="true" chance="$debugchance"/>
+
+				<!-- Derived from JP_ScriptLibrary jp.lib.RestockDeployables.xml / jp.lib.RestockEquipment.xml (JP_X4Mods_2023, MIT, (c) 2022 Jan Görl / JanPanthera) -->
+				<!-- FULL CURRENT TOTALS so the build keeps all ammo and units (vanilla restock adds them back for the same reason) -->
+				<set_value name="$ammo" exact="table[]"/>
+				<do_for_each name="$m" valuename="$n" in="this.ship.ammostorage.missile.table">
+					<set_value name="$ammo.{$m}" exact="$n"/>
+				</do_for_each>
+				<do_for_each name="$m" valuename="$n" in="this.ship.ammostorage.countermeasure.table">
+					<set_value name="$ammo.{$m}" exact="$n"/>
+				</do_for_each>
+				<do_for_each name="$m" valuename="$n" in="this.ship.ammostorage.deployable.table">
+					<set_value name="$ammo.{$m}" exact="$n"/>
+				</do_for_each>
+
+				<set_value name="this.$vs_ase_pending" exact="$station"/>
+				<set_value name="this.$vs_ase_time" exact="player.age"/>
+				<set_value name="this.$vs_ase_before" exact="this.ship.people.{entityrole.marine}.count"/>
+				<set_value name="this.$vs_ase_money" exact="player.money"/>
+				<set_value name="this.$vs_ase_cost" exact="$cost"/>
+				<add_build_to_modify_ship object="$station" buildobject="this.ship" ammo="$ammo" units="this.ship.units.table" price="$cost" immediate="true" internal="true" result="$build">
+					<people>
+						<add>
+							<matching_people newroles="[entityrole.marine]" amounts="[$amount]"/>
+						</add>
+					</people>
+				</add_build_to_modify_ship>
+				<do_if value="$build">
+					<set_value name="this.$vs_ase_build" exact="$build"/>
+					<set_value name="$result" exact="'ordered'"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 ordered %3 marines at %4 for %5 (build price %6, transferred %7, restock %8, upgrade %9)'.[player.age, this.ship.knownname, $amount, $station.knownname, $cost, $build.price, $build.transferredamount, $build.isrestock, $build.isupgrade]" output="false" append="true" chance="$debugchance"/>
+					<!-- PROBE: what the engine will add -->
+					<do_if value="true" chance="$debugchance">
+						<get_build_people build="$build" amounts="$p_amounts" currentroles="$p_current" newroles="$p_new" races="$p_races" skills="$p_skills" people="$p_people"/>
+						<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 build people: amounts %3, new roles %4, races %5, people %6'.[player.age, this.ship.knownname, @$p_amounts, @$p_new, @$p_races, @$p_people.count]" output="false" append="true" chance="$debugchance"/>
+					</do_if>
+					<do_if value="$show_message and not this.$vs_ase_said.$ordered?">
+						<show_help custom="{414155, 111}.[this.ship.knownname, $amount, $station.knownname, $cost.formatted.default]" duration="10s" position="2" allowclose="true"/>
+						<set_value name="this.$vs_ase_said.$ordered" exact="true"/>
+					</do_if>
+					<break/>
+				</do_if>
+				<!-- build refused: blacklist, try the next station -->
+				<remove_value name="this.$vs_ase_pending"/>
+				<remove_value name="this.$vs_ase_time"/>
+				<remove_value name="this.$vs_ase_before"/>
+				<remove_value name="this.$vs_ase_money"/>
+				<remove_value name="this.$vs_ase_cost"/>
+				<append_to_list name="this.$vs_ase_blacklist" exact="$station"/>
+				<set_value name="this.$vs_ase_attempts" exact="@this.$vs_ase_attempts + 1"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 build at %3 refused, blacklisted (attempt %4)'.[player.age, this.ship.knownname, $station.knownname, this.$vs_ase_attempts]" output="false" append="true" chance="$debugchance"/>
+				<do_if value="this.$vs_ase_attempts ge 5">
+					<set_value name="$result" exact="'gaveup'"/>
+					<break/>
+				</do_if>
+			</do_for_each>
+
+			<label name="RESTOCK_END"/>
+			<do_if value="$result == 'ordered'">
+				<!-- the immediate Equip order interrupts this order here; it restarts from init when Equip ends -->
+				<wait exact="10s"/>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 Equip order did not take over, undoing the restock'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+				<resume label="RESTOCK_CHECK"/>
+			</do_if>
+			<do_if value="$result == 'none' and $nomoney?">
+				<set_value name="$result" exact="'nomoney'"/>
+			</do_if>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1: %2 restock ended: %3 (attempts %4)'.[player.age, this.ship.knownname, $result, @this.$vs_ase_attempts]" output="false" append="true" chance="$debugchance"/>
+			<do_if value="$result == 'nomoney'">
+				<do_if value="$show_message and not this.$vs_ase_said.$nomoney?">
+					<show_help custom="{414155, 113}.[this.ship.knownname, $max_restock_price.formatted.default]" duration="10s" position="2" allowclose="true"/>
+					<set_value name="this.$vs_ase_said.$nomoney" exact="true"/>
+				</do_if>
+			</do_if>
+			<do_else>
+				<do_if value="$show_message and not this.$vs_ase_said.$none?">
+					<show_help custom="{414155, 112}.[this.ship.knownname]" duration="10s" position="2" allowclose="true"/>
+					<set_value name="this.$vs_ase_said.$none" exact="true"/>
+				</do_if>
+				<!-- none or gave up: clean slate after the wait, stations may change -->
+				<remove_value name="this.$vs_ase_blacklist"/>
+				<remove_value name="this.$vs_ase_attempts"/>
+			</do_else>
+			<remove_value name="$stations"/>
+			<remove_value name="$station"/>
+			<remove_value name="$wanted"/>
+			<remove_value name="$amount"/>
+			<remove_value name="$avail"/>
+			<remove_value name="$cap"/>
+			<remove_value name="$avail_races"/>
+			<remove_value name="$cap_races"/>
+			<remove_value name="$race"/>
+			<remove_value name="$n"/>
+			<remove_value name="$m"/>
+			<remove_value name="$ratio"/>
+			<remove_value name="$unit"/>
+			<remove_value name="$cost"/>
+			<remove_value name="$ammo"/>
+			<remove_value name="$build"/>
+			<remove_value name="$nomoney"/>
+			<remove_value name="$result"/>
+			<remove_value name="$p_amounts"/>
+			<remove_value name="$p_current"/>
+			<remove_value name="$p_new"/>
+			<remove_value name="$p_races"/>
+			<remove_value name="$p_skills"/>
+			<remove_value name="$p_people"/>
+			<resume label="IDLE"/>
 
 			<!--IDLE: wait at the anchor, then look again-->
 			<label name="IDLE"/>
@@ -262,6 +649,15 @@
 
 			<label name="CLEANUP"/>
 			<remove_value name="this.$OldName"/>
+			<remove_value name="this.$vs_ase_said"/>
+			<remove_value name="this.$vs_ase_blacklist"/>
+			<remove_value name="this.$vs_ase_attempts"/>
+			<!-- the restock stop belongs to this order and ends with it -->
+			<remove_value name="this.$vs_ase_stopped"/>
+			<remove_value name="this.$vs_ase_stopmsg"/>
+			<!-- normal order end; after a cancel (on_abort, no CLEANUP) MAIN of the next order drops these via this.$vs_ase_order -->
+			<remove_value name="this.$vs_ase_nodelivery"/>
+			<remove_value name="this.$vs_ase_order"/>
 			<remove_value name="$marine"/>
 			<remove_value name="$marinetemplate"/>
 			<remove_value name="this.$target"/>
