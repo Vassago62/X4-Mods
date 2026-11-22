@@ -24,58 +24,83 @@
 	<replace sel="//ware[@id='ship_ter_s_xperimental_01_a']/owner[@faction='ownerless']/@faction">terran</replace>
 	<!-- VENTURE EXTENSION STUFF -->
 	<replace sel="//ware[@id='ship_ven_s_fighter_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier1']/@tags">allowloadoutoverride ship</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier2']/@tags">allowloadoutoverride ship</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier3']/@tags">allowloadoutoverride ship</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier1']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier2']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier3']/owner[@faction='visitor']/@faction">argon</replace>
 
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/@tags">equipment shield</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/price">
+		<price min="1219" average="1354" max="1489" />
+	</replace>
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/production[@method='default']">
 		<production time="10" amount="1" method="default" name="{20206,101}">
 			<primary>
-				<ware ware="energycells" amount="20" />
-				<ware ware="fieldcoils" amount="10" />
-				<ware ware="shieldcomponents" amount="25" />
+				<ware ware="energycells" amount="5" />
+				<ware ware="shieldcomponents" amount="1" />
 			</primary>
 		</production>
 	</replace>
 
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/@tags">equipment shield</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/price">
+		<price min="10186" average="11318" max="12449" />
+	</replace>
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/production[@method='default']">
 		<production time="10" amount="1" method="default" name="{20206,101}">
 			<primary>
-				<ware ware="energycells" amount="20" />
-				<ware ware="fieldcoils" amount="10" />
-				<ware ware="shieldcomponents" amount="25" />
+				<ware ware="energycells" amount="17" />
+				<ware ware="fieldcoils" amount="4" />
+				<ware ware="shieldcomponents" amount="3" />
 			</primary>
 		</production>
 	</replace>
 
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/@tags">equipment shield</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/price">
+		<price min="49892" average="55436" max="60979" />
+	</replace>
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/production[@method='default']">
 		<production time="10" amount="1" method="default" name="{20206,101}">
 			<primary>
-				<ware ware="energycells" amount="20" />
-				<ware ware="fieldcoils" amount="10" />
-				<ware ware="shieldcomponents" amount="25" />
+				<ware ware="energycells" amount="114" />
+				<ware ware="fieldcoils" amount="28" />
+				<ware ware="shieldcomponents" amount="24" />
 			</primary>
 		</production>
 	</replace>
 
 	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/@tags">equipment weapon</replace>
+	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/price">
+		<price min="12208" average="13564" max="14920" />
+	</replace>
 	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/production[@method='default']">
 		<production time="10" amount="1" method="default" name="{20206,101}">
 			<primary>
-				<ware ware="advancedelectronics" amount="140" />
-				<ware ware="energycells" amount="20" />
-				<ware ware="weaponcomponents" amount="215" />
+				<ware ware="advancedelectronics" amount="3" />
+				<ware ware="energycells" amount="27" />
+				<ware ware="weaponcomponents" amount="3" />
 			</primary>
 		</production>
 	</replace>
 
 	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/@tags">equipment engine</replace>
+	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/owner[@faction='visitor']/@faction">argon</replace>
+	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/price">
+		<price min="5526" average="6140" max="6754" />
+	</replace>
 	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/production[@method='default']">
 		<production time="10" amount="1" method="default" name="{20206,101}">
 			<primary>
-				<ware ware="antimatterconverters" amount="40" />
-				<ware ware="energycells" amount="40" />
-				<ware ware="engineparts" amount="45" />
+				<ware ware="energycells" amount="10" />
+				<ware ware="engineparts" amount="4" />
 			</primary>
 		</production>
 	</replace>

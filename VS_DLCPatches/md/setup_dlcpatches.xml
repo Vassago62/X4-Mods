@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="Setup_DLCPatches" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
 	<cues>
-		<!--Grants the mod's blueprints on a new game and on every load. A ware is granted only while the player has no blueprint for it, so nothing is granted twice. The Timelines list holds the 8 player ships of the Timelines extension and their equipment. The Ventures wares need the Ventures extension-->
+		<!--Grants the mod's blueprints on a new game and on every load. A ware is granted only while the player has no blueprint for it, so nothing is granted twice. The Timelines list holds the 8 player ships of the Timelines extension and their equipment. The Ventures list holds the 4 Yasur ships of the Ventures extension (the base ship and its tiers 1 to 3) and their 5 equipment wares-->
 		<cue name="Init">
 			<actions>
 				<include_actions ref="Grant"/>
@@ -39,12 +39,10 @@
 					</do_if>
 				</do_all>
 				<remove_value name="$Timelines"/>
-				<set_value name="$Ventures" exact="[ware.engine_ven_s_allround_01_mk1, ware.ship_ven_s_fighter_01_a, ware.weapon_ven_s_laser_01_mk1, ware.shield_ven_s_standard_01_mk3, ware.shield_ven_s_standard_01_mk2, ware.shield_ven_s_standard_01_mk1]"/>
+				<set_value name="$Ventures" exact="[ware.engine_ven_s_allround_01_mk1, ware.ship_ven_s_fighter_01_a, ware.weapon_ven_s_laser_01_mk1, ware.shield_ven_s_standard_01_mk3, ware.shield_ven_s_standard_01_mk2, ware.shield_ven_s_standard_01_mk1, ware.ship_ven_s_fighter_01_a_tier1, ware.ship_ven_s_fighter_01_a_tier2, ware.ship_ven_s_fighter_01_a_tier3]"/>
 				<do_all exact="$Ventures.count" counter="$i">
-					<do_if value="$Ventures.{$i}">
-						<do_if value="not player.blueprints.{$Ventures.{$i}}.any.exists">
-							<add_blueprints wares="$Ventures.{$i}"/>
-						</do_if>
+					<do_if value="not player.blueprints.{$Ventures.{$i}}.any.exists">
+						<add_blueprints wares="$Ventures.{$i}"/>
 					</do_if>
 				</do_all>
 				<remove_value name="$Ventures"/>

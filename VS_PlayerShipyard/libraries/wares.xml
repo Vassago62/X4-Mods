@@ -2659,6 +2659,120 @@
 		</production>
 	</add>
 
+	<!-- VENTURES -->
+	<add sel="/wares/ware[@id='ship_ven_s_fighter_01_a']" silent="1">
+		<production time="13" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="69" />
+				<ware ware="hullparts" amount="239" />-->
+				<ware ware="energycells" amount="453" />
+				<ware ware="methane" amount="125" />
+				<ware ware="ore" amount="714" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='ship_ven_s_fighter_01_a_tier1']" silent="1">
+		<production time="13" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="69" />
+				<ware ware="hullparts" amount="239" />-->
+				<ware ware="energycells" amount="453" />
+				<ware ware="methane" amount="125" />
+				<ware ware="ore" amount="714" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='ship_ven_s_fighter_01_a_tier2']" silent="1">
+		<production time="13" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="69" />
+				<ware ware="hullparts" amount="239" />-->
+				<ware ware="energycells" amount="453" />
+				<ware ware="methane" amount="125" />
+				<ware ware="ore" amount="714" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='ship_ven_s_fighter_01_a_tier3']" silent="1">
+		<production time="13" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="69" />
+				<ware ware="hullparts" amount="239" />-->
+				<ware ware="energycells" amount="453" />
+				<ware ware="methane" amount="125" />
+				<ware ware="ore" amount="714" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='shield_ven_s_standard_01_mk1']" silent="1">
+		<production time="10" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="5" />
+				<ware ware="shieldcomponents" amount="1" />-->
+				<ware ware="energycells" amount="7" />
+				<ware ware="helium" amount="1" />
+				<ware ware="methane" amount="1" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='shield_ven_s_standard_01_mk2']" silent="1">
+		<production time="10" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="17" />
+				<ware ware="fieldcoils" amount="4" />
+				<ware ware="shieldcomponents" amount="3" />-->
+				<ware ware="energycells" amount="32" />
+				<ware ware="helium" amount="17" />
+				<ware ware="methane" amount="16" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='shield_ven_s_standard_01_mk3']" silent="1">
+		<production time="10" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="114" />
+				<ware ware="fieldcoils" amount="28" />
+				<ware ware="shieldcomponents" amount="24" />-->
+				<ware ware="energycells" amount="223" />
+				<ware ware="helium" amount="121" />
+				<ware ware="methane" amount="119" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='weapon_ven_s_laser_01_mk1']" silent="1">
+		<production time="10" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="advancedelectronics" amount="3" />
+				<ware ware="energycells" amount="27" />
+				<ware ware="weaponcomponents" amount="3" />-->
+				<ware ware="energycells" amount="50" />
+				<ware ware="helium" amount="8" />
+				<ware ware="methane" amount="10" />
+				<ware ware="ore" amount="1" />
+				<ware ware="silicon" amount="18" />
+			</primary>
+		</production>
+	</add>
+
+	<add sel="/wares/ware[@id='engine_ven_s_allround_01_mk1']" silent="1">
+		<production time="10" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<!--<ware ware="energycells" amount="10" />
+				<ware ware="engineparts" amount="4" />-->
+				<ware ware="energycells" amount="17" />
+				<ware ware="hydrogen" amount="6" />
+				<ware ware="ore" amount="6" />
+			</primary>
+		</production>
+	</add>
+
 	<!-- MODULES -->
 
 	<add sel="//ware[@id='module_gen_prod_energycells_01']">
