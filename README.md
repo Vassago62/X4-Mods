@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. New games only. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron` | `vs_1000000` |
+| Player Shipyard (version 5) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 27 L and XL combat ships, unlocked by Nanite Production II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron` | `vs_1000000` |
 | DLC Patches | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate and Boron DLCs, and some Ventures wares. Adds production methods and icons, and grants some blueprints. | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
@@ -71,16 +71,16 @@ Other restock cases:
 ## Nanite research and production modules
 
 Player Shipyard adds three research projects. They unlock faster versions of
-the game's production modules, and raw production modules. The same research
-also gates the Mk4 to Mk6 custom engines and shields.
+the game's production modules, raw production modules and Mk2 ships. The same
+research also gates the Mk4 to Mk6 custom engines and shields.
 
 ### The research projects
 
 | Project | Needs first | Unlocks |
 |---|---|---|
 | Nanite Production I | Production Module research (vanilla) | Mk2 production modules (2 times the speed). Raw production modules. Mk4 engines and shields, and the L Mk2 engine. |
-| Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. |
-| Nanite Production III | Nanite Production II | Mk4 production modules (8 times the speed). Mk6 shields. |
+| Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. Mk2 versions of the L combat ships whose blueprint you own. |
+| Nanite Production III | Nanite Production II | Mk4 production modules (8 times the speed). Mk6 shields. Mk2 versions of the XL combat ships whose blueprint you own. |
 
 - Each project is done at the research module of your player headquarters,
   as in vanilla. The headquarters must be unlocked first.
@@ -162,6 +162,47 @@ build method for the module.
 - Items already fitted are not affected.
 - NPC factions are not affected, as far as the game files show. This is not yet
   confirmed in game.
+
+### Mk2 ships
+
+Player Shipyard adds Mk2 versions of 27 combat ships: 15 L ships and 12 XL
+ships. They come from the base game and the Boron, Split, Terran and Pirate
+DLCs. Each Mk2 ship has the name of its ship with "Mk2" added, for example
+"Behemoth Vanguard Mk2". Small and medium ships, traders and miners have no
+Mk2 version in this release.
+
+- Hull, top speed, boost, travel and reverse speed, acceleration, strafing and
+  turning are estimated at about 15% better than the standard ship. The
+  estimate comes from the game's ship values. It is not yet measured in game.
+- Slots, weapons, crew, hangars and cargo are the same as the standard ship.
+- The price is 1.5 times the price of the standard ship.
+- The standard build recipe uses 1.15 times the materials. The "Player" build
+  recipe is made from raw resources, and it uses 15% more raw material again.
+- The build recipes have no research. The research gates only the blueprint.
+  This lets you order more than one Mk2 ship at a time. Not yet tested in game.
+
+How you get the blueprint:
+
+- You get a Mk2 blueprint when you own the blueprint of the standard ship and
+  have researched Nanite Production II (for L ships) or Nanite Production III
+  (for XL ships).
+- If you get the standard blueprint after the research, the Mk2 blueprint is
+  granted at once.
+- The grant also runs when you load a game. Saves made before this version get
+  the Mk2 blueprints they already qualify for.
+- As far as the game files show, NPC factions do not build or sell Mk2 ships,
+  and Mk2 ships are not available in custom game starts. Not yet confirmed in
+  game.
+
+The XL ship build module:
+
+- Player Shipyard adds an XL ship build module with the Terran look. You are
+  given its blueprint free when the game starts and when you load a game.
+- The module has a standard recipe, a Terran recipe and a "Player" recipe made
+  from raw resources.
+
+Nothing in this section is tested in game yet. The open points are listed in
+"Known limitations".
 
 ## Fleet Tools trade range and fleets
 
@@ -521,7 +562,9 @@ you clone the repository and before you build.
 
 You need:
 
-- Python 3.12 or newer. The script uses only the standard library.
+- Python 3.12 or newer. The script uses only the standard library and
+  `VS_PlayerShipyard\tools\genlib.py`, which lies next to it. Keep both files
+  together.
 - An unpacked copy of your X4 Foundations 9.00 game files, with its
   `extensions\ego_dlc_*` folders. The script reads the files only. It does not
   unpack anything, and it does not copy game files into the repository.
@@ -556,6 +599,59 @@ What the script writes:
   the run did not write them. Do not keep your own files with these names in
   that folder.
 
+### Player Shipyard Mk2 ships
+
+The 28 Mk2 and build module macro files are not in this repository. A second
+script writes them from your own copy of the game. It is separate from the
+production module script. You can run either one alone, or both.
+
+You need:
+
+- Python 3.12 or newer. The script uses only the standard library and
+  `VS_PlayerShipyard\tools\genlib.py`, which lies next to it.
+- An unpacked copy of your X4 Foundations 9.00 game files, with its
+  `extensions\ego_dlc_*` folders. The script reads the files only.
+
+Steps:
+
+1. Open a command prompt in the repository folder.
+2. Run the script with the path to your unpacked game folder:
+
+   `python VS_PlayerShipyard\tools\gen_mk2_ships.py --game <unpacked game folder>`
+
+3. To compare the files without writing anything, add `--check`. The script
+   exits with 0 when the files are up to date. It exits with 1 when a file
+   would change, or when a stale macro file is found. It exits with 2 when it
+   stops on an error, for example when the game folder is wrong.
+
+Both scripts also run with `python -I`, which keeps the current folder off the
+module search path.
+
+What the script writes:
+
+- Marked regions, `GENERATED:010`, in `VS_PlayerShipyard\libraries\wares.xml`,
+  `VS_PlayerShipyard\index\macros.xml`, `VS_PlayerShipyard\libraries\icons.xml`,
+  `VS_PlayerShipyard\md\playershipyard_mk2.xml` and the two project files. Only
+  the lines between the marker pairs change.
+- The Mk2 names, on text page 414163 of `VS_PlayerShipyard\t\0001.xml`, if that
+  local file exists.
+- 27 ship macro files: 15 in `VS_PlayerShipyard\assets\units\size_l\macros` and
+  12 in `VS_PlayerShipyard\assets\units\size_xl\macros`. They have a higher hull
+  value and lower mass, inertia and drag values than the standard ships.
+- The XL ship build module macro, in
+  `VS_PlayerShipyard\assets\structures\buildmodule\macros`.
+- It deletes files in the two `macros` folders above whose names have the shape
+  `ship_pla_<race>_<size>_..._mk2_macro.xml` or
+  `storage_pla_<race>_<size>_..._mk2_macro.xml`, if the run did not write them.
+  Do not keep your own files with these names in those folders. The mod's own
+  ships have no race part in their names, so they are not affected.
+- A run may create `VS_PlayerShipyard\tools\__pycache__`. Git ignores that
+  folder.
+
+The script covers 217 candidate ships. Only the 27 combat ships are released.
+The `SCOPE` setting at the top of the script selects the others. Changing it
+writes more files. Not tested in game.
+
 ## What is not in this repository
 
 This repository holds code only. The following files exist in the author's
@@ -564,13 +660,14 @@ incomplete.
 
 - `VS_PlayerShipyard/t/0001.xml`, the English text page. It contains Egosoft
   text. Player Shipyard has no English text in this repository. The names and
-  descriptions of the nanite research and modules are on this page too.
+  descriptions of the nanite research and modules are on this page too. The
+  names of the Mk2 ships are on page 414163.
 - `VS_PlayerShipyard/assets/`: the textures and the macro files. No component
   files remain there. The ships reference Egosoft's Terran DLC ship definitions
   and models by name. No Egosoft model or ship definition file is in this
-  repository or in the mod. The 227 production module macros are copies of
-  Egosoft's macros with changes. The script in "Install and build" writes
-  them from your own copy of the game.
+  repository or in the mod. The 227 production module macros and the 28 Mk2
+  ship and build module macros are copies of Egosoft's macros with changes. The
+  scripts in "Install and build" write them from your own copy of the game.
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml`. It patches a
   story script from a paid DLC.
 - Other files under any `assets/` folder: models, textures and full game
@@ -724,6 +821,23 @@ that are not in the clone, so a build from a clone may report missing files.
 - Player Shipyard needs its unpublished assets and English text to work fully.
   DLC Patches lacks one patch file, the Pirate story patch. See "What is not in
   this repository".
+- Mk2 ships are not yet tested in game. Check that the blueprints appear at
+  the right research, that both build methods work, and that the stats rise by
+  about 15%.
+- The 15% is worked out from the game's values. The lower mass and drag may
+  also change handling, docking and collisions. Not yet confirmed.
+- A Mk2 blueprint that you get by a cheat or a save edit can be built without
+  research, because the build recipes have no research. This is accepted.
+- Four Mk2 ships from the Terran DLC, and the XL ship build module, use texture
+  paths that were not in the game files used to check the mod. They may show a
+  placeholder icon.
+- Some screens may still show the name of the standard ship. This is not yet
+  confirmed in game.
+- The XL ship build module's "Player" recipe uses more raw material than the L
+  build module's. The L module's recipe comes from an earlier task and is not
+  changed.
+- If a game update adds or removes ships, run the Mk2 script again and check
+  the Mk2 names.
 - The nanite and raw production modules are not yet tested in game. First,
   check that a Mk2 module and a raw module really produce on a player station.
   If they do not, set the constant `PRODUCTION_TAGS` in the generator to an
@@ -780,6 +894,29 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-22: Player Shipyard Mk2 ships and XL ship build module
+
+- Player Shipyard is now version 5. It needs the same DLCs as version 4: Terran,
+  Split, Pirate and Boron.
+- New: Mk2 versions of 27 combat ships, 15 L and 12 XL. They come from the base
+  game and the Boron, Split, Terran and Pirate DLCs. Each is named "<ship name>
+  Mk2".
+- Mk2 ships are estimated at about 15% better in hull, speed, acceleration and
+  turning. Slots, weapons, crew, hangars and cargo are unchanged. Not yet
+  measured in game.
+- Mk2 ships cost 1.5 times the standard ship. Their build materials are 15%
+  higher. They have a "Player" build recipe from raw resources.
+- The Mk2 blueprint is granted when you own the standard ship's blueprint and
+  have researched Nanite Production II (L ships) or III (XL ships). It also
+  works in saves made before this version.
+- NPC factions do not build or sell Mk2 ships, as far as the game files show.
+  They are not in custom game starts.
+- New: an XL ship build module with the Terran look. Its blueprint is given
+  free when the game starts and when you load a game.
+- The descriptions of Nanite Production II and III say which Mk2 ships they
+  unlock.
+- Not yet tested in game. See "Known limitations".
 
 ### 2026-11-22: Player Shipyard production modules for every product, raw production
 

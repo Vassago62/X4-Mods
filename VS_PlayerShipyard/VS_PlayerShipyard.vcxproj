@@ -928,6 +928,92 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <!--GENERATED:009:macros END-->
+    <!--GENERATED:010:macros BEGIN (tools\gen_mk2_ships.py, do not edit)-->
+    <Xml Include="assets\structures\buildmodule\macros\buildmodule_pla_ships_xl_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_arg_l_destroyer_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_arg_l_destroyer_01_b_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_arg_l_destroyer_02_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_arg_xl_carrier_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_arg_xl_carrier_01_b_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_arg_xl_carrier_02_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_atf_l_destroyer_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_atf_xl_battleship_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_bor_l_carrier_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_bor_l_destroyer_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_bor_xl_carrier_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_par_l_destroyer_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_par_l_destroyer_01_b_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_par_l_destroyer_02_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_par_xl_carrier_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_par_xl_carrier_01_b_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_par_xl_carrier_02_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_pir_l_scavenger_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_spl_l_destroyer_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_spl_xl_carrier_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_tel_l_destroyer_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_tel_l_destroyer_01_b_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_tel_l_destroyer_02_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_b_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_l\macros\ship_pla_ter_l_destroyer_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_xl\macros\ship_pla_ter_xl_carrier_01_a_mk2_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <!--GENERATED:010:macros END-->
     <Xml Include="assets\units\size_l\macros\ship_pla_l_destroyer_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -1012,6 +1098,9 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="md\playershipyard_nanite.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="md\playershipyard_mk2.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="t\0001.xml">

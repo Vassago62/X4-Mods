@@ -293,6 +293,36 @@
 	<entry name="storage_pla_l_miner_solid_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\storage_pla_l_miner_solid_01_a_macro" />
 	<entry name="storage_pla_l_trans_container_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\storage_pla_l_trans_container_01_a_macro" />
 	<entry name="storage_pla_l_destroyer_01_a_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\storage_pla_l_destroyer_01_a_macro" />
+	<!--GENERATED:010:index BEGIN (tools\gen_mk2_ships.py, do not edit)-->
+	<entry name="buildmodule_pla_ships_xl_macro" value="extensions\PlayerShipyard\assets\structures\buildmodule\macros\buildmodule_pla_ships_xl_macro" />
+	<entry name="ship_pla_arg_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_arg_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_arg_l_destroyer_01_b_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_arg_l_destroyer_01_b_mk2_macro" />
+	<entry name="ship_pla_arg_l_destroyer_02_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_arg_l_destroyer_02_a_mk2_macro" />
+	<entry name="ship_pla_arg_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_arg_xl_carrier_01_a_mk2_macro" />
+	<entry name="ship_pla_arg_xl_carrier_01_b_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_arg_xl_carrier_01_b_mk2_macro" />
+	<entry name="ship_pla_arg_xl_carrier_02_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_arg_xl_carrier_02_a_mk2_macro" />
+	<entry name="ship_pla_atf_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_atf_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_atf_xl_battleship_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_atf_xl_battleship_01_a_mk2_macro" />
+	<entry name="ship_pla_bor_l_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_bor_l_carrier_01_a_mk2_macro" />
+	<entry name="ship_pla_bor_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_bor_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_bor_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_bor_xl_carrier_01_a_mk2_macro" />
+	<entry name="ship_pla_par_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_par_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_par_l_destroyer_01_b_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_par_l_destroyer_01_b_mk2_macro" />
+	<entry name="ship_pla_par_l_destroyer_02_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_par_l_destroyer_02_a_mk2_macro" />
+	<entry name="ship_pla_par_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_par_xl_carrier_01_a_mk2_macro" />
+	<entry name="ship_pla_par_xl_carrier_01_b_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_par_xl_carrier_01_b_mk2_macro" />
+	<entry name="ship_pla_par_xl_carrier_02_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_par_xl_carrier_02_a_mk2_macro" />
+	<entry name="ship_pla_pir_l_scavenger_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_pir_l_scavenger_01_a_mk2_macro" />
+	<entry name="ship_pla_spl_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_spl_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_spl_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_spl_xl_carrier_01_a_mk2_macro" />
+	<entry name="ship_pla_tel_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_tel_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_tel_l_destroyer_01_b_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_tel_l_destroyer_01_b_mk2_macro" />
+	<entry name="ship_pla_tel_l_destroyer_02_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_tel_l_destroyer_02_a_mk2_macro" />
+	<entry name="ship_pla_tel_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_a_mk2_macro" />
+	<entry name="ship_pla_tel_xl_carrier_01_b_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_b_mk2_macro" />
+	<entry name="ship_pla_ter_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_ter_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_ter_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_ter_xl_carrier_01_a_mk2_macro" />
+	<!--GENERATED:010:index END-->
 	
 	
 </index>

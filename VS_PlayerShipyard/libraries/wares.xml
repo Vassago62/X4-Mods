@@ -3965,6 +3965,44 @@
 			<owner faction="player" />
 		</ware>
 
+		<!--GENERATED:010:buildmodule BEGIN (tools\gen_mk2_ships.py, do not edit)-->
+		<ware id="module_pla_build_xl_01" name="{20104,60401}" description="{20104,60402}" transport="container" volume="1" tags="module">
+			<price min="227108570" average="267186553" max="307264536" />
+			<production time="954" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="claytronics" amount="2434" />
+					<ware ware="energycells" amount="4866" />
+					<ware ware="hullparts" amount="8902" />
+				</primary>
+			</production>
+			<production time="954" amount="1" method="terran" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="658" />
+					<ware ware="energycells" amount="4866" />
+					<ware ware="siliconcarbide" amount="1354" />
+				</primary>
+			</production>
+			<production time="954" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="42619" />
+					<ware ware="helium" amount="2786" />
+					<ware ware="hydrogen" amount="8377" />
+					<ware ware="methane" amount="15304" />
+					<ware ware="ore" amount="26590" />
+					<ware ware="silicon" amount="25837" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_build" />
+				</research>
+			</research>
+			<component ref="buildmodule_pla_ships_xl_macro" amount="1" />
+			<restriction licence="station_gen_basic" />
+			<owner faction="player" />
+		</ware>
+		<!--GENERATED:010:buildmodule END-->
+
 		<!--GENERATED:009:modules BEGIN (tools\gen_production_modules.py, do not edit)-->
 		<ware id="module_pla_arg_prod_foodrations_nanite2" name="{414162,10121}" description="{414162,1302}" transport="container" volume="1" tags="module">
 			<price min="3136947" average="3690526" max="4244106" />
@@ -11323,6 +11361,566 @@
 			<restriction licence="capitalship" />
 			<owner faction="player" />
 		</ware>
+
+		<!--GENERATED:010:ships BEGIN (tools\gen_mk2_ships.py, do not edit)-->
+		<ware id="ship_pla_arg_l_destroyer_01_a_mk2" name="{414163,1001}" description="{20101,11012}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="6009234" average="7069688" max="8130141" />
+			<production time="182" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1159" />
+					<ware ware="hullparts" amount="5098" />
+				</primary>
+			</production>
+			<production time="182" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="9303" />
+					<ware ware="methane" amount="2659" />
+					<ware ware="ore" amount="15228" />
+				</primary>
+			</production>
+			<component ref="ship_pla_arg_l_destroyer_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_arg_l_destroyer_01_b_mk2" name="{414163,1002}" description="{20101,11013}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="7192595" average="8461875" max="9731157" />
+			<production time="218" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1387" />
+					<ware ware="hullparts" amount="6102" />
+				</primary>
+			</production>
+			<production time="218" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="11135" />
+					<ware ware="methane" amount="3182" />
+					<ware ware="ore" amount="18227" />
+				</primary>
+			</production>
+			<component ref="ship_pla_arg_l_destroyer_01_b_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_arg_l_destroyer_02_a_mk2" name="{414163,1003}" description="{20101,11014}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="12488621" average="13876245" max="15263870" />
+			<production time="218" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="8311" />
+					<ware ware="hullparts" amount="12089" />
+				</primary>
+			</production>
+			<production time="218" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="28458" />
+					<ware ware="methane" amount="6305" />
+					<ware ware="ore" amount="36110" />
+				</primary>
+			</production>
+			<component ref="ship_pla_arg_l_destroyer_02_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_arg_xl_carrier_01_a_mk2" name="{414163,1047}" description="{20101,11312}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="12864815" average="15135075" max="17405337" />
+			<production time="486" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="3088" />
+					<ware ware="hullparts" amount="10868" />
+				</primary>
+			</production>
+			<production time="486" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="20543" />
+					<ware ware="methane" amount="5668" />
+					<ware ware="ore" amount="32463" />
+				</primary>
+			</production>
+			<component ref="ship_pla_arg_xl_carrier_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_arg_xl_carrier_01_b_mk2" name="{414163,1048}" description="{20101,11313}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="15430911" average="18154013" max="20877114" />
+			<production time="583" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="3703" />
+					<ware ware="hullparts" amount="13035" />
+				</primary>
+			</production>
+			<production time="583" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="24638" />
+					<ware ware="methane" amount="6798" />
+					<ware ware="ore" amount="38936" />
+				</primary>
+			</production>
+			<component ref="ship_pla_arg_xl_carrier_01_b_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_arg_xl_carrier_02_a_mk2" name="{414163,1049}" description="{20101,11314}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="18431570" average="23039462" max="27647354" />
+			<production time="586" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="4600" />
+					<ware ware="hullparts" amount="15876" />
+				</primary>
+			</production>
+			<production time="586" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="30111" />
+					<ware ware="methane" amount="8280" />
+					<ware ware="ore" amount="47422" />
+				</primary>
+			</production>
+			<component ref="ship_pla_arg_xl_carrier_02_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_atf_l_destroyer_01_a_mk2" name="{414163,1052}" description="{20101,66911}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="17312373" average="19235970" max="21159567" />
+			<production time="234" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="529" />
+					<ware ware="energycells" amount="15208" />
+					<ware ware="metallicmicrolattice" amount="4867" />
+				</primary>
+			</production>
+			<production time="234" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="43793" />
+					<ware ware="helium" amount="3830" />
+					<ware ware="hydrogen" amount="12415" />
+					<ware ware="ore" amount="20096" />
+					<ware ware="silicon" amount="18623" />
+				</primary>
+			</production>
+			<component ref="ship_pla_atf_l_destroyer_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_atf_xl_battleship_01_a_mk2" name="{414163,1053}" description="{20101,66611}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="33379398" average="39269880" max="45160362" />
+			<production time="516" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="712" />
+					<ware ware="energycells" amount="3282" />
+					<ware ware="metallicmicrolattice" amount="1495" />
+				</primary>
+			</production>
+			<production time="516" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="37647" />
+					<ware ware="helium" amount="1176" />
+					<ware ware="hydrogen" amount="16710" />
+					<ware ware="ore" amount="25518" />
+					<ware ware="silicon" amount="25065" />
+				</primary>
+			</production>
+			<component ref="ship_pla_atf_xl_battleship_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_bor_l_carrier_01_a_mk2" name="{414163,1054}" description="{20101,51811}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="8108960" average="9769830" max="11430702" />
+			<production time="175" amount="1" method="default" name="{20206,801}">
+				<primary>
+					<ware ware="energycells" amount="1518" />
+					<ware ware="hullparts" amount="5980" />
+					<ware ware="water" amount="4209" />
+				</primary>
+			</production>
+			<production time="175" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="12600" />
+					<ware ware="ice" amount="8025" />
+					<ware ware="methane" amount="3119" />
+					<ware ware="ore" amount="17862" />
+				</primary>
+			</production>
+			<component ref="ship_pla_bor_l_carrier_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_bor_l_destroyer_01_a_mk2" name="{414163,1055}" description="{20101,50211}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="11136684" average="12374094" max="13611504" />
+			<production time="175" amount="1" method="default" name="{20206,801}">
+				<primary>
+					<ware ware="energycells" amount="7411" />
+					<ware ware="hullparts" amount="9645" />
+					<ware ware="water" amount="4475" />
+				</primary>
+			</production>
+			<production time="175" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="25202" />
+					<ware ware="ice" amount="8533" />
+					<ware ware="methane" amount="5030" />
+					<ware ware="ore" amount="28810" />
+				</primary>
+			</production>
+			<component ref="ship_pla_bor_l_destroyer_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_bor_xl_carrier_01_a_mk2" name="{414163,1071}" description="{20101,50111}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="33026624" average="36696248" max="40365873" />
+			<production time="780" amount="1" method="default" name="{20206,801}">
+				<primary>
+					<ware ware="energycells" amount="21979" />
+					<ware ware="hullparts" amount="28604" />
+					<ware ware="water" amount="13270" />
+				</primary>
+			</production>
+			<production time="780" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="74741" />
+					<ware ware="ice" amount="25302" />
+					<ware ware="methane" amount="14918" />
+					<ware ware="ore" amount="85441" />
+				</primary>
+			</production>
+			<component ref="ship_pla_bor_xl_carrier_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_par_l_destroyer_01_a_mk2" name="{414163,1076}" description="{20101,30712}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="6414449" average="7546410" max="8678372" />
+			<production time="195" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1236" />
+					<ware ware="hullparts" amount="5442" />
+				</primary>
+			</production>
+			<production time="195" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="9930" />
+					<ware ware="methane" amount="2838" />
+					<ware ware="ore" amount="16255" />
+				</primary>
+			</production>
+			<component ref="ship_pla_par_l_destroyer_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_par_l_destroyer_01_b_mk2" name="{414163,1077}" description="{20101,30713}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="7703672" average="9063143" max="10422614" />
+			<production time="234" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1486" />
+					<ware ware="hullparts" amount="6535" />
+				</primary>
+			</production>
+			<production time="234" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="11926" />
+					<ware ware="methane" amount="3408" />
+					<ware ware="ore" amount="19520" />
+				</primary>
+			</production>
+			<component ref="ship_pla_par_l_destroyer_01_b_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_par_l_destroyer_02_a_mk2" name="{414163,1078}" description="{20101,30714}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="13218053" average="14686725" max="16155398" />
+			<production time="276" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="8796" />
+					<ware ware="hullparts" amount="12795" />
+				</primary>
+			</production>
+			<production time="276" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="30120" />
+					<ware ware="methane" amount="6673" />
+					<ware ware="ore" amount="38219" />
+				</primary>
+			</production>
+			<component ref="ship_pla_par_l_destroyer_02_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_par_xl_carrier_01_a_mk2" name="{414163,1115}" description="{20101,31012}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="16737837" average="19691573" max="22645308" />
+			<production time="632" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="4017" />
+					<ware ware="hullparts" amount="14139" />
+				</primary>
+			</production>
+			<production time="632" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="26725" />
+					<ware ware="methane" amount="7374" />
+					<ware ware="ore" amount="42233" />
+				</primary>
+			</production>
+			<component ref="ship_pla_par_xl_carrier_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_par_xl_carrier_01_b_mk2" name="{414163,1116}" description="{20101,31013}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="20078579" average="23621858" max="27165137" />
+			<production time="758" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="4819" />
+					<ware ware="hullparts" amount="16961" />
+				</primary>
+			</production>
+			<production time="758" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="32059" />
+					<ware ware="methane" amount="8846" />
+					<ware ware="ore" amount="50663" />
+				</primary>
+			</production>
+			<component ref="ship_pla_par_xl_carrier_01_b_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_par_xl_carrier_02_a_mk2" name="{414163,1117}" description="{20101,31014}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="22364304" average="26310945" max="30257588" />
+			<production time="682" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1732" />
+					<ware ware="hullparts" amount="19171" />
+				</primary>
+			</production>
+			<production time="682" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="31965" />
+					<ware ware="methane" amount="9998" />
+					<ware ware="ore" amount="57264" />
+				</primary>
+			</production>
+			<component ref="ship_pla_par_xl_carrier_02_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_pir_l_scavenger_01_a_mk2" name="{414163,1122}" description="{20101,81511}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="8073795" average="11571038" max="15068280" />
+			<production time="258.75" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1214" />
+					<ware ware="hullparts" amount="8396" />
+				</primary>
+			</production>
+			<production time="258.75" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="14523" />
+					<ware ware="methane" amount="4379" />
+					<ware ware="ore" amount="25079" />
+				</primary>
+			</production>
+			<component ref="ship_pla_pir_l_scavenger_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_spl_l_destroyer_01_a_mk2" name="{414163,1130}" description="{20101,42811}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="20642567" average="22936185" max="25229804" />
+			<production time="309" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="13737" />
+					<ware ware="hullparts" amount="19981" />
+				</primary>
+			</production>
+			<production time="309" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="47037" />
+					<ware ware="methane" amount="10421" />
+					<ware ware="ore" amount="59684" />
+				</primary>
+			</production>
+			<component ref="ship_pla_spl_l_destroyer_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_spl_xl_carrier_01_a_mk2" name="{414163,1149}" description="{20101,40111}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="41571471" average="48907613" max="56243754" />
+			<production time="1007" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="6400" />
+					<ware ware="hullparts" amount="35391" />
+				</primary>
+			</production>
+			<production time="1007" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="62692" />
+					<ware ware="methane" amount="18458" />
+					<ware ware="ore" amount="105713" />
+				</primary>
+			</production>
+			<component ref="ship_pla_spl_xl_carrier_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_tel_l_destroyer_01_a_mk2" name="{414163,1151}" description="{20101,20712}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="6723534" average="7910040" max="9096546" />
+			<production time="204" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1296" />
+					<ware ware="hullparts" amount="5704" />
+				</primary>
+			</production>
+			<production time="204" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="10408" />
+					<ware ware="methane" amount="2975" />
+					<ware ware="ore" amount="17038" />
+				</primary>
+			</production>
+			<component ref="ship_pla_tel_l_destroyer_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_tel_l_destroyer_01_b_mk2" name="{414163,1152}" description="{20101,20713}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="8042579" average="9461858" max="10881137" />
+			<production time="244" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="1551" />
+					<ware ware="hullparts" amount="6823" />
+				</primary>
+			</production>
+			<production time="244" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="12451" />
+					<ware ware="methane" amount="3558" />
+					<ware ware="ore" amount="20380" />
+				</primary>
+			</production>
+			<component ref="ship_pla_tel_l_destroyer_01_b_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_tel_l_destroyer_02_a_mk2" name="{414163,1153}" description="{20101,20714}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="8147069" average="9052299" max="9957530" />
+			<production time="244" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="5421" />
+					<ware ware="hullparts" amount="7886" />
+				</primary>
+			</production>
+			<production time="244" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="18563" />
+					<ware ware="methane" amount="4113" />
+					<ware ware="ore" amount="23556" />
+				</primary>
+			</production>
+			<component ref="ship_pla_tel_l_destroyer_02_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_tel_xl_carrier_01_a_mk2" name="{414163,1191}" description="{20101,21012}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="14242452" average="16755825" max="19269200" />
+			<production time="538" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="3418" />
+					<ware ware="hullparts" amount="12031" />
+				</primary>
+			</production>
+			<production time="538" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="22740" />
+					<ware ware="methane" amount="6275" />
+					<ware ware="ore" amount="35937" />
+				</primary>
+			</production>
+			<component ref="ship_pla_tel_xl_carrier_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_tel_xl_carrier_01_b_mk2" name="{414163,1192}" description="{20101,21013}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="17097234" average="20114393" max="23131551" />
+			<production time="645" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="4103" />
+					<ware ware="hullparts" amount="14443" />
+				</primary>
+			</production>
+			<production time="645" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="27299" />
+					<ware ware="methane" amount="7533" />
+					<ware ware="ore" amount="43141" />
+				</primary>
+			</production>
+			<component ref="ship_pla_tel_xl_carrier_01_b_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_ter_l_destroyer_01_a_mk2" name="{414163,1195}" description="{20101,60211}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="11115725" average="12350805" max="13585886" />
+			<production time="187" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="339" />
+					<ware ware="energycells" amount="9765" />
+					<ware ware="metallicmicrolattice" amount="3125" />
+				</primary>
+			</production>
+			<production time="187" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="28088" />
+					<ware ware="helium" amount="2459" />
+					<ware ware="hydrogen" amount="7956" />
+					<ware ware="ore" amount="12880" />
+					<ware ware="silicon" amount="11934" />
+				</primary>
+			</production>
+			<component ref="ship_pla_ter_l_destroyer_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_ter_xl_carrier_01_a_mk2" name="{414163,1214}" description="{20101,60111}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="29547282" average="32830313" max="36113345" />
+			<production time="479" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="903" />
+					<ware ware="energycells" amount="25956" />
+					<ware ware="metallicmicrolattice" amount="8306" />
+				</primary>
+			</production>
+			<production time="479" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="74749" />
+					<ware ware="helium" amount="6536" />
+					<ware ware="hydrogen" amount="21193" />
+					<ware ware="ore" amount="34303" />
+					<ware ware="silicon" amount="31789" />
+				</primary>
+			</production>
+			<component ref="ship_pla_ter_xl_carrier_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+		<!--GENERATED:010:ships END-->
 
 		<ware id="turret_pla_m_yacht_01_mk1" name="{20105,9004}" description="{20105,9002}" group="weapons" transport="equipment" volume="1" tags="equipment turret">
 			<price min="81192" average="95520" max="109848" />

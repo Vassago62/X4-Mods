@@ -230,6 +230,36 @@
 	<icon name="module_prod_pla_ter_stimulants_nanite4_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_stimulants_macro.tga" height="256" width="256"></icon>
 	<icon name="module_prod_pla_ter_stimulants_nanite8_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\prod_ter_stimulants_macro.tga" height="256" width="256"></icon>
 	<!--GENERATED:009:icons END-->
+	<!--GENERATED:010:icons BEGIN (tools\gen_mk2_ships.py, do not edit)-->
+	<icon name="module_buildmodule_pla_ships_xl_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\stationmodules\buildmodule_ter_ships_xl_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_arg_l_destroyer_01_a_mk2_macro" texture="assets\textures\ui\ships\ship_arg_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_arg_l_destroyer_01_b_mk2_macro" texture="assets\textures\ui\ships\ship_arg_l_destroyer_01_b_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_arg_l_destroyer_02_a_mk2_macro" texture="assets\textures\ui\ships\ship_arg_l_destroyer_02_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_arg_xl_carrier_01_a_mk2_macro" texture="assets\textures\ui\ships\ship_arg_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_arg_xl_carrier_01_b_mk2_macro" texture="assets\textures\ui\ships\ship_arg_xl_carrier_01_b_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_arg_xl_carrier_02_a_mk2_macro" texture="assets\textures\ui\ships\ship_arg_xl_carrier_02_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_atf_l_destroyer_01_a_mk2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\ships\ship_atf_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_atf_xl_battleship_01_a_mk2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\ships\ship_atf_xl_battleship_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_bor_l_carrier_01_a_mk2_macro" texture="extensions\ego_dlc_boron\assets\textures\ui\ships\ship_bor_l_carrier_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_bor_l_destroyer_01_a_mk2_macro" texture="extensions\ego_dlc_boron\assets\textures\ui\ships\ship_bor_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_bor_xl_carrier_01_a_mk2_macro" texture="extensions\ego_dlc_boron\assets\textures\ui\ships\ship_bor_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_par_l_destroyer_01_a_mk2_macro" texture="assets\textures\ui\ships\ship_par_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_par_l_destroyer_01_b_mk2_macro" texture="assets\textures\ui\ships\ship_par_l_destroyer_01_b_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_par_l_destroyer_02_a_mk2_macro" texture="assets\textures\ui\ships\ship_par_l_destroyer_02_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_par_xl_carrier_01_a_mk2_macro" texture="assets\textures\ui\ships\ship_par_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_par_xl_carrier_01_b_mk2_macro" texture="assets\textures\ui\ships\ship_par_xl_carrier_01_b_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_par_xl_carrier_02_a_mk2_macro" texture="assets\textures\ui\ships\ship_par_xl_carrier_02_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_pir_l_scavenger_01_a_mk2_macro" texture="extensions\ego_dlc_pirate\assets\textures\ui\ships\ship_pir_l_scavenger_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_spl_l_destroyer_01_a_mk2_macro" texture="extensions\ego_dlc_split\assets\textures\ui\ships\ship_spl_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_spl_xl_carrier_01_a_mk2_macro" texture="extensions\ego_dlc_split\assets\textures\ui\ships\ship_spl_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_tel_l_destroyer_01_a_mk2_macro" texture="assets\textures\ui\ships\ship_tel_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_tel_l_destroyer_01_b_mk2_macro" texture="assets\textures\ui\ships\ship_tel_l_destroyer_01_b_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_tel_l_destroyer_02_a_mk2_macro" texture="assets\textures\ui\ships\ship_tel_l_destroyer_02_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_tel_xl_carrier_01_a_mk2_macro" texture="assets\textures\ui\ships\ship_tel_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_tel_xl_carrier_01_b_mk2_macro" texture="assets\textures\ui\ships\ship_tel_xl_carrier_01_b_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_ter_l_destroyer_01_a_mk2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\ships\ship_ter_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_ter_xl_carrier_01_a_mk2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\ships\ship_ter_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
+	<!--GENERATED:010:icons END-->
 
 	<icon name="module_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\stationmodules\*.tga" height="256" width="256"></icon>
 	<icon name="ship_*" texture="extensions\PlayerShipyard\assets\fx\gui\textures\ships\*.tga" height="256" width="256"></icon>
