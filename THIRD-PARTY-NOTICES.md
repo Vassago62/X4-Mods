@@ -13,7 +13,11 @@ from Egosoft's `order.trade.routine.advanced.xml`.
 The same applies to the two satellite macros in `VS_SatelliteGrid`, which are
 derived from Egosoft's satellite and resource probe macros, and to ware, ship
 and other library entries modelled on Egosoft's definitions.
-The prices and production recipes of the Player Shipyard engines and shields are derived from Egosoft's Terran equipment values. The nanite production methods in Player Shipyard re-state Egosoft's production recipes for the products concerned with shorter cycle times, and the prices and recipes of the nanite production modules are derived from Egosoft's production module values.
+The prices and production recipes of the Player Shipyard engines and shields are derived from Egosoft's Terran equipment values.
+
+The nanite production methods in Player Shipyard (`nanite2`, `nanite4`, `nanite8` and their race variants) re-state Egosoft's production recipes for the products of all 60 production modules of the base game and the Split, Terran and Boron DLCs, with the same inputs, amounts and workforce effects and with the cycle time divided by 2, 4 or 8. The raw production methods (`raw` and its race variants) and the "Player" build recipes of the production modules are computed from Egosoft's recipes by replacing every intermediate ware with the raw resources needed to make it and adding 15%. The prices and build recipes of the nanite and raw production modules are Egosoft's production module values multiplied by 2.2, 4.4 or 8.8, and these module wares keep the transport class, volume, tags, research time and licence of the Egosoft module they copy. These values, in the marked `GENERATED:009` regions of `VS_PlayerShipyard/libraries/wares.xml`, are derived from Egosoft's game data and are not covered by the MIT licence.
+
+The generated regions, and the matching lists in `VS_PlayerShipyard/index/macros.xml`, `libraries/icons.xml`, `md/playershipyard_nanite.xml` and the project files, are written by `VS_PlayerShipyard/tools/gen_production_modules.py` from an unpacked copy of the game supplied by the person running it. The script is the mod author's own work under the MIT licence and contains no game data. `libraries/icons.xml` refers to Egosoft's module icons by their path in the game and does not include them.
 
 `VS_LootAndSalvage/aiscripts/LockBoxCollector.xml` (the step that spawns a new lockbox) and `VS_LootAndSalvage/aiscripts/AbandonedShipExplorer.xml` (the step that sends a marine in a boarding pod to claim a ship) follow the sequence of script actions in Egosoft's X4: Foundations game files `md/placedobjects.xml` and `aiscripts/lib.respond.foundabandonedship.xml`, and reuse the short expressions and parameter values needed to call the same game functions, including the lockbox skill-factor formula. The marine restock step of `VS_LootAndSalvage/aiscripts/AbandonedShipExplorer.xml` calls the game's build and crew-hiring functions in the same way as Egosoft's `aiscripts/order.build.equip.xml`, `aiscripts/order.transferworkers.xml` and `aiscripts/interrupt.restock.xml`, and re-states the crew price formula from Egosoft's ship configuration menu (`ui/addons/ego_detailmonitor/menu_ship_configuration.lua`). The comments and log text in these two files are the mod author's own. Egosoft's game files are not included in this repository, and the MIT licence of this repository does not cover them.
 
@@ -29,13 +33,13 @@ incomplete without them:
   text)
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml` (patches a
   story script from a paid DLC)
-- everything under `VS_PlayerShipyard/assets/`
+- everything under `VS_PlayerShipyard/assets/`, including the nanite and raw production module macros, which are copies of Egosoft's macros with the name, texts and production method changed; `tools/gen_production_modules.py` recreates them from a legitimate copy of the game
 - every other file under an `assets/` folder that is not an XML diff patch
   (models, textures, full component and macro files), except the two
   satellite macros in `VS_SatelliteGrid`
 - the `.xsd` schema files, which are Egosoft's
 
-The project files (`.vcxproj`) still list most of these files by name.
+The project files (`.vcxproj`) and `VS_PlayerShipyard/index/macros.xml` still list most of these files by name.
 
 ## X4Mods_JP and JP_X4Mods_2023 by JanPanthera
 

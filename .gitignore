@@ -18,6 +18,8 @@ x64/
 *.suo
 *.db
 *.bak
+__pycache__/
+*.pyc
 
 # Files held back from publication. They stay on disk and are still built
 # into the mods locally; see THIRD-PARTY-NOTICES.md.

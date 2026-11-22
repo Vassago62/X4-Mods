@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research and nanite production modules. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate` | `vs_1000000` |
+| Player Shipyard | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons and M and L station build modules. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. New games only. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron` | `vs_1000000` |
 | DLC Patches | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate and Boron DLCs, and some Ventures wares. Adds production methods and icons, and grants some blueprints. | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
@@ -71,16 +71,16 @@ Other restock cases:
 ## Nanite research and production modules
 
 Player Shipyard adds three research projects. They unlock faster versions of
-ten production modules. The same research also gates the Mk4 to Mk6 custom
-engines and shields.
+the game's production modules, and raw production modules. The same research
+also gates the Mk4 to Mk6 custom engines and shields.
 
 ### The research projects
 
 | Project | Needs first | Unlocks |
 |---|---|---|
-| Nanite Production I | Production Module research (vanilla) | Mk2 nanite modules (2 times the speed). Mk4 engines and shields, and the L Mk2 engine. |
-| Nanite Production II | Nanite Production I | Mk3 nanite modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. |
-| Nanite Production III | Nanite Production II | Mk4 nanite modules (8 times the speed). Mk6 shields. |
+| Nanite Production I | Production Module research (vanilla) | Mk2 production modules (2 times the speed). Raw production modules. Mk4 engines and shields, and the L Mk2 engine. |
+| Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. |
+| Nanite Production III | Nanite Production II | Mk4 production modules (8 times the speed). Mk6 shields. |
 
 - Each project is done at the research module of your player headquarters,
   as in vanilla. The headquarters must be unlocked first.
@@ -91,8 +91,9 @@ engines and shields.
 
 ### Faster production modules
 
-Each tier gives you a faster version of the production modules you already
-own the normal blueprint for:
+Player Shipyard adds Mk2, Mk3 and Mk4 versions of every production module of
+the base game and the Boron, Split and Terran DLCs. That is 60 modules.
+Recyclers are not included.
 
 | Version | Speed | Build cost, compared with the standard module |
 |---|---|---|
@@ -100,18 +101,53 @@ own the normal blueprint for:
 | Mk3 | 4 times | 4.4 times |
 | Mk4 | 8 times | 8.8 times |
 
-- The ten products are: energy cells, refined metals, graphene, hull parts,
-  microchips, quantum tubes, claytronics, computronic substrate, metallic
-  microlattice and silicon carbide.
+- Each version keeps the model, maker race and name of the module it copies,
+  with Mk2, Mk3 or Mk4 added. For example, "Hull Part Production Mk2".
 - Each version uses the same inputs per cycle as the standard module. The
-  cycle is shorter.
-- Each version also has a "Player" recipe. It uses raw materials, with about
-  15% more material.
-- You receive a version when its tier is researched. You also receive it later,
-  when you get the normal blueprint for that product.
+  cycle is shorter. A Mk2 hull part module makes 294 hull parts in 450 seconds.
+  The standard module takes 900 seconds.
+- Where a product has a race recipe, the faster version keeps it. The Teladi
+  hull part module uses teladianium, as in vanilla. The medical supply modules
+  keep their race variants. The Terran energy cell module keeps its Terran
+  recipe.
+- You receive a version when its tier is researched, for each module whose
+  normal blueprint you own. You also receive it later, when you get that
+  blueprint.
 - The marks of the nanite modules are separate from the marks of the
   equipment. A Mk4 nanite module needs Nanite Production III. A Mk4 engine
   needs Nanite Production I.
+
+### Raw production modules
+
+A raw production module makes its product directly from raw resources. It skips
+the intermediate wares. The raw resources are energy cells, helium, hydrogen,
+ice, methane, ore and silicon.
+
+- The raw module is named after its product, with "Raw" added. For example,
+  "Hull Part Production Raw".
+- It uses 15% more raw material than the standard chain. The cycle time and
+  output are the same as the standard module.
+- For example, the hull part raw module uses 460 energy cells, 153 methane and
+  878 ore per 900 seconds. It makes 294 hull parts.
+- It costs 2.2 times the standard module to build, the same as a Mk2 module.
+  There are no faster raw versions.
+- You receive it with Nanite Production I, for each normal blueprint you own.
+- 47 of the 60 modules have a raw version. None is made for these 13 modules,
+  because their recipe already uses only raw resources: energy cells (general
+  and Terran), graphene, refined metals, silicon wafers, superfluid coolant,
+  water, antimatter cells, teladianium, computronic substrate, metallic
+  microlattice, protein paste and stimulants.
+
+### Raw build recipes
+
+Production modules can also be built from raw resources. Choose the "Player"
+build method for the module.
+
+- This recipe is on 56 production modules of the game that had none. The four
+  that already had one keep theirs. Recyclers are not included.
+- Every new Mk2, Mk3, Mk4 and raw module has one too.
+- The Boron production modules need ice for their raw build recipe.
+- The raw build recipe uses 15% more raw material than the standard recipe.
 
 ### Equipment gate
 
@@ -474,6 +510,52 @@ game folder.
    listed and enabled. Start a new game. Saves from the old merged mod do not
    work with these mods.
 
+Player Shipyard needs the Terran, Split, Pirate and Boron DLCs. Boron is new in
+version 4 of Player Shipyard.
+
+### Player Shipyard production modules
+
+The 227 production module macro files of Player Shipyard are not in this
+repository. A script writes them from your own copy of the game. Run it after
+you clone the repository and before you build.
+
+You need:
+
+- Python 3.12 or newer. The script uses only the standard library.
+- An unpacked copy of your X4 Foundations 9.00 game files, with its
+  `extensions\ego_dlc_*` folders. The script reads the files only. It does not
+  unpack anything, and it does not copy game files into the repository.
+
+Steps:
+
+1. Open a command prompt in the repository folder.
+2. Run the script with the path to your unpacked game folder:
+
+   `python VS_PlayerShipyard\tools\gen_production_modules.py --game <unpacked game folder>`
+
+3. To compare the files without writing anything, add `--check`. The script
+   exits with 0 when the files are up to date. It exits with 1 when a file
+   would change, or when a stale macro file is found. It exits with 2 when it
+   stops on an error, for example when the game folder is wrong.
+
+What the script writes:
+
+- Marked regions in six tracked files: `VS_PlayerShipyard\libraries\wares.xml`,
+  `VS_PlayerShipyard\index\macros.xml`, `VS_PlayerShipyard\libraries\icons.xml`,
+  `VS_PlayerShipyard\md\playershipyard_nanite.xml`,
+  `VS_PlayerShipyard\VS_PlayerShipyard.vcxproj` and
+  `VS_PlayerShipyard.vcxproj.filters`. Only the lines between the marker pairs
+  change. Do not edit lines between the markers by hand. The next run replaces
+  them.
+- The text region of `VS_PlayerShipyard\t\0001.xml`, if that local text file
+  exists.
+- 227 macro files in `VS_PlayerShipyard\assets\structures\production\macros`:
+  180 Mk2, Mk3 and Mk4 files and 47 raw files.
+- It deletes files in that macro folder whose names have the shape
+  `prod_pla_..._nanite<number>_macro.xml` or `prod_pla_..._raw_macro.xml`, if
+  the run did not write them. Do not keep your own files with these names in
+  that folder.
+
 ## What is not in this repository
 
 This repository holds code only. The following files exist in the author's
@@ -486,7 +568,9 @@ incomplete.
 - `VS_PlayerShipyard/assets/`: the textures and the macro files. No component
   files remain there. The ships reference Egosoft's Terran DLC ship definitions
   and models by name. No Egosoft model or ship definition file is in this
-  repository or in the mod.
+  repository or in the mod. The 227 production module macros are copies of
+  Egosoft's macros with changes. The script in "Install and build" writes
+  them from your own copy of the game.
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml`. It patches a
   story script from a paid DLC.
 - Other files under any `assets/` folder: models, textures and full game
@@ -640,12 +724,30 @@ that are not in the clone, so a build from a clone may report missing files.
 - Player Shipyard needs its unpublished assets and English text to work fully.
   DLC Patches lacks one patch file, the Pirate story patch. See "What is not in
   this repository".
-- The nanite research and modules are not yet tested in game. These points are
-  not yet confirmed: the nanite modules really produce faster on player
-  stations; the speed versions stay out of the build method list; the icons of
-  the three Terran-based modules (computronic substrate, metallic microlattice
-  and silicon carbide); and the equipment gate (Mk4 to Mk6 items cannot be built
-  or fitted before their research, and can still be bought).
+- The nanite and raw production modules are not yet tested in game. First,
+  check that a Mk2 module and a raw module really produce on a player station.
+  If they do not, set the constant `PRODUCTION_TAGS` in the generator to an
+  empty string, then run the generator again. This fallback is not yet tested.
+- Some cycle times are not whole seconds. For example, the Mk4 energy cell
+  module takes 7.5 seconds and the Mk4 hull part module takes 112.5 seconds.
+  Not yet confirmed in game.
+- Not yet confirmed in game: the faster and raw modules stay out of the
+  "Preferred build method" list.
+- The icons of the eight Terran production modules are not confirmed. Their
+  textures were not in the game files used to check the mod.
+- The raw recipes for some food and drug products cost less in credits than
+  buying their standard inputs. Some raw recipes for high-tech products cost
+  more than the product is worth. These follow the game's own price ratios.
+  They are not balanced. A later task can tune them.
+- The 227 new modules add 227 entries to the build menu.
+- The equipment gate (Mk4 to Mk6 items cannot be built or fitted before their
+  research, and can still be bought) is not yet confirmed in game.
+- Player Shipyard version 4 needs the Boron DLC. Without it, the game should
+  refuse the mod. Not yet tested.
+- New games only. Stations built with the 30 nanite modules of version 3 may
+  lose them, and their blueprints no longer exist. Not yet tested.
+- A future game or DLC update may change the production recipes. Then the
+  generator may stop with an error until it is updated for the new form.
 - Old saves: the research appears when the game loads. Blueprints you already
   own for Mk4 to Mk6 equipment cannot be built or fitted until the matching
   project is done. Items already fitted are not affected. Faster module
@@ -678,6 +780,28 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-22: Player Shipyard production modules for every product, raw production
+
+- Player Shipyard is now version 4. It needs the Boron DLC, in addition to the
+  Terran, Split and Pirate DLCs. New games only.
+- The 30 nanite modules of the earlier version are removed. Stations that
+  have them may lose them.
+- Mk2, Mk3 and Mk4 versions now exist for every production module of the base
+  game and the Boron, Split and Terran DLCs. Before, there were ten products.
+  Each version keeps the model, maker race and name of its module. Speed is 2,
+  4 and 8 times. The inputs per cycle are the same. Build cost is 2.2, 4.4 and
+  8.8 times the standard module.
+- The race recipes of the modules are kept. Teladi hull parts use teladianium,
+  and the medical supply modules keep their race variants.
+- New raw production modules, for example "Hull Part Production Raw". They
+  make the product directly from raw resources, with 15% more raw material and
+  the same cycle time and output. They cost 2.2 times the standard module to
+  build. Nanite Production I unlocks them. 47 modules have one.
+- The "Player" raw build recipe is on 56 more production modules, and on all
+  new modules. The Boron ones need ice.
+- A script writes the new module files from your own copy of the game. See
+  "Install and build".
 
 ### 2026-11-22: Abandoned Ship Explorer marine restock
 
