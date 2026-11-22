@@ -1,14 +1,13 @@
 <?xml version="1.0"?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
 	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_m_turret_01']/@tags">ship_gen_m_yacht_01 turret medium standard mandatory unhittable</replace>
+	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_m_turret_02']/@tags">ship_gen_m_yacht_01 turret medium standard mandatory unhittable</replace>
 	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_m_turret_03']/@tags">ship_gen_m_yacht_01 turret medium standard mandatory unhittable</replace>
 	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_m_turret_04']/@tags">ship_gen_m_yacht_01 turret medium standard mandatory unhittable</replace>
 	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_m_turret_05']/@tags">ship_gen_m_yacht_01 turret medium standard mandatory unhittable</replace>
 	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_m_turret_06']/@tags">ship_gen_m_yacht_01 turret medium standard mandatory unhittable</replace>
-	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_shield_01']/@tags">ship_gen_m_yacht_01 shield mandatory medium unhittable</replace>
-	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_engine_01']/@tags">engine medium platformcollision</replace>
-	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_weapon_01']/@tags">weapon medium standard symmetry symmetry_left</replace>
-	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_weapon_02']/@tags">weapon medium standard symmetry symmetry_right</replace>
+	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_weapon_01']/@tags">weapon medium standard mandatory ship_gen_m_yacht_01 symmetry symmetry_left</replace>
+	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_weapon_02']/@tags">weapon medium standard mandatory ship_gen_m_yacht_01 symmetry symmetry_right</replace>
 	<!-- MOVE SHIELD -->
 	<!--<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_shield_01']/offset/position/@z">-30</replace>-->
 </diff>

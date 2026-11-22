@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
-	<replace sel="//ware[@id='engine_gen_m_yacht_01_mk1']/@tags">engine equipment</replace>
-	<replace sel="//ware[@id='shield_gen_m_yacht_01_mk1']/@tags">equipment shield</replace>
-	<replace sel="//ware[@id='turret_gen_m_yacht_01_mk1']/@tags">equipment turret</replace>
-	<replace sel="//ware[@id='weapon_gen_m_yacht_01_mk1']/@tags">equipment weapon</replace>
 	<replace sel="//ware[@id='ship_pir_xl_battleship_01_a']/@tags">ship</replace>
 	<!--<replace sel="//ware[@id='ship_pir_l_scavenger_01_a_storyhighcapacity']/@tags">ship</replace>-->
 	<replace sel="//ware[@id='ship_gen_m_yacht_01_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_spl_xl_carrier_01_a']/@tags">ship</replace>
-	<replace sel="//ware[@id='ship_pir_xl_battleship_01_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_bor_m_corvette_02_a']/@tags">ship</replace>
 	<!-- VENTURE EXTENSION STUFF -->
 	<replace sel="//ware[@id='ship_ven_s_fighter_01_a']/@tags">ship</replace>
@@ -71,7 +66,7 @@
 	<add sel="/wares">
 		<!--Ships-->
 
-		<ware id="ship_spl_xl_battleship_01_a" name="{20101,40201}" description="{20101,40211}" group="ships_split" transport="ship" volume="1" tags="ship">
+		<ware id="ship_spl_xl_battleship_01_a" name="{20101,40201}" description="{20101,40211}" transport="ship" volume="1" tags="ship">
 			<price min="27714314" average="32605075" max="37495836" />
 			<production time="1007" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -85,7 +80,7 @@
 			<owner faction="split" />
 		</ware>
 
-		<ware id="ship_spl_m_bomber_01_a" name="{20101,41501}" description="{20101,41511}" group="ships_split" transport="ship" volume="1" tags="ship">
+		<ware id="ship_spl_m_bomber_01_a" name="{20101,41501}" description="{20101,41511}" transport="ship" volume="1" tags="ship">
 			<price min="40000" average="53431" max="66000" />
 			<production time="1007" amount="1" method="default" name="{20206,101}">
 				<primary>

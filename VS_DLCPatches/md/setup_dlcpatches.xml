@@ -1,23 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="Setup_DLCPatches" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
 	<cues>
-
-		<cue name="Grant_Blueprints">
-			<conditions>
-				<event_cue_signalled cue="md.Setup.Start"/>
-			</conditions>
+		<!--Grants the mod's blueprints on a new game and on every load. A ware is granted only while the player has no blueprint for it, so nothing is granted twice. The Ventures wares need the Ventures extension-->
+		<cue name="Init">
 			<actions>
-				<!--BLUEPRINTS FIX-->
-				<add_blueprints wares="[ware.engine_ven_s_allround_01_mk1,
-									ware.ship_ven_s_fighter_01_a,
-									ware.turret_pir_m_battleship_01_gatling_01_mk1, 
-									ware.weapon_ven_s_laser_01_mk1,
-									ware.shield_ven_s_standard_01_mk3,
-									ware.shield_ven_s_standard_01_mk2,
-									ware.shield_ven_s_standard_01_mk1]"/>
+				<include_actions ref="Grant"/>
 			</actions>
+			<cues>
+				<cue name="Setup_Done">
+					<conditions>
+						<event_cue_signalled cue="md.Setup.Start"/>
+					</conditions>
+					<delay exact="2s"/>
+					<actions>
+						<include_actions ref="Grant"/>
+					</actions>
+				</cue>
+				<cue name="Game_Loaded" instantiate="true">
+					<conditions>
+						<event_game_loaded/>
+					</conditions>
+					<actions>
+						<include_actions ref="Grant"/>
+					</actions>
+				</cue>
+			</cues>
 		</cue>
 
-
+		<library name="Grant">
+			<actions>
+				<do_if value="not player.blueprints.{ware.turret_pir_m_battleship_01_gatling_01_mk1}.any.exists">
+					<add_blueprints wares="ware.turret_pir_m_battleship_01_gatling_01_mk1"/>
+				</do_if>
+				<set_value name="$Ventures" exact="[ware.engine_ven_s_allround_01_mk1, ware.ship_ven_s_fighter_01_a, ware.weapon_ven_s_laser_01_mk1, ware.shield_ven_s_standard_01_mk3, ware.shield_ven_s_standard_01_mk2, ware.shield_ven_s_standard_01_mk1]"/>
+				<do_all exact="$Ventures.count" counter="$i">
+					<do_if value="$Ventures.{$i}">
+						<do_if value="not player.blueprints.{$Ventures.{$i}}.any.exists">
+							<add_blueprints wares="$Ventures.{$i}"/>
+						</do_if>
+					</do_if>
+				</do_all>
+				<remove_value name="$Ventures"/>
+			</actions>
+		</library>
 	</cues>
 </mdscript>

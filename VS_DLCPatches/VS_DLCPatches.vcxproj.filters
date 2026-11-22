@@ -80,6 +80,12 @@
     <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_s_scout_01_a_macro.xml" />
     <Xml Include="extensions\ego_dlc_split\assets\props\storagemodules\macros\storage_spl_xl_battleship_01_a_macro.xml" />
     <Xml Include="assets\fx\weaponfx\macros\bullet_pla_turret_l_laser_01_mk1_macro.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\engines\engine_gen_m_yacht_01_mk1.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\surfaceelements\shield_gen_m_yacht_01_mk1.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\WeaponSystems\standard\turret_gen_m_yacht_01_mk1.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\WeaponSystems\standard\weapon_gen_m_yacht_01_mk1.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\units\size_m\macros\ship_gen_m_yacht_01_a_macro.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\units\size_m\ship_gen_m_yacht_01.xml" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\props\WeaponSystems\capital\WEAPON_SPL_XL_BATTLESHIP_01_MK1_DATA.ANI" />

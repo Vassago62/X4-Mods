@@ -25,8 +25,8 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 5) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 27 L and XL combat ships, unlocked by Nanite Production II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron` | `vs_1000000` |
-| DLC Patches | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate and Boron DLCs, and some Ventures wares. Adds production methods and icons, and grants some blueprints. | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
+| Player Shipyard (version 5) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 27 L and XL combat ships, unlocked by Nanite Production II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron` | `vs_1000000`, `vs_1000004` |
+| DLC Patches (version 2) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran and Boron DLCs, and some Ventures wares. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -523,6 +523,77 @@ Another mod that changes the same lines of these scripts can conflict with this
 mod. Marine restock uses the game's ship trader and Equip order. Another mod that
 changes those can conflict with it.
 
+## DLC Patches
+
+DLC Patches is version 2. It changes parts of the Split, Pirate, Terran and
+Boron DLCs, so those DLCs must be installed. Its Ventures part also needs the
+Ventures extension.
+
+### What it changes
+
+- Cargo: 56 DLC ship hulls take liquid and solid cargo, as well as containers.
+  The yacht also takes condensate. 27 of these 56 are new in this version. Their
+  patch files were in the repository, but the build did not install them.
+- Player Shipyard Mk2 ships that use the same cargo modules as a patched hull
+  also take liquid and solid cargo.
+- Erlking (the Pirate XL battleship):
+  - Its medium and large turret slots take standard gun turrets from the base
+    game and the DLCs, as well as its own. They do not take missile turrets.
+  - Its six missile slots take standard gun turrets and standard missile
+    turrets, as well as its own.
+  - Its shield and engine slots take standard XL shields and engines, as well as
+    its own.
+- Yacht:
+  - Its engine and shield slots take only the yacht's own parts, as before.
+  - Its turret slots take the yacht turret and the Pirate battleship gatling
+    turret. The second turret slot now takes the yacht turret, like the other
+    five. Standard medium turrets do not fit.
+  - Its two weapon slots take only the yacht's own weapon. Standard medium
+    weapons do not fit. The yacht has custom weapon animations, so standard
+    weapon models cannot be used on it. Custom yacht weapons are planned for a
+    later task.
+
+### Blueprints
+
+- DLC Patches grants the blueprint for the Pirate battleship gatling turret.
+- The grant runs on a new game and on every load of a save. Saves made before
+  this version should get the grant on their next load. Not yet tested in game.
+- A blueprint is granted only when the player does not already have it. So it is
+  never granted twice.
+
+### Ventures
+
+- The Ventures part changes 11 wares. It grants 6 Ventures blueprints: the
+  fighter, the laser, the allround engine and three shields.
+- These wares are not checked against 9.00 yet. The copy of the game used for
+  checks does not include Ventures.
+- Without Ventures, the game is expected to log ware lookup errors on every
+  load. The six Ventures blueprints are expected not to be granted. Not yet
+  confirmed in game.
+
+### Yacht patch files held back
+
+Four yacht patch files are in the repository and listed in the project. The
+build does not install them. Each one has a reason:
+
+- `ship_gen_m_yacht_01_a_macro.xml`: removes the yacht's default loadout. The
+  Pirate story creates yachts without a loadout of their own, so they rely on the
+  default one. Installing this file could leave them without engines, shields or
+  weapons.
+- `engine_gen_m_yacht_01_mk1.xml`: would make the yacht engine fit every M ship.
+- `weapon_gen_m_yacht_01_mk1.xml`: would make the yacht weapon fit Khaak and
+  Xenon M ships.
+- `shield_gen_m_yacht_01_mk1.xml`: is empty. Its only change is commented out.
+
+### Player Shipyard
+
+- Player Shipyard lists DLC Patches as an optional dependency. Its game starts
+  list the Pirate battleship gatling turret, and only DLC Patches defines that
+  turret. What a game start does without DLC Patches is not yet tested in game.
+
+Nothing in this section is tested in game yet. The open points are listed in
+"Known limitations".
+
 ## Install and build
 
 Build the mods from the source files. The projects copy the files into your
@@ -821,6 +892,18 @@ that are not in the clone, so a build from a clone may report missing files.
 - Player Shipyard needs its unpublished assets and English text to work fully.
   DLC Patches lacks one patch file, the Pirate story patch. See "What is not in
   this repository".
+- DLC Patches: not yet tested in game. Check the cargo types on the 56 hulls,
+  the Erlking and yacht slots, and the Player Shipyard game starts.
+- DLC Patches: the blueprint grant on load is not yet tested. On an old save, the
+  gatling turret blueprint should appear once. It should not appear again on the
+  next load.
+- DLC Patches: the Ventures wares and blueprints are not checked against 9.00.
+  A later task will make them usable and check them. Lookup errors on every load
+  without Ventures are expected, not yet confirmed.
+- DLC Patches: the yacht keeps its default loadout, because its macro is held
+  back. Standard medium turrets and weapons do not fit the yacht. Custom yacht
+  weapons are planned for a later task.
+- DLC Patches: the cargo on Player Shipyard Mk2 ships is not yet tested in game.
 - Mk2 ships are not yet tested in game. Check that the blueprints appear at
   the right research, that both build methods work, and that the stats rise by
   about 15%.
@@ -894,6 +977,28 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-22: DLC Patches fixes after the 9.00 review
+
+- DLC Patches is now version 2. Player Shipyard lists it as an optional
+  dependency.
+- New: liquid and solid cargo for 27 more DLC ship hulls. Their patch files were
+  in the repository, but the build did not install them. In total, 56 DLC ship
+  hulls take liquid and solid cargo. Player Shipyard Mk2 ships that use the same
+  cargo modules also gain it.
+- Erlking: its turret slots take standard turrets, as well as its own. Its
+  medium and large slots take gun turrets only. Its shield and engine slots take
+  standard XL shields and engines, as well as its own.
+- Yacht: its second turret slot takes the yacht turret, like the other five. Its
+  weapon slots take only the yacht's own weapon. Standard medium weapons and
+  turrets do not fit it.
+- The blueprint grant for the gatling turret runs on every load, not only on a
+  new game. A blueprint the player already has is not granted again. Saves made
+  before this version should get the grant on their next load.
+- Removed patch lines that changed nothing, and one duplicate line. Removed a
+  ship group name from two Split ships. The game does not define that group.
+- Four yacht patch files are held back. See "DLC Patches".
+- Not yet tested in game. See "Known limitations".
 
 ### 2026-11-22: Player Shipyard Mk2 ships and XL ship build module
 
