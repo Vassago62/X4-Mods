@@ -321,6 +321,8 @@
 	<entry name="ship_pla_tel_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_a_mk2_macro" />
 	<entry name="ship_pla_tel_xl_carrier_01_b_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_b_mk2_macro" />
 	<entry name="ship_pla_ter_l_destroyer_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_ter_l_destroyer_01_a_mk2_macro" />
+	<entry name="ship_pla_ter_l_flagship_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_l\macros\ship_pla_ter_l_flagship_01_a_mk2_macro" />
+	<entry name="ship_pla_ter_m_corvette_02_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_m\macros\ship_pla_ter_m_corvette_02_a_mk2_macro" />
 	<entry name="ship_pla_ter_xl_carrier_01_a_mk2_macro" value="extensions\PlayerShipyard\assets\units\size_xl\macros\ship_pla_ter_xl_carrier_01_a_mk2_macro" />
 	<!--GENERATED:010:index END-->
 	

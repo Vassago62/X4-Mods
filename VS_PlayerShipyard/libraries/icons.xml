@@ -258,6 +258,8 @@
 	<icon name="ship_ship_pla_tel_xl_carrier_01_a_mk2_macro" texture="assets\textures\ui\ships\ship_tel_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
 	<icon name="ship_ship_pla_tel_xl_carrier_01_b_mk2_macro" texture="assets\textures\ui\ships\ship_tel_xl_carrier_01_b_macro.tga" height="256" width="256"></icon>
 	<icon name="ship_ship_pla_ter_l_destroyer_01_a_mk2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\ships\ship_ter_l_destroyer_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_ter_l_flagship_01_a_mk2_macro" texture="extensions\ego_dlc_timelines\assets\textures\ui\ships\ship_ter_l_flagship_01_a_macro.tga" height="256" width="256"></icon>
+	<icon name="ship_ship_pla_ter_m_corvette_02_a_mk2_macro" texture="extensions\ego_dlc_timelines\assets\textures\ui\ships\ship_ter_m_corvette_02_a_macro.tga" height="256" width="256"></icon>
 	<icon name="ship_ship_pla_ter_xl_carrier_01_a_mk2_macro" texture="extensions\ego_dlc_terran\assets\textures\ui\ships\ship_ter_xl_carrier_01_a_macro.tga" height="256" width="256"></icon>
 	<!--GENERATED:010:icons END-->
 

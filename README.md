@@ -25,8 +25,8 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 5) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 27 L and XL combat ships, unlocked by Nanite Production II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron` | `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 2) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran and Boron DLCs, and some Ventures wares. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron` | `ego_dlc_ventures`, `vs_1000000` |
+| Player Shipyard (version 6) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `vs_1000000`, `vs_1000004` |
+| DLC Patches (version 3) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and some Ventures wares. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -78,8 +78,8 @@ research also gates the Mk4 to Mk6 custom engines and shields.
 
 | Project | Needs first | Unlocks |
 |---|---|---|
-| Nanite Production I | Production Module research (vanilla) | Mk2 production modules (2 times the speed). Raw production modules. Mk4 engines and shields, and the L Mk2 engine. |
-| Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. Mk2 versions of the L combat ships whose blueprint you own. |
+| Nanite Production I | Production Module research (vanilla) | Mk2 production modules (2 times the speed). Raw production modules. Mk4 engines and shields, and the L Mk2 engine. Mk2 version of the Odachi, a medium combat ship, whose blueprint you own. |
+| Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. Mk2 versions of the L combat ships whose blueprint you own, including the Sapporo. |
 | Nanite Production III | Nanite Production II | Mk4 production modules (8 times the speed). Mk6 shields. Mk2 versions of the XL combat ships whose blueprint you own. |
 
 - Each project is done at the research module of your player headquarters,
@@ -165,11 +165,16 @@ build method for the module.
 
 ### Mk2 ships
 
-Player Shipyard adds Mk2 versions of 27 combat ships: 15 L ships and 12 XL
-ships. They come from the base game and the Boron, Split, Terran and Pirate
-DLCs. Each Mk2 ship has the name of its ship with "Mk2" added, for example
-"Behemoth Vanguard Mk2". Small and medium ships, traders and miners have no
-Mk2 version in this release.
+Player Shipyard adds Mk2 versions of 29 combat ships: 16 L ships, 12 XL ships
+and 1 M ship, the Odachi. They come from the base game and the Boron, Split,
+Terran, Pirate and Timelines DLCs. Each Mk2 ship has the name of its ship with
+"Mk2" added, for example "Behemoth Vanguard Mk2". Small ships, traders and
+miners have no Mk2 version in this release. The Odachi is the only medium ship
+that has one.
+
+Two of the 29 ships, the Sapporo and the Odachi, come from the Timelines DLC.
+The base game gives them no owner, so the Mk2 script adds them to every scope
+setting by name. DLC Patches makes them buildable.
 
 - Hull, top speed, boost, travel and reverse speed, acceleration, strafing and
   turning are estimated at about 15% better than the standard ship. The
@@ -184,8 +189,8 @@ Mk2 version in this release.
 How you get the blueprint:
 
 - You get a Mk2 blueprint when you own the blueprint of the standard ship and
-  have researched Nanite Production II (for L ships) or Nanite Production III
-  (for XL ships).
+  have researched Nanite Production I (for the Odachi), Nanite Production II
+  (for L ships) or Nanite Production III (for XL ships).
 - If you get the standard blueprint after the research, the Mk2 blueprint is
   granted at once.
 - The grant also runs when you load a game. Saves made before this version get
@@ -525,9 +530,9 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 2. It changes parts of the Split, Pirate, Terran and
-Boron DLCs, so those DLCs must be installed. Its Ventures part also needs the
-Ventures extension.
+DLC Patches is version 3. It changes parts of the Split, Pirate, Terran, Boron
+and Timelines DLCs, so those DLCs must be installed. Its Ventures part also
+needs the Ventures extension.
 
 ### What it changes
 
@@ -553,13 +558,56 @@ Ventures extension.
     weapon models cannot be used on it. Custom yacht weapons are planned for a
     later task.
 
+### Timelines ships
+
+Eight ships of the Timelines DLC can be built by the player, with no build
+limit. Each ship has the owner faction in this table.
+
+| Ship | Owner faction |
+|---|---|
+| Sapporo | Terran |
+| Odachi | Terran |
+| Cutlass | Terran |
+| Xperimental Shuttle | Terran |
+| Dart | Terran |
+| Elite Sport | Argon |
+| Theseus Sport | Paranid |
+| Kestrel Sport | Teladi |
+
+- The ships lose the game's build limit. They also lose the exclusion from
+  custom game starts, so they can appear there. Not yet tested in game.
+- The Sapporo's slots are not changed. The four racers (Dart, Elite Sport,
+  Theseus Sport and Kestrel Sport) take only racer engines and racer shields in
+  their engine and shield slots.
+- The owner is set on these eight ships only. No equipment changes owner.
+- Expected, but not yet confirmed in game:
+  - A faction's representative lists the blueprints of that faction's ships.
+  - The wharfs and shipyards of that faction probably offer those ships.
+  - Diplomacy with that faction can give one of those ships as a blueprint
+    reward.
+  - As far as the game files show, NPC factions do not fly these ships.
+
 ### Blueprints
 
 - DLC Patches grants the blueprint for the Pirate battleship gatling turret.
+- It also grants 38 Timelines blueprints: the eight ships above and their 30
+  pieces of equipment, such as engines, shields, weapons, turrets and missiles.
 - The grant runs on a new game and on every load of a save. Saves made before
   this version should get the grant on their next load. Not yet tested in game.
 - A blueprint is granted only when the player does not already have it. So it is
   never granted twice.
+- The Timelines grant does not wait for the Timelines story. It does not need
+  the scenario ratings, the claiming of abandoned ships, the research or the
+  epilogue.
+
+### Profile flag
+
+Owning the Xperimental Shuttle blueprint, which this mod grants, makes the
+game's own Timelines script mark the Timelines epilogue as completed in your
+player profile. This is permanent. It is stored outside the save, applies to
+all your saves and new games, unlocks the "epilogue completed" option in custom
+game starts, and is not undone by removing the mod. Inferred from the game
+scripts; not yet tested in game.
 
 ### Ventures
 
@@ -622,8 +670,8 @@ game folder.
    listed and enabled. Start a new game. Saves from the old merged mod do not
    work with these mods.
 
-Player Shipyard needs the Terran, Split, Pirate and Boron DLCs. Boron is new in
-version 4 of Player Shipyard.
+Player Shipyard needs the Terran, Split, Pirate, Boron and Timelines DLCs. Boron
+is new in version 4 of Player Shipyard. Timelines is new in version 6.
 
 ### Player Shipyard production modules
 
@@ -672,7 +720,7 @@ What the script writes:
 
 ### Player Shipyard Mk2 ships
 
-The 28 Mk2 and build module macro files are not in this repository. A second
+The 30 Mk2 ship and build module macro files are not in this repository. A second
 script writes them from your own copy of the game. It is separate from the
 production module script. You can run either one alone, or both.
 
@@ -706,12 +754,15 @@ What the script writes:
   the lines between the marker pairs change.
 - The Mk2 names, on text page 414163 of `VS_PlayerShipyard\t\0001.xml`, if that
   local file exists.
-- 27 ship macro files: 15 in `VS_PlayerShipyard\assets\units\size_l\macros` and
-  12 in `VS_PlayerShipyard\assets\units\size_xl\macros`. They have a higher hull
+- 29 ship macro files: 16 in `VS_PlayerShipyard\assets\units\size_l\macros`, 1 in
+  `VS_PlayerShipyard\assets\units\size_m\macros` and 12 in
+  `VS_PlayerShipyard\assets\units\size_xl\macros`. They have a higher hull
   value and lower mass, inertia and drag values than the standard ships.
 - The XL ship build module macro, in
   `VS_PlayerShipyard\assets\structures\buildmodule\macros`.
-- It deletes files in the two `macros` folders above whose names have the shape
+- It deletes files in the ship size `macros` folders under
+  `VS_PlayerShipyard\assets\units`, and in the build module folder above, whose
+  names have the shape
   `ship_pla_<race>_<size>_..._mk2_macro.xml` or
   `storage_pla_<race>_<size>_..._mk2_macro.xml`, if the run did not write them.
   Do not keep your own files with these names in those folders. The mod's own
@@ -719,9 +770,10 @@ What the script writes:
 - A run may create `VS_PlayerShipyard\tools\__pycache__`. Git ignores that
   folder.
 
-The script covers 217 candidate ships. Only the 27 combat ships are released.
-The `SCOPE` setting at the top of the script selects the others. Changing it
-writes more files. Not tested in game.
+The script covers 217 candidate ships. The 29 ships above are released: the 27
+combat ships and the two Timelines ships. The two Timelines ships are added in
+every `SCOPE` setting. The `SCOPE` setting at the top of the script selects the
+others. Changing it writes more files. Not tested in game.
 
 ## What is not in this repository
 
@@ -736,7 +788,7 @@ incomplete.
 - `VS_PlayerShipyard/assets/`: the textures and the macro files. No component
   files remain there. The ships reference Egosoft's Terran DLC ship definitions
   and models by name. No Egosoft model or ship definition file is in this
-  repository or in the mod. The 227 production module macros and the 28 Mk2
+  repository or in the mod. The 227 production module macros and the 30 Mk2
   ship and build module macros are copies of Egosoft's macros with changes. The
   scripts in "Install and build" write them from your own copy of the game.
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml`. It patches a
@@ -904,6 +956,24 @@ that are not in the clone, so a build from a clone may report missing files.
   back. Standard medium turrets and weapons do not fit the yacht. Custom yacht
   weapons are planned for a later task.
 - DLC Patches: the cargo on Player Shipyard Mk2 ships is not yet tested in game.
+- Timelines ships: nothing in this change is tested in game. Check the load, the
+  blueprints, the builds, the flight and the custom game starts.
+- Timelines is now a required dependency of DLC Patches and Player Shipyard.
+  Without it, the game should refuse both mods. Not yet tested.
+- The racers and the Sapporo may be listed at NPC yards but not be orderable
+  there. The racers' engines and shields and the Sapporo's main weapon and
+  missiles have no faction owner. Whether to change this is decided after the
+  playtest.
+- On the first load the game shows its blueprint notification. It lists at most
+  12 entries, so not all 38 new blueprints may be named. Not yet confirmed in
+  game.
+- The Mk2 Sapporo and Odachi have the standard and the Player build recipes. They
+  do not have the Terran build recipe that the Timelines DLC gives the Sapporo
+  and the Odachi.
+- One missile slot of the Xperimental Shuttle has no item among the granted
+  blueprints that fits it. The slot is not mandatory.
+- The profile flag from the Xperimental Shuttle blueprint is inferred from the
+  game scripts. See "Profile flag". Not yet tested in game.
 - Mk2 ships are not yet tested in game. Check that the blueprints appear at
   the right research, that both build methods work, and that the stats rise by
   about 15%.
@@ -977,6 +1047,26 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-22: Timelines ships in DLC Patches, two Mk2 ships in Player Shipyard
+
+- DLC Patches is now version 3. Player Shipyard is now version 6. Both need the
+  Timelines DLC. Without it, the game should refuse both mods. Not yet tested.
+- New: eight Timelines ships can be built by the player, with no build limit.
+  They are the Sapporo, Odachi, Cutlass, Xperimental Shuttle, Dart, Elite Sport,
+  Theseus Sport and Kestrel Sport. They can appear in custom game starts.
+- New: 38 blueprints for these ships and their own equipment are granted on a
+  new game and on every load. A blueprint is never granted twice.
+- New: the eight ships have owner factions. Five are Terran. Elite Sport is
+  Argon, Theseus Sport is Paranid and Kestrel Sport is Teladi. No equipment
+  changes owner.
+- New: the Xperimental Shuttle blueprint sets a flag in your player profile.
+  The flag is permanent and is not undone by removing the mod. See "DLC
+  Patches".
+- New: Mk2 versions of the Sapporo (L, unlocked by Nanite Production II) and the
+  Odachi (M, unlocked by Nanite Production I). Player Shipyard now has 29 Mk2
+  ships: 16 L, 12 XL and 1 M.
+- Not yet tested in game. See "Known limitations".
 
 ### 2026-11-22: DLC Patches fixes after the 9.00 review
 

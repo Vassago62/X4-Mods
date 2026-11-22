@@ -5,6 +5,23 @@
 	<replace sel="//ware[@id='ship_gen_m_yacht_01_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_spl_xl_carrier_01_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_bor_m_corvette_02_a']/@tags">ship</replace>
+	<!-- TIMELINES -->
+	<replace sel="//ware[@id='ship_arg_s_racer_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_gen_s_racer_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_par_s_racer_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_tel_s_racer_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_ter_l_flagship_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_ter_m_corvette_02_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_ter_s_fighter_04_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_ter_s_xperimental_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_arg_s_racer_01_a']/owner[@faction='ownerless']/@faction">argon</replace>
+	<replace sel="//ware[@id='ship_gen_s_racer_01_a']/owner[@faction='ownerless']/@faction">terran</replace>
+	<replace sel="//ware[@id='ship_par_s_racer_01_a']/owner[@faction='ownerless']/@faction">paranid</replace>
+	<replace sel="//ware[@id='ship_tel_s_racer_01_a']/owner[@faction='ownerless']/@faction">teladi</replace>
+	<replace sel="//ware[@id='ship_ter_l_flagship_01_a']/owner[@faction='ownerless']/@faction">terran</replace>
+	<replace sel="//ware[@id='ship_ter_m_corvette_02_a']/owner[@faction='ownerless']/@faction">terran</replace>
+	<replace sel="//ware[@id='ship_ter_s_fighter_04_a']/owner[@faction='ownerless']/@faction">terran</replace>
+	<replace sel="//ware[@id='ship_ter_s_xperimental_01_a']/owner[@faction='ownerless']/@faction">terran</replace>
 	<!-- VENTURE EXTENSION STUFF -->
 	<replace sel="//ware[@id='ship_ven_s_fighter_01_a']/@tags">ship</replace>
 

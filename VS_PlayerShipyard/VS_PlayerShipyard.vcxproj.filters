@@ -317,6 +317,8 @@
     <Xml Include="assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_a_mk2_macro.xml" />
     <Xml Include="assets\units\size_xl\macros\ship_pla_tel_xl_carrier_01_b_mk2_macro.xml" />
     <Xml Include="assets\units\size_l\macros\ship_pla_ter_l_destroyer_01_a_mk2_macro.xml" />
+    <Xml Include="assets\units\size_l\macros\ship_pla_ter_l_flagship_01_a_mk2_macro.xml" />
+    <Xml Include="assets\units\size_m\macros\ship_pla_ter_m_corvette_02_a_mk2_macro.xml" />
     <Xml Include="assets\units\size_xl\macros\ship_pla_ter_xl_carrier_01_a_mk2_macro.xml" />
     <!--GENERATED:010:macros END-->
     <Xml Include="md\playershipyard_nanite.xml" />

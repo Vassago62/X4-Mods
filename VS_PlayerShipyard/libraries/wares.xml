@@ -11898,6 +11898,46 @@
 			<owner faction="player" />
 		</ware>
 
+		<ware id="ship_pla_ter_l_flagship_01_a_mk2" name="{414163,2001}" description="{20101,62711}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="8518965" average="10648707" max="12778448" />
+			<production time="187" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="2128" />
+					<ware ware="hullparts" amount="5693" />
+				</primary>
+			</production>
+			<production time="187" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="11348" />
+					<ware ware="methane" amount="2969" />
+					<ware ware="ore" amount="17005" />
+				</primary>
+			</production>
+			<component ref="ship_pla_ter_l_flagship_01_a_mk2_macro" amount="1" />
+			<restriction licence="capitalship" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="ship_pla_ter_m_corvette_02_a_mk2" name="{414163,2002}" description="{20101,64811}" transport="ship" volume="1" tags="ship nocustomgamestart">
+			<price min="2856824" average="3174248" max="3491673" />
+			<production time="15" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="2509" />
+					<ware ware="hullparts" amount="3650" />
+				</primary>
+			</production>
+			<production time="15" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="8592" />
+					<ware ware="methane" amount="1904" />
+					<ware ware="ore" amount="10903" />
+				</primary>
+			</production>
+			<component ref="ship_pla_ter_m_corvette_02_a_mk2_macro" amount="1" />
+			<restriction licence="militaryship" />
+			<owner faction="player" />
+		</ware>
+
 		<ware id="ship_pla_ter_xl_carrier_01_a_mk2" name="{414163,1214}" description="{20101,60111}" transport="ship" volume="1" tags="ship nocustomgamestart">
 			<price min="29547282" average="32830313" max="36113345" />
 			<production time="479" amount="1" method="default" name="{20206,901}">

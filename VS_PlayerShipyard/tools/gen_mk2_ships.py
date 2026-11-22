@@ -2,8 +2,8 @@
 """Generates the Mk2 ships and the XL build module of VS_PlayerShipyard.
 
 For every ship of the installed game that the player can buy a blueprint of
-(see candidates() for the exact filter) and that lies in SCOPE, this script
-writes a Mk2 copy:
+(see candidates() for the exact filter) and that lies in SCOPE, and for every
+ship in EXTRA_SHIPS, this script writes a Mk2 copy:
 
   * a ship ware with the price and the build materials scaled up and a
     raw-resource build recipe (build method "player"); with PRODUCTION_RESEARCH
@@ -108,8 +108,17 @@ EXCLUDED_TAGS = ("noplayerbuild", "noplayerblueprint", "noblueprint", "limited",
 EXCLUDED_RACES = ("xenon", "khaak")
 NO_OWNER = "ownerless"
 
-# Expected shape of the game data (X4 9.00 with the Boron, Split, Terran and
-# Pirate extensions). The script stops when the game differs.
+# Ships that get a Mk2 copy in every SCOPE although their only owner in the
+# game is "ownerless": ships of the Timelines extension, which VS_DLCPatches
+# makes buildable. They are no candidates: their name texts are numbered from
+# EXTRA_TEXT_ID + 1 in the order given here, so the text ids of the candidates
+# stay as they are.
+EXTRA_SHIPS = ("ship_ter_l_flagship_01_a", "ship_ter_m_corvette_02_a")
+EXTRA_TEXT_ID = 2000
+
+# Expected shape of the game data (X4 9.00 with the Boron, Split, Terran,
+# Pirate and Timelines extensions; Timelines adds no candidate). The script
+# stops when the game differs.
 EXPECTED_CANDIDATES = {"ship_s": 65, "ship_m": 58, "ship_l": 62, "ship_xl": 32}
 EXPECTED_IN_SCOPE = {"capital_combat": 27, "all": 217}
 
@@ -215,7 +224,7 @@ def one(parent, path, where):
 
 
 def candidates(game, index, required):
-    """(number of ship wares, [Ship]) of the game; the ships sorted by ware id.
+    """(number of ship wares, [Ship], [extra Ship]) of the game, sorted by ware id.
 
     A candidate passes these tests, in this order:
       1. transport "ship" and the tag "ship";
@@ -225,16 +234,26 @@ def candidates(game, index, required):
       5. an owner other than "ownerless";
       6. declared by the base game or by an extension this mod requires;
       7. a "default" production.
+
+    The extra ships are those of EXTRA_SHIPS (ships of the Timelines extension).
+    Each must pass every test but the 5th, which it must fail.
     """
     total = 0
     ships = []
+    extras = []
+    for ware_id in EXTRA_SHIPS:
+        need(ware_id in game.wares, "%s of EXTRA_SHIPS is no ware of the game" % ware_id)
     for ware_id in sorted(game.wares):
         ware = game.wares[ware_id]
+        extra = ware_id in EXTRA_SHIPS
         if ware.get("transport") != "ship":
+            need(not extra, "%s of EXTRA_SHIPS fails test 1: its transport is not \"ship\""
+                 % ware_id)
             continue
         total += 1
         tags = (ware.get("tags") or "").split()
         if "ship" not in tags:
+            need(not extra, "%s of EXTRA_SHIPS fails test 1: it has no tag \"ship\"" % ware_id)
             continue
         ship = Ship()
         ship.ware_id = ware_id
@@ -243,27 +262,46 @@ def candidates(game, index, required):
         ship.dlc, ship.data, ship.root, ship.folder = index.read(ship.macro)
         ship.cls = ship.root.get("class")
         if ship.cls not in TIER:
+            need(not extra, "%s of EXTRA_SHIPS fails test 2: its macro class is %s"
+                 % (ware_id, ship.cls))
             continue
         if any(tag in EXCLUDED_TAGS for tag in tags):
+            need(not extra, "%s of EXTRA_SHIPS fails test 3: it has the tag %s"
+                 % (ware_id, ", ".join(tag for tag in tags if tag in EXCLUDED_TAGS)))
             continue
         identification = one(ship.root, "./properties/identification", ship.macro)
         if identification.get("makerrace") in EXCLUDED_RACES:
+            need(not extra, "%s of EXTRA_SHIPS fails test 4: its maker race is %s"
+                 % (ware_id, identification.get("makerrace")))
             continue
         if all(owner.get("faction") == NO_OWNER for owner in ware.findall("owner")):
-            continue
+            if not extra:
+                continue
+        else:
+            need(not extra, "%s has an owner in the game; take it out of EXTRA_SHIPS" % ware_id)
         if game.sources[ware_id] and game.sources[ware_id] not in required:
+            need(not extra, "%s of EXTRA_SHIPS comes from the extension %s, which must be"
+                 " a required dependency in content.xml" % (ware_id, game.sources[ware_id]))
             continue
         ship.default = game.productions(ware_id).get("default")
         if ship.default is None:
+            need(not extra, "%s of EXTRA_SHIPS fails test 7: it has no \"default\" production"
+                 % ware_id)
             continue
-        ships.append(ship)
+        (extras if extra else ships).append(ship)
 
     found = {cls: sum(1 for ship in ships if ship.cls == cls) for cls in TIER}
     need(found == EXPECTED_CANDIDATES,
          "expected the candidates %s, found %s" % (EXPECTED_CANDIDATES, found))
     for ordinal, ship in enumerate(ships, 1):
         ship.text_id = 1000 + ordinal
-    return total, ships
+    need([ship.ware_id for ship in extras] == sorted(EXTRA_SHIPS),
+         "expected the extra ships %s, found %s"
+         % (sorted(EXTRA_SHIPS), [ship.ware_id for ship in extras]))
+    need(1000 + len(ships) <= EXTRA_TEXT_ID, "the text ids of the candidates reach EXTRA_TEXT_ID")
+    for ship in extras:
+        ship.text_id = EXTRA_TEXT_ID + 1 + EXTRA_SHIPS.index(ship.ware_id)
+    return total, ships, extras
 
 
 def in_scope(ship):
@@ -274,8 +312,8 @@ def in_scope(ship):
 
 
 def build_model(game, index, required):
-    total, ships = candidates(game, index, required)
-    for ship in ships:
+    total, ships, extras = candidates(game, index, required)
+    for ship in ships + extras:
         ship.purpose = one(ship.root, "./properties/purpose", ship.macro).get("primary")
         need(ship.purpose, "%s: no primary purpose" % ship.macro)
     by_class = {cls: sum(1 for ship in ships if ship.cls == cls) for cls in TIER}
@@ -283,6 +321,8 @@ def build_model(game, index, required):
     need(len(ships) == EXPECTED_IN_SCOPE[SCOPE],
          "expected %d ships in scope '%s', found %d"
          % (EXPECTED_IN_SCOPE[SCOPE], SCOPE, len(ships)))
+    # The extra ships join in any scope.
+    ships = sorted(ships + extras, key=lambda ship: ship.ware_id)
 
     for ship in ships:
         where = ship.ware_id
@@ -355,7 +395,7 @@ def build_model(game, index, required):
         need(ship.new_ware not in game.wares, "ware %s exists in the game" % ship.new_ware)
         need(ship.new_macro not in index and ship.new_storage not in index,
              "a macro of %s exists in the game" % ship.new_ware)
-    return total, by_class, ships
+    return total, by_class, len(extras), ships
 
 
 class XlModule:
@@ -615,7 +655,7 @@ def generate(game_folder, mod):
     game = Game(game_folder)
     index = MacroIndex(game)
     required = dependencies(mod)
-    total, by_class, ships = build_model(game, index, required)
+    total, by_class, extras, ships = build_model(game, index, required)
     xl = XlModule(game, index, required)
     vectors = RawVectors(game)
 
@@ -670,6 +710,7 @@ def generate(game_folder, mod):
         ("  by class", ", ".join("%s %d" % (cls[len("ship_"):].upper(), count)
                                  for cls, count in by_class.items())),
         ("Scope", SCOPE),
+        ("Extra ships", extras),
         ("Mk2 ship wares", len(ships)),
         ("  by class", ", ".join("%s %d" % (cls[len("ship_"):].upper(),
                                             sum(1 for ship in ships if ship.cls == cls))
