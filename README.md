@@ -25,9 +25,9 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 8) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 5) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
-| Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
+| Player Shipyard (version 9) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| DLC Patches (version 6) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
+| Cheats (version 2) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
 
@@ -545,7 +545,7 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 5. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 6. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
 
 The Ventures extension is optional. The game loads it only when its online
@@ -568,8 +568,8 @@ through this mod, without Ventures loaded, is not yet tested.
 ### What it changes
 
 - Cargo: 56 DLC ship hulls take liquid and solid cargo, as well as containers.
-  The yacht also takes condensate. 27 of these 56 are new in this version. Their
-  patch files were in the repository, but the build did not install them.
+  The yacht also takes condensate. 27 of these 56 were added in version 2 of
+  this mod.
 - Player Shipyard Mk2 ships that use the same cargo modules as a patched hull
   also take liquid and solid cargo.
 - Erlking (the Pirate XL battleship):
@@ -693,11 +693,13 @@ game folder.
 2. Set a user environment variable named `X4_GAME_DIR`. Its value is the path
    to your game folder, `<your X4 Foundations folder>`. This is the folder that
    contains the `extensions` folder. Restart Visual Studio after you set it.
-3. Move any old `extensions\SatelliteGrid` folder and any old
-   `extensions\PlayerShipyard` folder out of the `extensions` folder. Move
-   them, do not rename them in place. The game loads every folder inside
-   `extensions`. The build does not remove old files, so do this before
-   step 6.
+3. Move any old `extensions\SatelliteGrid` folder, any old
+   `extensions\PlayerShipyard` folder and any old `extensions\DLCPatches`
+   folder out of the `extensions` folder. Move them, do not rename them in
+   place. The game loads every folder inside `extensions`. The build does
+   not remove old files, so do this before step 6. The old `DLCPatches`
+   folder must go before you build this version. If it stays, its old ship
+   list and its two Split hull patches keep loading.
 4. Open `VS_X4Mods.sln` in the repository folder.
 5. Set the configuration to `Release` and the platform to `x64`. The `Win32`
    configurations do not copy any files.
@@ -900,9 +902,14 @@ that are not in the clone, so a build from a clone may report missing files.
   confirmed.
 - Loot and Salvage version 3 has not been playtested yet.
 - Some selectors do not match in 9.00. The game logs errors for
-  `order.assist.xml` and for two selectors in `libraries/equipmentmods.xml`.
-- Some item names show a text reference, `{414157,901}`, because that text
-  does not exist.
+  `order.assist.xml`.
+- DLC Patches version 6 removes the Split XL battleship, named Python in game,
+  and its main battery weapon. In a save in which the Split or Court factions
+  built a Python, the game may log errors for the missing main battery. Those
+  ships may lose that weapon. The hull is Egosoft's and should still load. Not
+  yet tested in game.
+- Nothing in the 2026-11-23 playtest fixes is tested in game. See the
+  changelog.
 - Several patches are whole-block copies from 2022. Some do not match 9.00 and
   may need rewriting.
 - Satellite Grid restock: if the ship's storage is full of other deployables,
@@ -1103,6 +1110,33 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-23: playtest fixes
+
+- DLC Patches is now version 6. Player Shipyard is now version 9. Cheats is now
+  version 2.
+- DLC Patches: removed the unfinished Split XL battleship, named Python in game,
+  and its main battery weapon. Its ship entries, text page, icon and model
+  patches went with it. Its cargo patch stays, so the 56 DLC ship hulls with
+  liquid and solid cargo are unchanged. The Split bomber and the Pirate gatling
+  turret are unchanged.
+- Fixes: the XEN L Graviton Turret in Player Shipyard was broken. Its macro
+  pointed at a turret component that did not exist, which filled the log with
+  errors. It now uses Egosoft's Xenon L turret model and bullet, like the M
+  turrets. Damage per shot is the Xenon value, 2640. The broken copy had 3229.
+  Turn speed, reload and hull values are still the mod's own. The macro file is
+  not in this repository, so this fix is not in it either.
+- Fixes: 22 station module build recipes showed a blank production method name.
+  They now show "Player".
+- Fixes, Cheats: the Mk1 travel start thrust engine
+  (`mod_engine_travelstartthrust_01_mk1`) now sets boost acceleration to 1.2,
+  the game's best value. The Mk1 travel release time engine
+  (`mod_engine_travelreleasetime_01_mk1`) now sets strafe acceleration to 1.3,
+  the game's best value. It used to carry 0.8, which would now be a penalty.
+  Two bonus entries that the game no longer uses were removed.
+- Fixes, Cheats: the beacons that the cheat script places at anomalies and data
+  vaults now name their sector.
+- None of this is tested in game.
 
 ### 2026-11-23: Player Shipyard research tree fix
 

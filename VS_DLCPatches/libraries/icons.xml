@@ -2,5 +2,4 @@
 <!DOCTYPE icons SYSTEM "../../../libraries/icons.dtd" >
 <icons>
 	<icon name="upgrade_turret_pir_m_battleship_01_gatling_01_mk1_macro" texture="extensions\DLCPatches\assets\fx\gui\textures\upgrades\turret_pir_m_battleship_01_gatling_01_mk1_macro.tga" height="256" width="256"></icon>
-	<icon name="upgrade_weapon_spl_xl_battleship_01_mk1_macro" texture="extensions\DLCPatches\assets\fx\gui\textures\upgrades\weapon_spl_xl_battleship_01_mk1_macro.tga" height="256" width="256"></icon>
 </icons>

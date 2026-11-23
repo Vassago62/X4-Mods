@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<language>
-	<page id="414159" title="Wares" descr="Names and descriptions of wares" voice="no">
-		<t id="3031">SPL XL Main Battery</t>
-		<t id="3032">{20006,102}(No information available)</t>
-		<t id="3034">(SPL XL Main Battery){20202,303} {20105,3031}</t>
-	</page>
-</language>

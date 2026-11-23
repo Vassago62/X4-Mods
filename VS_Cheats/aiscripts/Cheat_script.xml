@@ -150,8 +150,8 @@
 			<do_if value="$find_anomalies">
 				<find_object name="$anomalies" space="player.galaxy" multiple="true" macro="macro.wormhole_v1_macro"/>
 				<do_for_each name="$anom"  in="$anomalies">
-					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player">
-						<safepos exact="$anom.position"/>
+					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player" sector="$anom.sector">
+						<safepos object="$anom"/>
 					</create_object>
 					<set_object_name object="$beacon" name="'za.\033#FF560763#SG - %1 - \033X'.[$anom.sector.knownname]"/>
 				</do_for_each>
@@ -160,8 +160,8 @@
 			<do_if value ="$find_datavaults">
 				<find_object name="$datavaults" space="player.galaxy" multiple="true" datavault="true"/>
 				<do_for_each name="$dv"  in="$datavaults">
-					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player">
-						<safepos exact="$dv.position"/>
+					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player" sector="$dv.sector">
+						<safepos object="$dv"/>
 					</create_object>
 					<set_object_name object="$beacon" name="'zd.\033#FF560763#SG - %1 - \033X'.[$dv.sector.knownname]"/>
 				</do_for_each>

@@ -108,20 +108,6 @@
 	<add sel="/wares">
 		<!--Ships-->
 
-		<ware id="ship_spl_xl_battleship_01_a" name="{20101,40201}" description="{20101,40211}" transport="ship" volume="1" tags="ship">
-			<price min="27714314" average="32605075" max="37495836" />
-			<production time="1007" amount="1" method="default" name="{20206,101}">
-				<primary>
-					<ware ware="energycells" amount="5565" />
-					<ware ware="hullparts" amount="30775" />
-				</primary>
-			</production>
-			<component ref="ship_spl_xl_battleship_01_a_macro" amount="1" />
-			<restriction licence="capitalship" />
-			<owner faction="court" />
-			<owner faction="split" />
-		</ware>
-
 		<ware id="ship_spl_m_bomber_01_a" name="{20101,41501}" description="{20101,41511}" transport="ship" volume="1" tags="ship">
 			<price min="40000" average="53431" max="66000" />
 			<production time="1007" amount="1" method="default" name="{20206,101}">
@@ -138,22 +124,6 @@
 		</ware>
 
 		<!--Weapons-->
-
-		<ware id="weapon_spl_xl_battleship_01_mk1" name="{414159,3031}" description="{414159,3032}" group="weapons" transport="equipment" volume="1" tags="equipment weapon">
-			<price min="3888918" average="4365465" max="4842011" />
-			<production time="10" amount="1" method="default" name="{20206,101}">
-				<primary>
-					<ware ware="advancedelectronics" amount="400" />
-					<ware ware="energycells" amount="150" />
-					<ware ware="weaponcomponents" amount="610" />
-				</primary>
-			</production>
-			<component ref="weapon_spl_xl_battleship_01_mk1_macro" amount="1" />
-			<restriction licence="capitalequipment" />
-			<use threshold="0" />
-			<owner faction="court" />
-			<owner faction="split" />
-		</ware>
 
 		<ware id="turret_pir_m_battleship_01_gatling_01_mk1" name="{20105,9054}" description="{20105,9052}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
 			<price min="11451" average="13471" max="15492" />

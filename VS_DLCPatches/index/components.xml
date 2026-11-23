@@ -1,8 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <index>
-	<entry name="bullet_spl_xl_laser_01_mk1" value="extensions\DLCPatches\assets\fx\weaponfx\bullet_spl_xl_laser_01_mk1" />
-	
-	<entry name="weapon_spl_xl_battleship_01_mk1" value="extensions\DLCPatches\assets\props\WeaponSystems\capital\weapon_spl_xl_battleship_01_mk1" />
 	<!--<entry name="turret_gen_m_yacht_02_mk1" value="extensions\DLCPatches\assets\props\WeaponSystems\standard\turret_gen_m_yacht_02_mk1" />-->
 	<entry name="turret_pir_m_battleship_01_gatling_01_mk1" value="extensions\DLCPatches\assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1" />
 </index>

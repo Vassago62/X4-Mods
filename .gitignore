@@ -56,8 +56,6 @@ __pycache__/
 !/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_m/ship_gen_m_yacht_01.xml
 !/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_m/macros/ship_gen_m_yacht_01_a_macro.xml
 !/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_xl/ship_pir_xl_battleship_01.xml
-!/VS_DLCPatches/extensions/ego_dlc_split/assets/units/size_xl/ship_spl_xl_battleship_01.xml
-!/VS_DLCPatches/extensions/ego_dlc_split/assets/units/size_xl/macros/ship_spl_xl_battleship_01_a_macro.xml
 # Not a diff and authorship unconfirmed: stays unpublished.
 /VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/capital/weapon_pir_xl_battleship_01_mk1.xml
 *.xmf

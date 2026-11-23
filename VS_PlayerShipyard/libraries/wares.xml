@@ -2829,7 +2829,7 @@
 
 	<!--<replace sel="//ware[@id='module_gen_build_m_01']/@tags">module</replace>-->
 	<add sel="//ware[@id='module_gen_build_m_01']">
-		<production time="539" amount="1" method="player" name="{414157,901}">
+		<production time="539" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="claytronics" amount="1376" />
 				<ware ware="energycells" amount="2750" />
@@ -2843,7 +2843,7 @@
 
 	<!--<replace sel="//ware[@id='module_gen_build_s_01']/@tags">module</replace>-->
 	<add sel="//ware[@id='module_gen_build_s_01']">
-		<production time="539" amount="1" method="player" name="{414157,901}">
+		<production time="539" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="claytronics" amount="1376" />
 				<ware ware="energycells" amount="2750" />
@@ -2856,7 +2856,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_gen_build_l_01']">
-		<production time="731" amount="1" method="player" name="{414157,901}">
+		<production time="731" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="claytronics" amount="1866" />
 				<ware ware="energycells" amount="3731" />
@@ -2869,7 +2869,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_gen_build_xl_01']">
-		<production time="954" amount="1" method="player" name="{414157,901}">
+		<production time="954" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="claytronics" amount="2434" />
 				<ware ware="energycells" amount="4866" />
@@ -2898,7 +2898,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_dock_m_01_hightech']">
-		<production time="350" amount="1" method="player" name="{414157,901}">
+		<production time="350" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="11" />
 					<ware ware="energycells" amount="81" />
@@ -2911,7 +2911,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_conn_base_01']">
-		<production time="41" amount="1" method="player" name="{414157,901}">
+		<production time="41" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="3" />
 				<ware ware="energycells" amount="19" />
@@ -2924,7 +2924,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_conn_base_02']">
-		<production time="58" amount="1" method="player" name="{414157,901}">
+		<production time="58" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="4" />
 				<ware ware="energycells" amount="27" />
@@ -2937,7 +2937,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_conn_base_03']">
-		<production time="81" amount="1" method="player" name="{414157,901}">
+		<production time="81" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="5" />
 				<ware ware="energycells" amount="38" />
@@ -2950,7 +2950,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_conn_cross_01']">
-		<production time="81" amount="1" method="player" name="{414157,901}">
+		<production time="81" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="5" />
 				<ware ware="energycells" amount="38" />
@@ -2963,7 +2963,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_conn_vertical_01']">
-		<production time="41" amount="1" method="player" name="{414157,901}">
+		<production time="41" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="3" />
 				<ware ware="energycells" amount="19" />
@@ -2976,7 +2976,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_conn_vertical_02']">
-		<production time="60" amount="1" method="player" name="{414157,901}">
+		<production time="60" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="4" />
 				<ware ware="energycells" amount="27" />
@@ -2989,7 +2989,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_def_disc_01']">
-		<production time="900" amount="1" method="player" name="{414157,901}">
+		<production time="900" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="57" />
 					<ware ware="energycells" amount="419" />
@@ -3002,7 +3002,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_def_tube_01']">
-		<production time="640" amount="1" method="player" name="{414157,901}">
+		<production time="640" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="40" />
 					<ware ware="energycells" amount="296" />
@@ -3015,7 +3015,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_pier_02']">
-		<production time="750" amount="1" method="player" name="{414157,901}">
+		<production time="750" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="85" />
 					<ware ware="energycells" amount="625" />
@@ -3028,7 +3028,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_build_l_01']">
-		<production time="731" amount="1" method="player" name="{414157,901}">
+		<production time="731" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="505" />
 					<ware ware="energycells" amount="3731" />
@@ -3041,7 +3041,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_build_xl_01']">
-		<production time="954" amount="1" method="player" name="{414157,901}">
+		<production time="954" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="658" />
 					<ware ware="energycells" amount="4866" />
@@ -3054,7 +3054,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_build_dockarea_m_01']">
-		<production time="1298" amount="1" method="player" name="{414157,901}">
+		<production time="1298" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="895" />
 					<ware ware="energycells" amount="6620" />
@@ -3067,7 +3067,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_def_claim_01']">
-		<production time="1162" amount="1" method="player" name="{414157,901}">
+		<production time="1162" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="80" />
 					<ware ware="energycells" amount="593" />
@@ -3083,7 +3083,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_hab_l_01']">
-		<production time="1162" amount="1" method="player" name="{414157,901}">
+		<production time="1162" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="80" />
 					<ware ware="energycells" amount="593" />
@@ -3099,7 +3099,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_prod_computronicsubstrate_01']">
-		<production time="800" amount="1" method="player" name="{414157,901}">
+		<production time="800" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="238" />
 					<ware ware="energycells" amount="688" />
@@ -3115,7 +3115,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_prod_metallicmicrolattice_01']">
-		<production time="152" amount="1" method="player" name="{414157,901}">
+		<production time="152" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="80" />
 					<ware ware="energycells" amount="593" />
@@ -3131,7 +3131,7 @@
 	</add>
 
 	<add sel="//ware[@id='module_ter_prod_siliconcarbide_01']">
-		<production time="486" amount="1" method="player" name="{414157,901}">
+		<production time="486" amount="1" method="player" name="{414157,101}">
 			<primary>
 				<!--<ware ware="computronicsubstrate" amount="40" />
 					<ware ware="energycells" amount="117" />
