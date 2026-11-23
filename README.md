@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 7) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| Player Shipyard (version 8) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 5) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
@@ -78,7 +78,7 @@ research also gates the Mk4 to Mk6 custom engines and shields.
 
 | Project | Needs first | Unlocks |
 |---|---|---|
-| Nanite Production I | Production Module research (vanilla) | Mk2 production modules (2 times the speed). Raw production modules. Mk4 engines and shields, and the L Mk2 engine. Mk2 version of the Odachi, a medium combat ship, whose blueprint you own. |
+| Nanite Production I | Nothing. Only the research module of your player headquarters | Mk2 production modules (2 times the speed). Raw production modules. Mk4 engines and shields, and the L Mk2 engine. Mk2 version of the Odachi, a medium combat ship, whose blueprint you own. |
 | Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. Mk2 versions of the L combat ships whose blueprint you own, including the Sapporo. |
 | Nanite Production III | Nanite Production II | Mk4 production modules (8 times the speed). Mk6 shields. Mk2 versions of the XL combat ships whose blueprint you own. |
 
@@ -87,7 +87,17 @@ research also gates the Mk4 to Mk6 custom engines and shields.
 - Nanite Production II and III also need the Terran computronic substrate.
   III also needs silicon carbide. Both wares must be delivered to the
   headquarters.
-- The three projects can be selected in custom game starts.
+- The three projects can be selected in custom game starts. Selecting a higher
+  tier also selects the lower ones.
+- The three projects have their own row in the research tree. The row is under
+  the station module researches. It is shown in the Research menu and on the
+  research page of Custom Game Start.
+- Nanite Production I does not need the vanilla Production Module research
+  ("Production Module Hack"). That research lets you steal production module
+  blueprints from data leaks. It is no longer part of the nanite chain.
+- Existing saves: completed nanite research should stay completed, and research
+  in progress should continue. The game stores research by project. Expected
+  from the files. Not yet tested in game.
 
 ### Faster production modules
 
@@ -116,6 +126,11 @@ Recyclers are not included.
 - The marks of the nanite modules are separate from the marks of the
   equipment. A Mk4 nanite module needs Nanite Production III. A Mk4 engine
   needs Nanite Production I.
+
+What gates these modules is their blueprint. You receive a version when its
+tier is researched and you own the blueprint of the standard module. According
+to the game files, the vanilla Production Module research does not gate
+building them. Not yet tested in game.
 
 ### Raw production modules
 
@@ -1027,6 +1042,11 @@ that are not in the clone, so a build from a clone may report missing files.
   changed.
 - If a game update adds or removes ships, run the Mk2 script again and check
   the Mk2 names.
+- The nanite research tree change (version 8) is not tested in game. Custom
+  Game Start and the Research menu should open, and existing saves should keep
+  their research. Another installed mod that adds research with the same tree
+  shape can still break both menus. The log then shows an error at
+  `customgame.lua:4817` or `menu_research.lua:172`.
 - The nanite and raw production modules are not yet tested in game. First,
   check that a Mk2 module and a raw module really produce on a player station.
   If they do not, set the constant `PRODUCTION_TAGS` in the generator to an
@@ -1083,6 +1103,19 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-23: Player Shipyard research tree fix
+
+- Player Shipyard is now version 8.
+- Fixes: Custom Game Start failed to open with Player Shipyard enabled. The
+  Research menu is expected to fail the same way.
+- Cause: the nanite research hung off one of three vanilla research branches
+  that the game merges, and the game's menu code cannot place it there.
+- Nanite Production I no longer needs the Production Module research. It needs
+  only the research module of the player headquarters. The three nanite
+  projects have their own row in the research tree.
+- Costs, times and unlocks are unchanged.
+- Not yet tested in game.
 
 ### 2026-11-22: Ventures ships and equipment, Player recipes for Ventures wares
 

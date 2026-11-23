@@ -10946,9 +10946,6 @@
 					<ware ware="microchips" amount="100" />
 					<ware ware="quantumtubes" amount="100" />
 				</primary>
-				<research>
-					<ware ware="research_module_production" />
-				</research>
 			</research>
 		</ware>
 
