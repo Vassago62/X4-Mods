@@ -26,7 +26,7 @@ mod's `content.xml`.
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 7) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 4) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships and four Ventures ships buildable. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines`, `ego_dlc_ventures` | `vs_1000000` |
+| DLC Patches (version 5) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -530,14 +530,25 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 4. It changes parts of the Split, Pirate, Terran, Boron,
-Timelines and Ventures DLCs, so those DLCs must be installed.
+DLC Patches is version 5. It changes parts of the Split, Pirate, Terran, Boron
+and Timelines DLCs, so those DLCs must be installed.
 
-The Ventures extension is required. Without it, DLC Patches does not load at
-all. Its cargo patches and added wares are then missing too. Saves made with
-DLC Patches need the Ventures extension. Check in the Extensions menu that
-Ventures is listed as loaded. The game validates the Ventures extension through
-its online settings.
+The Ventures extension is optional. The game loads it only when its online
+validation succeeds, so it can be installed and still not be loaded. The game
+validates the Ventures extension through its online settings. Check the
+Extensions menu to see whether Ventures is listed as loaded. Without it, the
+Ventures part of this mod adds nothing, and the rest of DLC Patches still loads.
+
+Without the Ventures extension loaded, the rest of DLC Patches and of Player
+Shipyard is expected to work. That covers the cargo patches, the Erlking slots,
+the Timelines ships and their blueprints, the Pirate gatling turret blueprint,
+and the rest of Player Shipyard. There are no Yasur ships, no Ventures
+equipment, no Ventures blueprints and no "Player" recipes for those wares. This
+is expected from the files. It is not yet tested in game.
+
+The Yasur ships, the Ventures equipment, their blueprints and their "Player"
+recipes need the extension loaded. Loading a save that has Yasur ships built
+through this mod, without Ventures loaded, is not yet tested.
 
 ### What it changes
 
@@ -616,11 +627,11 @@ scripts; not yet tested in game.
 
 ### Ventures
 
-This part makes the Ventures ships and equipment usable. It needs the Ventures extension, which DLC Patches requires. Nothing here is tested in game yet.
+This part makes the Ventures ships and equipment usable. It needs the Ventures extension to be loaded. Without it, this part adds nothing. Nothing here is tested in game yet.
 
 - Ships: the Yasur, and Egosoft's three tier variants. In the game they are named Yasur Mk1, Mk2 and Mk3. These are Egosoft's tier names. They are not the Mk2 ships of Player Shipyard. The four ships have no build limit.
 - Equipment: three shields (Mk1 to Mk3), the laser and the engine. They are ordinary buildable equipment. They have no venture marking and no "cannot be reinstalled" warning.
-- Blueprints: nine are granted on a new game and on every load of a save. They are the four ships and the five equipment items. A blueprint is never granted twice. Saves made before this version get the three tier blueprints on their next load.
+- Blueprints: nine are granted on the first new game or load in which the Ventures extension is loaded, and on each later load while it is loaded. They are the four ships and the five equipment items. A blueprint is never granted twice. A save that already has some of them gets only the missing ones.
 - Fit: the mod sets the engine and the laser to fit only the Yasur. The shields fit ordinary S ships.
 - Owner: all nine wares belong to the Argon faction. The effects below are expected. None is confirmed in game.
   - The Argon representative lists the blueprints. The list may include all four Yasur entries, the three tier ships too.
@@ -630,7 +641,7 @@ This part makes the Ventures ships and equipment usable. It needs the Ventures e
 - Tier loadouts: each tier comes with a ready-made loadout. It uses the Ventures engines, shields and laser. It also uses ordinary weapons, thrusters and flares. Only Player Shipyard grants the three thrusters. This mod does not grant the blueprints for the flares, the gatling gun or the plasma gun.
 - Prices and build recipes: the five equipment items follow the vanilla items of the same mark. The shields follow the Argon S shield of the same mark. The laser follows the S Pulse Laser Mk1. The engine follows the Argon S All-round Engine Mk1. The four ships keep their original prices and recipes.
 - Strength: the items are considerably stronger than the items they are priced against. The shields recharge about three times as fast as the Argon shield of the same mark. The engine has more thrust than the S Mk3 all-round engine of any race. The laser fires slowly and hits hard. It is not a faster pulse laser. This was a deliberate choice. The playtest is to judge it.
-- "Player" build recipes: with Player Shipyard installed, each of the nine wares also has a "Player" build recipe, made from raw resources. Without Player Shipyard, they build with the standard recipe. With Player Shipyard but without DLC Patches, these recipes have no effect, because the wares stay hidden.
+- "Player" build recipes: with Player Shipyard installed and Ventures loaded, each of the nine wares also has a "Player" build recipe, made from raw resources. Without Player Shipyard, they build with the standard recipe. With Player Shipyard but without DLC Patches, these recipes have no effect, because the wares stay hidden. Without Ventures loaded, no recipe is added.
 - Online: the mod does not use, restore or change online ventures or the online inventory. It only changes ware data in your own single-player game.
 
 ### Yacht patch files held back
@@ -681,14 +692,15 @@ game folder.
 8. The build copies files into the game folder. It does not remove files that
    are already there.
 9. Start the game. Open the Extensions menu and check that the six mods are
-   listed and enabled. Check that the Ventures extension is listed as loaded.
-   Start a new game. Saves from the old merged mod do not
+   listed and enabled. If you want the Ventures ships and equipment, also check
+   that the Ventures extension is listed as loaded. DLC Patches loads without
+   it. Start a new game. Saves from the old merged mod do not
    work with these mods.
 
 Player Shipyard needs the Terran, Split, Pirate, Boron and Timelines DLCs. Boron
 is new in version 4 of Player Shipyard. Timelines is new in version 6.
 
-Ventures is required by DLC Patches. It is optional for Player Shipyard.
+Ventures is optional for DLC Patches and for Player Shipyard. The Ventures ships, the Ventures equipment, their blueprints and their "Player" recipes need the extension loaded.
 
 ### Player Shipyard production modules
 
@@ -974,7 +986,8 @@ that are not in the clone, so a build from a clone may report missing files.
 - Ventures: the items are stronger than the items they are priced against. This is to be judged in the playtest.
 - Ventures: how hard the laser hits hulls is not confirmed. Its figures are read from the game files and not yet measured.
 - Ventures: removing DLC Patches hides the Ventures wares again. Ships already built stay in the save. Not yet tested.
-- Ventures: if the Ventures extension is installed but the game does not load it, DLC Patches does not load either. How the game behaves in that case is not confirmed.
+- Ventures: the game loads the Ventures extension only when its online check succeeds. In testing, the extension was installed but not loaded. Without it, DLC Patches should still load and its other content should work. The Ventures changes should then match nothing. This is expected from the guards. It is not yet tested in game, and whether the log shows errors for the missing Ventures wares is not yet known.
+- Ventures: loading, without the Ventures extension loaded, a save that contains Yasur ships built through this mod is not yet tested.
 - DLC Patches: the yacht keeps its default loadout, because its macro is held
   back. Standard medium turrets and weapons do not fit the yacht. Custom yacht
   weapons are planned for a later task.
@@ -1073,11 +1086,12 @@ that are not in the clone, so a build from a clone may report missing files.
 
 ### 2026-11-22: Ventures ships and equipment, Player recipes for Ventures wares
 
-- DLC Patches is now version 4. It requires the Ventures extension. Without Ventures installed, enabled and loaded, DLC Patches does not load. Saves made with it need Ventures. Not yet tested in game.
+- DLC Patches is now version 5. The Ventures extension is optional. Without it loaded, the Ventures part adds nothing and the rest of DLC Patches still loads. Ventures changes are guarded so that they match nothing when Ventures is absent. Not yet tested in game.
+- Version 4 of DLC Patches, which required the Ventures extension, was never published. In testing the game did not load Ventures, and DLC Patches did not load with it. Version 5 makes Ventures optional again.
 - Player Shipyard is now version 7. The Ventures extension is optional for it.
 - New: four Ventures ships can be built, with no build limit. They are the Yasur and its three tier variants, named Yasur Mk1, Mk2 and Mk3 in the game.
 - New: five Ventures equipment items can be built. They are three shields, the laser and the engine. They are ordinary buildable equipment.
-- New: nine Ventures blueprints are granted on a new game and on every load of a save. Saves made before this version get the three tier blueprints on their next load. A blueprint is never granted twice.
+- New: nine Ventures blueprints are granted on a new game and on every load of a save in which Ventures is loaded. A save that already has some of them gets only the missing ones. A blueprint is never granted twice.
 - The Ventures ships and equipment belong to the Argon faction. The five equipment items follow the prices and standard recipes of the same-mark vanilla items. They are stronger than those items, on purpose.
 - New: "Player" build recipes from raw resources for the nine Ventures wares, in Player Shipyard.
 - Not yet tested in game. See "Known limitations".
