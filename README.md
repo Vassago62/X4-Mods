@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 11) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| Player Shipyard (version 12) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 6) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats (version 2) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
@@ -939,8 +939,8 @@ that are not in the clone, so a build from a clone may report missing files.
   reverse drag are about 9% lower. Inertia and the other drags are about 17%
   lower. The result is estimated at about 10% more top speed and about 20%
   more turning and sideways speed than the Terran ship with a vanilla engine
-  of the same size. Sideways acceleration is only about 10% better. Hull,
-  storage and hangar values stay the mod's own. The values are flight and
+  of the same size. Sideways acceleration is only about 10% better.
+  Storage and hangar values stay the mod's own. The values are flight and
   engine parameters taken from Egosoft's 9.00 ship and engine macros; these
   files stay local and are not published. The L liquid miner's steering
   differs from Egosoft's file at one point. This was not checked again in
@@ -1007,6 +1007,27 @@ that are not in the clone, so a build from a clone may report missing files.
   option adds it too, even without the Terran DLC installed.
 - The 11 ships now set the 9.00 jerk and steering curve properties too.
   Handling is not yet tested in game.
+- The hull of each of the 11 ships is 1.1 times the hull of the Terran ship it
+  is based on. The L miners carry 51,300 cargo, the same as the Terran L
+  miners. Storage and hangar values stay the mod's own. Not yet tested in game.
+- The 11 ships now have the modifiers of their Terran originals. The three S
+  ships and the frigate have lower weapon heat: 0.7 on the S ships and 0.8 on
+  the frigate. The L miners have 1.25 times the shield capacity, and the
+  destroyer has 1.22 times. The frigate has prestige 15. The four L ships have
+  shield disruption 10, as the originals do. The hand-made destroyer does not
+  get the original's weapon heat penalty of 1.2. Its generated Mk2 version
+  still has it. Not yet tested in game.
+- The price and the standard ("default") build recipe of each of the 11 ships
+  are 1.1 times the original's. Two prices fall: the S fighter 01 average goes
+  from 385,380 to 360,330 Cr, and the L destroyer average from 14,823,980 to
+  14,106,378 Cr. The other nine prices rise by 10%. The "Player" build recipe
+  is the standard recipe turned into raw materials, with the same 15% extra as
+  the Mk2 ships. The "Player" recipes of the S fighter 01 and the L destroyer
+  rise the most, about 2.4 times on energy cells. Not yet tested in game.
+- The three S ships now have the Player Shipyard maker race. Before, they had
+  none.
+- Old saves: ships already built are expected to take the new hull, cargo and
+  modifiers on load. Not yet tested in game.
 - Player Shipyard needs its unpublished assets and English text to work fully.
   DLC Patches lacks one patch file, the Pirate story patch. See "What is not in
   this repository".
@@ -1125,6 +1146,31 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-24: Player Shipyard ship rebalance
+
+- Player Shipyard is now version 12.
+- Changed: the hull of each of the 11 Player Shipyard ships is 1.1 times the
+  hull of the Terran ship it is based on. This does not change handling.
+- Changed: the L miners carry 51,300 cargo, up from 38,000. That is the Terran
+  L miner value. Hangar and other storage values are unchanged.
+- New: the 11 ships have the modifiers of their Terran originals. The three S
+  ships and the frigate have lower weapon heat. The L miners and the destroyer
+  have higher shield capacity. The frigate has prestige 15, and the four L ships
+  have shield disruption 10. The hand-made destroyer has no weapon heat
+  penalty. Its generated Mk2 version still has one.
+- Changed: the price and the standard build recipe of each ship are 1.1 times
+  the original's. Two prices fall: the S fighter 01 average goes from 385,380 to
+  360,330 Cr, and the L destroyer average from 14,823,980 to 14,106,378 Cr. The
+  other nine prices rise by 10%.
+- Changed: the "Player" build recipe of each ship is the standard recipe turned
+  into raw materials, with 15% extra, as for the Mk2 ships. The "Player" recipes
+  of the S fighter 01 and the L destroyer rise the most, about 2.4 times on
+  energy cells.
+- Fixes: the three S ships now have the Player Shipyard maker race. They had none.
+- Old saves: ships already built are expected to take the new hull, cargo and
+  modifiers on load. Not yet tested in game.
+- Checked outside the game only. Not yet playtested.
 
 ### 2026-11-24: Player Shipyard Mk1 to Mk3 shields
 

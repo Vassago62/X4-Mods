@@ -11222,21 +11222,21 @@
 		</ware>
 
 		<ware id="ship_pla_m_frigate_01_a" name="{414156,61301}" description="{414156,61311}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="2391781" average="2813860" max="3235939" />
+			<price min="2630959" average="3095246" max="3559533" />
 			<production time="37" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="67" />
-					<ware ware="energycells" amount="207" />
-					<ware ware="metallicmicrolattice" amount="94" />
+					<ware ware="computronicsubstrate" amount="74" />
+					<ware ware="energycells" amount="228" />
+					<ware ware="metallicmicrolattice" amount="103" />
 				</primary>
 			</production>
 			<production time="41" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="3000" />
-					<ware ware="ore" amount="2100" />
-					<ware ware="silicon" amount="2100" />
-					<ware ware="hydrogen" amount="1400" />
-					<ware ware="helium" amount="100" />
+					<ware ware="energycells" amount="3767" />
+					<ware ware="ore" amount="2636" />
+					<ware ware="silicon" amount="2605" />
+					<ware ware="hydrogen" amount="1737" />
+					<ware ware="helium" amount="81" />
 				</primary>
 			</production>
 			<component ref="ship_pla_m_frigate_01_a_macro" amount="1" />
@@ -11245,21 +11245,21 @@
 		</ware>
 
 		<ware id="ship_pla_m_miner_liquid_01_a" name="{414156,62103}" description="{414156,62113}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="330429" average="388740" max="447051" />
+			<price min="363472" average="427614" max="491756" />
 			<production time="15" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="9" />
-					<ware ware="energycells" amount="83" />
-					<ware ware="metallicmicrolattice" amount="38" />
+					<ware ware="computronicsubstrate" amount="10" />
+					<ware ware="energycells" amount="91" />
+					<ware ware="metallicmicrolattice" amount="42" />
 				</primary>
 			</production>
 			<production time="17" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="500" />
-					<ware ware="ore" amount="300" />
-					<ware ware="silicon" amount="300" />
-					<ware ware="hydrogen" amount="200" />
-					<ware ware="helium" amount="50" />
+					<ware ware="energycells" amount="587" />
+					<ware ware="ore" amount="365" />
+					<ware ware="silicon" amount="352" />
+					<ware ware="hydrogen" amount="235" />
+					<ware ware="helium" amount="33" />
 				</primary>
 			</production>
 			<component ref="ship_pla_m_miner_liquid_01_a_macro" amount="1" />
@@ -11268,21 +11268,21 @@
 		</ware>
 
 		<ware id="ship_pla_m_miner_solid_01_a" name="{414156,62102}" description="{414156,62112}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="330429" average="388740" max="447051" />
+			<price min="363472" average="427614" max="491756" />
 			<production time="15" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="9" />
-					<ware ware="energycells" amount="83" />
-					<ware ware="metallicmicrolattice" amount="38" />
+					<ware ware="computronicsubstrate" amount="10" />
+					<ware ware="energycells" amount="91" />
+					<ware ware="metallicmicrolattice" amount="42" />
 				</primary>
 			</production>
 			<production time="17" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="500" />
-					<ware ware="ore" amount="300" />
-					<ware ware="silicon" amount="300" />
-					<ware ware="hydrogen" amount="200" />
-					<ware ware="helium" amount="50" />
+					<ware ware="energycells" amount="587" />
+					<ware ware="ore" amount="365" />
+					<ware ware="silicon" amount="352" />
+					<ware ware="hydrogen" amount="235" />
+					<ware ware="helium" amount="33" />
 				</primary>
 			</production>
 			<component ref="ship_pla_m_miner_solid_01_a_macro" amount="1" />
@@ -11290,21 +11290,21 @@
 			<owner faction="player" />
 		</ware>
 		<ware id="ship_pla_m_trans_container_01_a" name="{414156,63201}" description="{414156,63211}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="624206" average="734360" max="844514" />
+			<price min="686627" average="807796" max="928965" />
 			<production time="28" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="17" />
-					<ware ware="energycells" amount="157" />
-					<ware ware="metallicmicrolattice" amount="72" />
+					<ware ware="computronicsubstrate" amount="19" />
+					<ware ware="energycells" amount="173" />
+					<ware ware="metallicmicrolattice" amount="79" />
 				</primary>
 			</production>
 			<production time="31" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="900" />
-					<ware ware="ore" amount="600" />
-					<ware ware="silicon" amount="600" />
-					<ware ware="hydrogen" amount="375" />
-					<ware ware="helium" amount="75" />
+					<ware ware="energycells" amount="1115" />
+					<ware ware="ore" amount="693" />
+					<ware ware="silicon" amount="669" />
+					<ware ware="hydrogen" amount="446" />
+					<ware ware="helium" amount="62" />
 				</primary>
 			</production>
 			<component ref="ship_pla_m_trans_container_01_a_macro" amount="1" />
@@ -11313,21 +11313,21 @@
 		</ware>
 
 		<ware id="ship_pla_s_fighter_01_a" name="{414156,62201}" description="{414156,62211}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="327573" average="385380" max="443187" />
+			<price min="324298" average="360330" max="396363" />
 			<production time="12" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="9" />
-					<ware ware="energycells" amount="66" />
-					<ware ware="metallicmicrolattice" amount="30" />
+					<ware ware="computronicsubstrate" amount="13" />
+					<ware ware="energycells" amount="371" />
+					<ware ware="metallicmicrolattice" amount="119" />
 				</primary>
 			</production>
 			<production time="14" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="450" />
-					<ware ware="ore" amount="300" />
-					<ware ware="silicon" amount="300" />
-					<ware ware="hydrogen" amount="200" />
-					<ware ware="helium" amount="30" />
+					<ware ware="energycells" amount="1073" />
+					<ware ware="ore" amount="494" />
+					<ware ware="silicon" amount="458" />
+					<ware ware="hydrogen" amount="305" />
+					<ware ware="helium" amount="94" />
 				</primary>
 			</production>
 			<component ref="ship_pla_s_fighter_01_a_macro" />
@@ -11336,21 +11336,21 @@
 		</ware>
 
 		<ware id="ship_pla_s_fighter_02_a" name="{414156,61401}" description="{414156,61411}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="400180" average="470800" max="541420" />
+			<price min="440198" average="517880" max="595562" />
 			<production time="9" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="11" />
-					<ware ware="energycells" amount="80" />
-					<ware ware="metallicmicrolattice" amount="36" />
+					<ware ware="computronicsubstrate" amount="12" />
+					<ware ware="energycells" amount="88" />
+					<ware ware="metallicmicrolattice" amount="40" />
 				</primary>
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="550" />
-					<ware ware="ore" amount="375" />
-					<ware ware="silicon" amount="375" />
-					<ware ware="hydrogen" amount="250" />
-					<ware ware="helium" amount="50" />
+					<ware ware="energycells" amount="677" />
+					<ware ware="ore" amount="435" />
+					<ware ware="silicon" amount="422" />
+					<ware ware="hydrogen" amount="282" />
+					<ware ware="helium" amount="31" />
 				</primary>
 			</production>
 			<component ref="ship_pla_s_fighter_02_a_macro" />
@@ -11359,21 +11359,21 @@
 		</ware>
 
 		<ware id="ship_pla_s_scout_01_a" name="{414156,62301}" description="{414156,62311}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="298043" average="342750" max="394163" />
+			<price min="327847" average="377025" max="433579" />
 			<production time="6" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="8" />
-					<ware ware="energycells" amount="60" />
-					<ware ware="metallicmicrolattice" amount="27" />
+					<ware ware="computronicsubstrate" amount="9" />
+					<ware ware="energycells" amount="66" />
+					<ware ware="metallicmicrolattice" amount="30" />
 				</primary>
 			</production>
 			<production time="7" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="400" />
-					<ware ware="ore" amount="275" />
-					<ware ware="silicon" amount="275" />
-					<ware ware="hydrogen" amount="175" />
-					<ware ware="helium" amount="25" />
+					<ware ware="energycells" amount="507" />
+					<ware ware="ore" amount="326" />
+					<ware ware="silicon" amount="317" />
+					<ware ware="hydrogen" amount="211" />
+					<ware ware="helium" amount="24" />
 				</primary>
 			</production>
 			<component ref="ship_pla_s_scout_01_a_macro" amount="1" />
@@ -11382,21 +11382,21 @@
 		</ware>
 
 		<ware id="ship_pla_l_miner_liquid_01_a" name="{414156,63503}" description="{414156,63513}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="2426113" average="2854250" max="3282388" />
+			<price min="2668724" average="3139675" max="3610627" />
 			<production time="75" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="67" />
-					<ware ware="energycells" amount="415" />
-					<ware ware="metallicmicrolattice" amount="189" />
+					<ware ware="computronicsubstrate" amount="74" />
+					<ware ware="energycells" amount="457" />
+					<ware ware="metallicmicrolattice" amount="208" />
 				</primary>
 			</production>
 			<production time="83" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="3519" />
-					<ware ware="helium" amount="142" />
-					<ware ware="hydrogen" amount="1504" />
-					<ware ware="ore" amount="2311" />
-					<ware ware="silicon" amount="2256" />
+					<ware ware="energycells" amount="4062" />
+					<ware ware="helium" amount="164" />
+					<ware ware="hydrogen" amount="1737" />
+					<ware ware="ore" amount="2668" />
+					<ware ware="silicon" amount="2605" />
 				</primary>
 			</production>
 			<component ref="ship_pla_l_miner_liquid_01_a_macro" amount="1" />
@@ -11405,21 +11405,21 @@
 		</ware>
 
 		<ware id="ship_pla_l_miner_solid_01_a" name="{414156,63502}" description="{414156,63512}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="2426113" average="2854250" max="3282388" />
+			<price min="2668724" average="3139675" max="3610627" />
 			<production time="75" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="67" />
-					<ware ware="energycells" amount="415" />
-					<ware ware="metallicmicrolattice" amount="189" />
+					<ware ware="computronicsubstrate" amount="74" />
+					<ware ware="energycells" amount="457" />
+					<ware ware="metallicmicrolattice" amount="208" />
 				</primary>
 			</production>
 			<production time="83" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="3519" />
-					<ware ware="helium" amount="142" />
-					<ware ware="hydrogen" amount="1504" />
-					<ware ware="ore" amount="2311" />
-					<ware ware="silicon" amount="2256" />
+					<ware ware="energycells" amount="4062" />
+					<ware ware="helium" amount="164" />
+					<ware ware="hydrogen" amount="1737" />
+					<ware ware="ore" amount="2668" />
+					<ware ware="silicon" amount="2605" />
 				</primary>
 			</production>
 			<component ref="ship_pla_l_miner_solid_01_a_macro" amount="1" />
@@ -11428,21 +11428,21 @@
 		</ware>
 
 		<ware id="ship_pla_l_research_01_a" name="{414156,63602}" description="{414156,63612}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="3909363" average="4599250" max="5289138" />
+			<price min="4300299" average="5059175" max="5818052" />
 			<production time="119" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="108" />
-					<ware ware="energycells" amount="660" />
-					<ware ware="metallicmicrolattice" amount="301" />
+					<ware ware="computronicsubstrate" amount="119" />
+					<ware ware="energycells" amount="726" />
+					<ware ware="metallicmicrolattice" amount="331" />
 				</primary>
 			</production>
 			<production time="131" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="5662" />
-					<ware ware="helium" amount="227" />
-					<ware ware="hydrogen" amount="2424" />
-					<ware ware="ore" amount="3724" />
-					<ware ware="silicon" amount="3637" />
+					<ware ware="energycells" amount="6521" />
+					<ware ware="helium" amount="260" />
+					<ware ware="hydrogen" amount="2793" />
+					<ware ware="ore" amount="4289" />
+					<ware ware="silicon" amount="4189" />
 				</primary>
 			</production>
 			<component ref="ship_pla_l_research_01_a_macro" amount="1" />
@@ -11451,21 +11451,21 @@
 		</ware>
 
 		<ware id="ship_pla_l_destroyer_01_a" name="{414156,66901}" description="{414156,66911}" group="ships_player" transport="ship" volume="1" tags="ship">
-			<price min="12600383" average="14823980" max="17047577" />
+			<price min="12695740" average="14106378" max="15517016" />
 			<production time="234" amount="1" method="default" name="{20206,901}">
 				<primary>
-					<ware ware="computronicsubstrate" amount="352" />
-					<ware ware="energycells" amount="1296" />
-					<ware ware="metallicmicrolattice" amount="590" />
+					<ware ware="computronicsubstrate" amount="506" />
+					<ware ware="energycells" amount="14546" />
+					<ware ware="metallicmicrolattice" amount="4655" />
 				</primary>
 			</production>
 			<production time="257" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="17400" />
-					<ware ware="helium" amount="444" />
-					<ware ware="hydrogen" amount="7902" />
-					<ware ware="ore" amount="12024" />
-					<ware ware="silicon" amount="11853" />
+					<ware ware="energycells" amount="41888" />
+					<ware ware="helium" amount="3663" />
+					<ware ware="hydrogen" amount="11876" />
+					<ware ware="ore" amount="19222" />
+					<ware ware="silicon" amount="17813" />
 				</primary>
 			</production>
 			<component ref="ship_pla_l_destroyer_01_a_macro" amount="1" />
