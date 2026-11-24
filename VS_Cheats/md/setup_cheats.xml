@@ -11,7 +11,6 @@
 				<set_value name="stat.adsigns_destroyed" operation="add" exact="20"/>
 				<set_value name="stat.passenger_missions_completed" operation="add" exact="20"/>
 				<unlock_achievement name="WAR_MISSIONS" />
-				<unlock_achievement name=""/>
 			</actions>
 		</cue>
 

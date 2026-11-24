@@ -27,7 +27,7 @@ mod's `content.xml`.
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 13) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 7) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, and normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
-| Cheats (version 2) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
+| Cheats (version 3) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. It can run a satellite grid, add blueprints and adjust some achievement stats. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
 
@@ -796,6 +796,123 @@ To remove the test:
 Warning: use a throwaway save only. A save made with normal weapons on the yacht,
 and then loaded with the test switched off, has not been tested.
 
+## Cheats
+
+The Cheats mod does two things. It adds the Cheat Script order. It also sets
+the values and extras of 85 equipment mods, the mods you craft and fit to
+ships and weapons. The mod has 7 files. It needs Satellite Grid. Player
+Shipyard is optional.
+
+### Equipment mods
+
+Each of the 85 equipment mods has one fixed value for its main effect and a
+fixed set of extra effects. No mod picks its extras at random, and no value is
+a range.
+
+Each value is set to the best end of its 9.00 range. No value is above the
+9.00 range. In plain words:
+
+- For most values, higher is better. The mod uses the highest value the game
+  allows.
+- For charge time, recharge delay, mass, drag, and the two travel drive times
+  (travel attack time and travel charge time), lower is better. The mod uses
+  the lowest value the game allows.
+- Radar visibility uses its most negative value. A more negative value makes
+  the ship harder to detect.
+- Region damage reduction is higher is better, so it uses the highest value.
+- A penalty, which makes a mod worse, uses its mildest end.
+
+37 mods changed in this version. The three Timelines scenario mods are not
+changed.
+
+The 20 mods that used to pick their extras at random now always give the same
+extras. The names below are the end of the ware ids. Each full id starts with
+`mod_weapon_`, `mod_engine_`, `mod_ship_` or `mod_shield_`.
+
+| Mods | Extras now always given |
+|---|---|
+| Medium variant 1 weapons: `damage_01_mk2`, `cooling_01_mk2`, `sticktime_01_mk2` | Reload, charge time |
+| Medium variant 2 weapons: `damage_02_mk2`, `cooling_02_mk2`, `sticktime_02_mk2` | Reload, lifetime |
+| Medium variant 3 weapons: `damage_03_mk2`, `cooling_03_mk2`, `sticktime_03_mk2` | Charge time, lifetime |
+| Mk2 surface element weapon: `surfaceelement_01_mk2` | Charge time, lifetime |
+| Mk3 weapons: `damage_02_mk3` | Cooling, reload, sticktime |
+| Mk3 weapons: `speed_01_mk3` | Damage, reload, lifetime |
+| Mk3 weapons: `mining_01_mk3` | Damage, cooling, reload |
+| Mk2 forward thrust engine: `forwardthrust_01_mk2` | Rotation thrust |
+| Mk2 boost thrust engine: `boostthrust_01_mk2` | Boost duration, boost acceleration |
+| Mk2 travel thrust engine: `travelthrust_01_mk2` | Travel start thrust, travel attack time |
+| Mk2 ship mods: `mass_01_mk2`, `drag_01_mk2` | Max hull, radar range |
+| Mk2 shields: `shield_capacity_01_mk2`, `shield_rechargerate_01_mk2` | Recharge delay |
+
+The extras are the ones the game weights highest, and a tie goes to the one
+listed first. The reload extra is kept on the six medium variant 1 and 2
+weapons, even though it has the lowest weight. The game's own comments name
+these variants by reload rate.
+
+Other changes:
+
+- Three engine extras are back to their 9.00 effects. `boostthrust_01_mk2` and
+  `boostthrust_01_mk3` give boost acceleration, not rotation thrust.
+  `forwardthrust_01_mk3` gives strafe acceleration, not strafe thrust.
+- These penalties moved to their mildest end: `damage_02_mk1`, `damage_03_mk1`,
+  `damage_05_mk2`, `cooling_05_mk2`, `rotationthrust_02_mk1`,
+  `forwardthrust_02_mk2`, `boostthrust_02_mk2` and `travelthrust_02_mk2`.
+- `damage_05_mk2` and `cooling_05_mk2` give reload 2 every time.
+- `surfaceelement_01_mk2` has a primary value of 1.3.
+- Radar visibility of `radarcloak_01_mk1`, `_mk2` and `_mk3` is -0.45, -0.35
+  and -0.8.
+- Region damage reduction of `regiondamage_01_mk1` and `_mk2` is 0.9 and 0.65.
+  The Mk3 mod stays at 1.0.
+- `rotationthrust_01_mk3`, `boostthrust_01_mk3` and `travelthrust_01_mk3` list
+  2, 4 and 6 extras. The limit now matches the number listed.
+
+### Cheat Script order
+
+- The order is in the Navigation category.
+- It runs once and ends. It used to repeat every 1 to 2 hours. To run it
+  again, give the order again from the order menu.
+- The game only accepts default orders that do not end on their own. So the
+  Cheat Script can no longer be set as a default behaviour.
+- Each run places new beacons. It does not remove old ones.
+- The satellite type option (1, 2 or 3, default 3) is now passed to the
+  satellite grid. Before, the grid did not receive it.
+- With "Find Anomalies" or "Find Data Vaults" on, the order places a beacon
+  within 15 km of each anomaly or data vault. Its name shows "SG - " and
+  the sector name. It is named only when it is created.
+- The three blueprint options (stations, modules and ships) skip wares that
+  the game marks as not for the player. These include Kha'ak and Xenon ships
+  and equipment, spacesuit equipment and some special station modules, such
+  as the player HQ production module.
+
+### Existing saves
+
+- A ship that was running the old repeating order runs it once more after
+  loading, with its saved settings. Then the order ends. If it was the ship's
+  default order, the script cancels it so that the ship gets a new
+  default order.
+- Mods already installed on ships are expected to keep the values they rolled.
+
+### Removed file: `md\setup.xml`
+
+Version 3 removes `md\setup.xml`. That file removed a condition from one of the
+game's own start-up cues. The mod no longer changes that cue.
+
+If you update an installed copy by hand, delete the old file from the
+installed Cheats folder: `<your X4 Foundations folder>\extensions\Cheats\md\setup.xml`.
+The build does not delete files. If the old file stays, it still changes the
+cue.
+
+### Not yet tested in game
+
+These were checked against the game files and by script only:
+
+- That all the fixed extras apply when a mod is crafted.
+- The direction of radar visibility, region damage and reload. The directions
+  come from the game's own stat descriptions.
+- Old saves, as described above.
+- That the order runs once and ends, and that its beacons, satellites and
+  blueprints work as described.
+
 ## Install and build
 
 Build the mods from the source files. The projects copy the files into your
@@ -1276,8 +1393,51 @@ that are not in the clone, so a build from a clone may report missing files.
   stars once. Not yet confirmed in game.
 - Fleet Tools: where the fleet debug files are written, and how often, is not
   yet confirmed in game.
+- Cheats: the `cleanup` option destroys all player boarding pods, including
+  any that are in use.
+- Cheats: the starting blueprints option names wares from the Terran DLC and
+  from Player Shipyard. The Terran DLC is not declared as a dependency. Player
+  Shipyard is declared as optional. What the game does with a missing ware is
+  not yet confirmed.
+- Cheats: the anomaly search uses one macro, `macro.wormhole_v1_macro`. It may
+  miss some anomalies.
+- Cheats: the two achievement stats rise by 20 when a save starts. Whether this
+  happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-24: Cheats equipment mods and run-once order
+
+- Cheats is now version 3.
+- Changed: all 85 craftable equipment mods in Cheats have fixed values and
+  fixed extras. No value is random or a range now. Each value is at the best end
+  of its 9.00 range. 37 mods changed. The three Timelines scenario mods are
+  not changed. See "Cheats".
+- Changed: 20 mods that used to pick their extras at random always give the
+  same extras now.
+- Changed: three engine extras are back to their 9.00 effects: boost
+  acceleration on two boost thrust mods, and strafe acceleration on one forward
+  thrust mod.
+- Changed: penalties sit at their mildest end. Region damage reduction on the
+  Mk1 and Mk2 mods is at its highest value. Radar visibility on the three radar
+  cloak mods is at its most negative value.
+- Changed: the Cheat Script order runs once and ends. It no longer repeats
+  every 1 to 2 hours, and it can no longer be set as a default behaviour. Give
+  the order again to run it again.
+- Changed: the satellite type option (1, 2 or 3) is now passed to the satellite
+  grid.
+- Changed: beacons at anomalies and data vaults are placed within 15 km of the
+  object. Each beacon is named only when it is created.
+- Changed: the three blueprint options skip wares that the game marks as not
+  for the player.
+- Fixed: the order icon path is corrected. A duplicate search that did nothing
+  and an empty achievement call are removed.
+- Removed: `md\setup.xml`. It removed a condition from one of the game's own
+  start-up cues. Cheats no longer changes that cue. When you update an
+  installed copy by hand, delete the old file.
+- Old saves: a ship that was running the old repeating order runs it once more
+  after loading. Not yet tested in game.
+- Checked outside the game only. Not yet playtested.
 
 ### 2026-11-24: class-wide gear and yacht weapon test
 

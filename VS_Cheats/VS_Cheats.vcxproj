@@ -171,9 +171,6 @@
     <Xml Include="libraries\stats.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="md\setup.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
     <Xml Include="md\setup_cheats.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>

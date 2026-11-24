@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
-<aiscript name="cheat_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
-	<order id="CheatScript" name="{414153, 18}" description="Cheat Script" category="navigation" infinite="true">
+<aiscript name="cheat_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="2">
+	<order id="CheatScript" name="{414153, 18}" description="Cheat Script" category="navigation" infinite="false">
 		<params>
 			<param name="create_grid" default="true" type="bool" text="Create Satellite Grid?" comment="create grid"/>
 			<param name="place_sat" default="3" type="number" text="{414153, 6}" comment="Which Satellite to use">
@@ -62,10 +62,6 @@
 			<do_all exact="$gates.count" counter="$Counter">
 				<set_known object="$gates.{$Counter}" known="true"/>
 			</do_all>
-			<find_gate name="$issuperhighway" space="player.galaxy" multiple="true"/>
-			<do_all exact="$issuperhighway.count" counter="$Counter">
-				<set_known object="$issuperhighway.{$Counter}" known="true"/>
-			</do_all>
 			<find_station name="$allstations" space="player.galaxy" multiple="true"/>
 			<do_all exact="$allstations.count" counter="$Counter">
 				<set_known object="$allstations.{$Counter}" known="true" updatesnapshot="true"/>
@@ -83,6 +79,7 @@
 					<run_script name="'deploysatellitegrid_script'">
 						<param name = "destination" value="[$Sectors.{$Counter}, $Sectors.{$Counter}.coreposition]"/>
 						<param name ="use_cheat" value="true"/>
+						<param name="fs_usesat" value="$place_sat"/>
 					</run_script>
 				</do_all>
 			</do_if>
@@ -91,7 +88,7 @@
 			<do_if value="$add_station_bps">
 				<get_ware_definition result="$ware_list" tags="tag.module" />
 				<do_all exact="$ware_list.count" counter="$i">
-					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research}">
+					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research} and not $ware_list.{$i}.hastag.noblueprint and not $ware_list.{$i}.hastag.noplayerblueprint">
 						<add_blueprints wares="$ware_list.{$i}"/>
 					</do_if>
 				</do_all>
@@ -100,7 +97,7 @@
 			<do_if value="$add_module_bps">
 				<get_ware_definition result="$ware_list" tags="tag.equipment"/>
 				<do_all exact="$ware_list.count" counter="$i">
-					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research} and not $ware_list.{$i}.tags.indexof.{tag.software} and not $ware_list.{$i}.tags.indexof.{tag.missile}">
+					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research} and not $ware_list.{$i}.tags.indexof.{tag.software} and not $ware_list.{$i}.tags.indexof.{tag.missile} and not $ware_list.{$i}.hastag.noblueprint and not $ware_list.{$i}.hastag.noplayerblueprint">
 						<add_blueprints wares="$ware_list.{$i}"/>
 					</do_if>
 				</do_all>
@@ -109,7 +106,7 @@
 			<do_if value="$add_ship_bps">
 				<get_ware_definition result="$ware_list" tags="tag.ship"/>
 				<do_all exact="$ware_list.count" counter="$i">
-					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research}">
+					<do_if value="$ware_list.{$i} and not $ware_list.{$i}.tags.indexof.{tag.research} and not $ware_list.{$i}.hastag.noblueprint and not $ware_list.{$i}.hastag.noplayerblueprint">
 						<add_blueprints wares="$ware_list.{$i}"/>
 					</do_if>
 				</do_all>
@@ -150,20 +147,30 @@
 			<do_if value="$find_anomalies">
 				<find_object name="$anomalies" space="player.galaxy" multiple="true" macro="macro.wormhole_v1_macro"/>
 				<do_for_each name="$anom"  in="$anomalies">
-					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player" sector="$anom.sector">
-						<safepos object="$anom"/>
-					</create_object>
-					<set_object_name object="$beacon" name="'za.\033#FF560763#SG - %1 - \033X'.[$anom.sector.knownname]"/>
+					<do_if value="$anom.sector">
+						<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player" sector="$anom.sector">
+							<safepos max="15km" object="$anom"/>
+						</create_object>
+						<do_if value="$beacon">
+							<set_object_name object="$beacon" name="'za.\033#FF560763#SG - %1 - \033X'.[$anom.sector.knownname]"/>
+						</do_if>
+						<remove_value name="$beacon"/>
+					</do_if>
 				</do_for_each>
 			</do_if>
 
 			<do_if value ="$find_datavaults">
 				<find_object name="$datavaults" space="player.galaxy" multiple="true" datavault="true"/>
 				<do_for_each name="$dv"  in="$datavaults">
-					<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player" sector="$dv.sector">
-						<safepos object="$dv"/>
-					</create_object>
-					<set_object_name object="$beacon" name="'zd.\033#FF560763#SG - %1 - \033X'.[$dv.sector.knownname]"/>
+					<do_if value="$dv.sector">
+						<create_object name="$beacon" macro="macro.env_deco_nav_beacon_t1_macro" owner="faction.player" sector="$dv.sector">
+							<safepos max="15km" object="$dv"/>
+						</create_object>
+						<do_if value="$beacon">
+							<set_object_name object="$beacon" name="'zd.\033#FF560763#SG - %1 - \033X'.[$dv.sector.knownname]"/>
+						</do_if>
+						<remove_value name="$beacon"/>
+					</do_if>
 				</do_for_each>
 			</do_if>
 
@@ -201,7 +208,6 @@
 				<param name="debugchance" value="$debugchance"/>
 			</run_script>
 			<remove_value name="$speakline"/>
-			<wait min="1h" max ="2h"/>
 
 			<do_if value="this.assignedcontrolled.order and (this.assignedcontrolled.order == this.assignedcontrolled.defaultorder)">
 				<!-- defaultorder is no longer valid or was allowed to finish. should get a new default order. -->

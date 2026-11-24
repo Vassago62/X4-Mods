@@ -8,6 +8,5 @@
     <Xml Include="libraries\equipmentmods.xml" />
     <Xml Include="libraries\stats.xml" />
     <Xml Include="md\setup_cheats.xml" />
-    <Xml Include="md\setup.xml" />
   </ItemGroup>
 </Project>
