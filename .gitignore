@@ -56,6 +56,18 @@ __pycache__/
 !/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_m/ship_gen_m_yacht_01.xml
 !/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_m/macros/ship_gen_m_yacht_01_a_macro.xml
 !/VS_DLCPatches/extensions/ego_dlc_pirate/assets/units/size_xl/ship_pir_xl_battleship_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_mini_02/assets/props/engines/engine_gen_m_corvette_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_mini_02/assets/props/surfaceelements/shield_gen_m_corvette_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_mini_02/assets/units/size_m/ship_gen_m_corvette_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_mini_02/assets/units/size_m/ship_gen_m_corvette_02.xml
+!/VS_DLCPatches/extensions/ego_dlc_timelines/assets/props/engines/engine_gen_s_racer_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_timelines/assets/props/surfaceelements/shield_gen_s_racer_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_timelines/assets/props/surfaceelements/shield_ter_s_xperimental_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_timelines/assets/units/size_s/ship_arg_s_racer_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_timelines/assets/units/size_s/ship_gen_s_racer_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_timelines/assets/units/size_s/ship_par_s_racer_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_timelines/assets/units/size_s/ship_tel_s_racer_01.xml
+!/VS_YachtWeaponTest/extensions/ego_dlc_pirate/assets/units/size_m/ship_gen_m_yacht_01.xml
 # Not a diff and authorship unconfirmed: stays unpublished.
 /VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/capital/weapon_pir_xl_battleship_01_mk1.xml
 *.xmf

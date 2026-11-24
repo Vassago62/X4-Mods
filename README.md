@@ -25,8 +25,8 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 12) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 6) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
+| Player Shipyard (version 13) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| DLC Patches (version 7) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, and normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 2) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -547,8 +547,11 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 6. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 7. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
+
+The Envoy Pack (`ego_dlc_mini_02`) is optional. Its patches are expected to do
+nothing without it. Not yet tested in game.
 
 The Ventures extension is optional. The game loads it only when its online
 validation succeeds, so it can be installed and still not be loaded. The game
@@ -581,15 +584,74 @@ through this mod, without Ventures loaded, is not yet tested.
     turrets, as well as its own.
   - Its shield and engine slots take standard XL shields and engines, as well as
     its own.
-- Yacht:
-  - Its engine and shield slots take only the yacht's own parts, as before.
+- Yacht (Astrid):
+  - Its engine, shield and turret slots take the yacht's own parts, and also
+    the normal gear of their size. See "Gear for each ship class".
   - Its turret slots take the yacht turret and the Pirate battleship gatling
     turret. The second turret slot now takes the yacht turret, like the other
-    five. Standard medium turrets do not fit.
-  - Its two weapon slots take only the yacht's own weapon. Standard medium
-    weapons do not fit. The yacht has custom weapon animations, so standard
-    weapon models cannot be used on it. Custom yacht weapons are planned for a
-    later task.
+    five.
+  - Its two weapon slots still take only the yacht's own weapon. Normal medium
+    weapons do not fit them. The yacht has custom weapon animations, so standard
+    weapon models may not sit right in its hatches. Whether they can be made to
+    fit is for the test in "Yacht weapon test".
+
+### Gear for each ship class
+
+Version 7 changes the tags of some engines, shields, turrets and ship slots,
+and the ware tags of the yacht and the four racers. It also grants one more
+racing engine blueprint and adds the Envoy Pack as an optional dependency. It
+changes no stats, prices or models. The changes let the normal gear of a class
+fit more ships.
+
+- Gear that now fits the ships of its size. Xenon and Khaak ships do not take it.
+  - The Astrid yacht's engine, shield and turret (M). The turret fits the
+    medium turret slots that are unhittable. Those are on M ships only, not on
+    L or XL ships.
+  - The Envoy engines and shield (M).
+  - The racing engines and shields (S).
+  - The Xperimental shield (S).
+- Ships that now take normal gear of their class:
+  - The Astrid yacht: its engine, shield and turret slots.
+  - The Envoy and the Cypher: their engine and shield slots.
+  - The four racers (Dart, Elite Sport, Theseus Sport and Kestrel Sport): their
+    engine and shield slots.
+- Slots that were mandatory stay mandatory. Other gear can be fitted in them,
+  but a mandatory slot cannot be left empty.
+- The yacht and the four racers have the ware tag `allowloadoutoverride`.
+  According to the game's UI files, without it the equipment screen lists only
+  the default loadout of these ships. The tag is expected to show the full list.
+  This is not yet tested in game.
+- NPC ships may also use the opened gear. This is inferred from the files, not
+  tested.
+- Opening a slot does not make the gear obtainable. Where each opened item comes from:
+  - The Astrid engine, shield and turret belong to the Loanshark faction. The
+    Pirate DLC grants their blueprints together with the Astrid story trophy, and
+    again at game start in the main universe when the player already has that
+    trophy. DLC Patches does not grant them. Whether the
+    Loanshark docks sell them is not yet confirmed in game.
+  - The Envoy engines and shield belong to the Argon, Ministry and Scale Plate
+    factions. They are hidden until the player has the Envoy licence
+    (`envoy_access`). The Envoy Pack adds that licence when its story starts, in
+    the main universe. DLC Patches does not grant their blueprints. The files do
+    not show how the player gets them.
+  - The racing engines and shields have no owning faction. DLC Patches grants
+    the blueprints of the four racing shields and of all five racing engines,
+    including the general racing engine Mk1, `engine_gen_s_racer_01_mk1`. Like
+    the other Timelines blueprints, they are granted on a new game and on every
+    load, only when the player does not already have them. Existing saves get
+    them on their next load. Not yet tested in game.
+  - The Xperimental shield belongs to the Terran faction. DLC Patches grants its
+    blueprint.
+- Not changed, and kept as before:
+  - The yacht's two main weapons. Only the yacht weapon test can change that.
+  - The Manticore's turret slots. They still take only the scrap beam. The
+    planned change was dropped. The scrap beam is the Manticore's tow beam, and
+    normal turrets in those slots could stop NPC Manticores from salvaging. Its
+    engine and shield slots already took normal M gear. They now also take the
+    opened Envoy and Astrid engines and shields.
+  - Ship-specific main weapons, and the Terran high-power S and M weapons.
+  - The Ventures engine and laser, the Xperimental plasma gun and the Manticore
+    scrap beam. Each has its own visible model, so they wait for a visual test.
 
 ### Timelines ships
 
@@ -610,8 +672,9 @@ limit. Each ship has the owner faction in this table.
 - The ships lose the game's build limit. They also lose the exclusion from
   custom game starts, so they can appear there. Not yet tested in game.
 - The Sapporo's slots are not changed. The four racers (Dart, Elite Sport,
-  Theseus Sport and Kestrel Sport) take only racer engines and racer shields in
-  their engine and shield slots.
+  Theseus Sport and Kestrel Sport) take racer engines and racer shields in
+  their engine and shield slots, and also the normal S engines and shields of
+  their class. See "Gear for each ship class".
 - The owner is set on these eight ships only. No equipment changes owner.
 - Expected, but not yet confirmed in game:
   - A faction's representative lists the blueprints of that faction's ships.
@@ -623,7 +686,7 @@ limit. Each ship has the owner faction in this table.
 ### Blueprints
 
 - DLC Patches grants the blueprint for the Pirate battleship gatling turret.
-- It also grants 38 Timelines blueprints: the eight ships above and their 30
+- It also grants 39 Timelines blueprints: the eight ships above and their 31
   pieces of equipment, such as engines, shields, weapons, turrets and missiles.
 - The grant runs on a new game and on every load of a save. Saves made before
   this version should get the grant on their next load. Not yet tested in game.
@@ -663,26 +726,75 @@ This part makes the Ventures ships and equipment usable. It needs the Ventures e
 
 ### Yacht patch files held back
 
-Four yacht patch files are in the repository and listed in the project. The
-build does not install them. Each one has a reason:
+Two yacht patch files are in the repository and listed in the project. The
+build does not install them. The yacht engine and yacht shield patches are
+installed; see "What it changes". The DLC Patches project lists 119 items, and
+the build installs 117 of them. Each held-back file has a reason:
 
 - `ship_gen_m_yacht_01_a_macro.xml`: removes the yacht's default loadout. The
   Pirate story creates yachts without a loadout of their own, so they rely on the
   default one. Installing this file could leave them without engines, shields or
   weapons.
-- `engine_gen_m_yacht_01_mk1.xml`: would make the yacht engine fit every M ship.
 - `weapon_gen_m_yacht_01_mk1.xml`: would make the yacht weapon fit Khaak and
-  Xenon M ships.
-- `shield_gen_m_yacht_01_mk1.xml`: is empty. Its only change is commented out.
+  Xenon M ships. Whether normal medium weapons can fit the yacht is for the test
+  in "Yacht weapon test".
 
 ### Player Shipyard
 
 - Player Shipyard lists DLC Patches as an optional dependency. Its game starts
   list the Pirate battleship gatling turret, and only DLC Patches defines that
   turret. What a game start does without DLC Patches is not yet tested in game.
+- The medium laser turret uses the Argon medium laser turret model. This applies
+  to its M-ship version and to its large-ship (hittable) version. The stats are
+  unchanged. Before, the M-ship version fitted only four Xenon ships, so none of
+  your ships could take it. Both macros are local-only files. See "What is not in
+  this repository".
 
 Nothing in this section is tested in game yet. The open points are listed in
 "Known limitations".
+
+## Yacht weapon test
+
+`VS_YachtWeaponTest` is a test only. It lets normal medium weapons fit the
+yacht's two main weapon slots, so you can see how they look and fire there.
+
+- The normal build never installs it. It is not in the Visual Studio solution.
+  You copy it by hand, as described below.
+- It needs DLC Patches and the Pirate DLC. It starts switched off.
+- You need an Astrid in your game, and normal medium weapons to fit on it. A
+  new creative custom game will do. Add the Astrid as a player-owned ship, and
+  make sure the start gives you the blueprints or wares of a few normal medium
+  weapons. For example: the M Bolt Repeater Mk1 and the M Beam Emitter Mk1 (base
+  game), and the BOR M Ion Pulse Railgun Mk1 (needs the Boron DLC). How to set
+  this up in the start is not yet tested.
+
+To install:
+
+1. Copy the folder into the game's `extensions` folder, under the name
+   `YachtWeaponTest`. Leave out the `.xsd` files. Replace `<repo>` with the
+   path to your copy of this repository, and `<game folder>` with your X4
+   Foundations folder:
+
+   `robocopy "<repo>\VS_YachtWeaponTest" "<game folder>\extensions\YachtWeaponTest" /E /XF *.xsd`
+
+   Robocopy exits with code 1 when it has copied files. That is normal.
+2. Start the game. Open the Extensions menu, switch on "Yacht Weapon Test",
+   and restart the game.
+3. Use a throwaway save: a new creative custom game, or a copy of a save you do
+   not need. Open the yacht's two weapon slots. When the test works, they list
+   normal medium weapons as well as the yacht's own weapon.
+4. Fit a normal medium weapon in both slots. Check it in the ship configuration
+   and in flight.
+
+To remove the test:
+
+1. Refit the yacht's own weapon in both slots.
+2. Switch off "Yacht Weapon Test" in the Extensions menu, and delete the folder
+   `<game folder>\extensions\YachtWeaponTest`.
+3. Do not keep the test save.
+
+Warning: use a throwaway save only. A save made with normal weapons on the yacht,
+and then loaded with the test switched off, has not been tested.
 
 ## Install and build
 
@@ -718,6 +830,9 @@ game folder.
 
 Player Shipyard needs the Terran, Split, Pirate, Boron and Timelines DLCs. Boron
 is new in version 4 of Player Shipyard. Timelines is new in version 6.
+
+The Envoy Pack is optional for DLC Patches. Its patches are expected to do
+nothing without it. See "DLC Patches".
 
 Ventures is optional for DLC Patches and for Player Shipyard. The Ventures ships, the Ventures equipment, their blueprints and their "Player" recipes need the extension loaded.
 
@@ -1047,8 +1162,25 @@ that are not in the clone, so a build from a clone may report missing files.
 - Ventures: the game loads the Ventures extension only when its online check succeeds. In testing, the extension was installed but not loaded. Without it, DLC Patches should still load and its other content should work. The Ventures changes should then match nothing. This is expected from the guards. It is not yet tested in game, and whether the log shows errors for the missing Ventures wares is not yet known.
 - Ventures: loading, without the Ventures extension loaded, a save that contains Yasur ships built through this mod is not yet tested.
 - DLC Patches: the yacht keeps its default loadout, because its macro is held
-  back. Standard medium turrets and weapons do not fit the yacht. Custom yacht
-  weapons are planned for a later task.
+  back. Normal medium weapons still do not fit its two main weapon slots. The
+  yacht weapon test decides whether they can. If they cannot, custom yacht
+  weapons would be a later task.
+- DLC Patches version 7: the gear and slot changes in "Gear for each ship class"
+  are not yet tested in game. Check the gear lists in the ship configuration.
+  Check the look of normal turrets in the yacht's hatches, and of the yacht
+  turret on other M ships. Check that the engines and shields on the yacht,
+  Envoy, Cypher and racers keep the ship's own engine flames and animations.
+  Check that mandatory slots still cannot be left empty.
+- DLC Patches: the tag `allowloadoutoverride` on the yacht and the four racers
+  is not yet tested in game. The files do not show whether it also changes the
+  loadout of yachts and racers that story scripts or NPC factions create.
+- DLC Patches: the Envoy Pack patches are expected to do nothing without the
+  Envoy Pack. The log may show an error instead. Not yet tested in game.
+- DLC Patches: opening a slot does not make the gear obtainable. Whether the
+  factions' docks stock the opened gear is not yet confirmed in game.
+- Player Shipyard: the medium laser turret's Argon model is not yet checked in
+  game. In an existing save, the large-ship version is expected to show the Argon
+  model after the update. Its name and ware do not change. Not yet tested.
 - DLC Patches: the cargo on Player Shipyard Mk2 ships is not yet tested in game.
 - Timelines ships: nothing in this change is tested in game. Check the load, the
   blueprints, the builds, the flight and the custom game starts.
@@ -1059,7 +1191,7 @@ that are not in the clone, so a build from a clone may report missing files.
   missiles have no faction owner. Whether to change this is decided after the
   playtest.
 - On the first load the game shows its blueprint notification. It lists at most
-  12 entries, so not all 38 new blueprints may be named. Not yet confirmed in
+  12 entries, so not all granted blueprints may be named. Not yet confirmed in
   game.
 - The Mk2 Sapporo and Odachi have the standard and the Player build recipes. They
   do not have the Terran build recipe that the Timelines DLC gives the Sapporo
@@ -1146,6 +1278,41 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-24: class-wide gear and yacht weapon test
+
+- DLC Patches is now version 7. Player Shipyard is now version 13.
+- Changed: DLC Patches lists the Envoy Pack (`ego_dlc_mini_02`) as an optional
+  dependency. Its patches are expected to do nothing without it.
+- Changed: the Astrid yacht's engine, shield and turret, the Envoy engines and
+  shield, the racing engines and shields and the Xperimental shield now fit the
+  ships of their size. Their stats are unchanged. Xenon and Khaak ships do not
+  take them.
+- Changed: the Astrid yacht (engine, shield and turret slots), the Envoy and the
+  Cypher (engine and shield slots) and the four racers (engine and shield slots)
+  take the normal gear of their size. Mandatory slots stay mandatory.
+- Changed: the yacht and the four racers have the ware tag
+  `allowloadoutoverride`. It is expected to show the full equipment list, not
+  only the default loadout.
+- Changed: DLC Patches now also grants the blueprint of the general racing
+  engine Mk1, `engine_gen_s_racer_01_mk1`, the fifth racing engine.
+- Changed: the yacht engine and yacht shield patches are now installed. Two yacht
+  patch files stay held back.
+- Changed: the medium laser turret of Player Shipyard uses the Argon medium laser
+  turret model, in its M-ship and large-ship versions. The stats are unchanged.
+  The two macros are local-only files.
+- New: `VS_YachtWeaponTest`, a test that lets normal medium weapons fit the
+  yacht's two main weapon slots. It starts off and is not in the normal build.
+  See "Yacht weapon test".
+- Not changed: the yacht's two main weapons, the Manticore's turret slots,
+  ship-specific main weapons, the Terran high-power S and M weapons, and the
+  Ventures engine and laser, the Xperimental plasma gun and the Manticore scrap
+  beam.
+- Old saves: not yet tested in game.
+- Checked outside the game only. Not yet playtested.
+- Only the playtest can show: the look of normal turrets in the yacht's hatches
+  and of the yacht turret on other ships; whether the patches for DLC
+  sub-folders apply; and whether the `allowloadoutoverride` tag works.
 
 ### 2026-11-24: Player Shipyard ship rebalance
 

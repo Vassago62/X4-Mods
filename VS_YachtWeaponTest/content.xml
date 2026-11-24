@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content name="Yacht Weapon Test" id="vs_1000006" author="Vassago" version="1" date="2026-11-24" save="0" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots." enabled="0">
+  <dependency id="ego_dlc_pirate" optional="false"/>
+  <dependency id="vs_1000004" optional="false"/>
+  <text language="7" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+  <text language="86" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+  <text language="33" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+  <text language="34" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+  <text language="39" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+  <text language="44" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+  <text language="49" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+  <text language="88" name="Yacht Weapon Test" description="Test only: lets normal medium weapons fit the Astrid yacht's two main weapon slots."></text>
+</content>

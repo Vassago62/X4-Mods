@@ -2,14 +2,14 @@
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
 	<replace sel="//ware[@id='ship_pir_xl_battleship_01_a']/@tags">ship</replace>
 	<!--<replace sel="//ware[@id='ship_pir_l_scavenger_01_a_storyhighcapacity']/@tags">ship</replace>-->
-	<replace sel="//ware[@id='ship_gen_m_yacht_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_gen_m_yacht_01_a']/@tags">allowloadoutoverride ship</replace>
 	<replace sel="//ware[@id='ship_spl_xl_carrier_01_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_bor_m_corvette_02_a']/@tags">ship</replace>
 	<!-- TIMELINES -->
-	<replace sel="//ware[@id='ship_arg_s_racer_01_a']/@tags">ship</replace>
-	<replace sel="//ware[@id='ship_gen_s_racer_01_a']/@tags">ship</replace>
-	<replace sel="//ware[@id='ship_par_s_racer_01_a']/@tags">ship</replace>
-	<replace sel="//ware[@id='ship_tel_s_racer_01_a']/@tags">ship</replace>
+	<replace sel="//ware[@id='ship_arg_s_racer_01_a']/@tags">allowloadoutoverride ship</replace>
+	<replace sel="//ware[@id='ship_gen_s_racer_01_a']/@tags">allowloadoutoverride ship</replace>
+	<replace sel="//ware[@id='ship_par_s_racer_01_a']/@tags">allowloadoutoverride ship</replace>
+	<replace sel="//ware[@id='ship_tel_s_racer_01_a']/@tags">allowloadoutoverride ship</replace>
 	<replace sel="//ware[@id='ship_ter_l_flagship_01_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_ter_m_corvette_02_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_ter_s_fighter_04_a']/@tags">ship</replace>

@@ -200,8 +200,21 @@
     <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_xl_resupplier_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <!-- Deliberately not deployed: this patch would make the yacht engine fit every M ship. -->
-    <Xml Include="extensions\ego_dlc_pirate\assets\props\engines\engine_gen_m_yacht_01_mk1.xml" />
+    <Xml Include="extensions\ego_dlc_mini_02\assets\props\engines\engine_gen_m_corvette_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_mini_02\assets\props\surfaceelements\shield_gen_m_corvette_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_mini_02\assets\units\size_m\ship_gen_m_corvette_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_mini_02\assets\units\size_m\ship_gen_m_corvette_02.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\engines\engine_gen_m_yacht_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="extensions\ego_dlc_pirate\assets\props\engines\engine_pir_xl_battleship_01_allround_01_mk1.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -229,8 +242,9 @@
     <Xml Include="extensions\ego_dlc_pirate\assets\props\storagemodules\macros\storage_pir_xl_battleship_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <!-- Deliberately not deployed: this patch is empty (its only operation is commented out). -->
-    <Xml Include="extensions\ego_dlc_pirate\assets\props\surfaceelements\shield_gen_m_yacht_01_mk1.xml" />
+    <Xml Include="extensions\ego_dlc_pirate\assets\props\surfaceelements\shield_gen_m_yacht_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="extensions\ego_dlc_pirate\assets\props\surfaceelements\shield_pir_xl_battleship_01_standard_01_mk1.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -353,6 +367,27 @@
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="extensions\ego_dlc_terran\assets\units\size_xl\macros\storage_ter_xl_resupplier_01_a_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\props\engines\engine_gen_s_racer_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\props\surfaceelements\shield_gen_s_racer_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\props\surfaceelements\shield_ter_s_xperimental_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_arg_s_racer_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_gen_s_racer_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_par_s_racer_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_tel_s_racer_01.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
     <Xml Include="content.xml">

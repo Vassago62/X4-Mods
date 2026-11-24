@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_weapon_01']/@tags">weapon medium standard advanced combat mandatory ship_gen_m_yacht_01 symmetry symmetry_left</replace>
+	<replace sel="//component[@name='ship_gen_m_yacht_01']/connections/connection[@name='con_weapon_02']/@tags">weapon medium standard advanced combat mandatory ship_gen_m_yacht_01 symmetry symmetry_right</replace>
+</diff>

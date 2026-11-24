@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='ship_gen_m_corvette_02']/connections/connection[@name='con_engine_01']/@tags">advanced engine medium ship_gen_m_corvette_01</replace>
+	<replace sel="//component[@name='ship_gen_m_corvette_02']/connections/connection[@name='con_engine_02']/@tags">advanced engine medium ship_gen_m_corvette_01</replace>
+	<replace sel="//component[@name='ship_gen_m_corvette_02']/connections/connection[@name='con_engine_03']/@tags">advanced engine medium ship_gen_m_corvette_01</replace>
+	<replace sel="//component[@name='ship_gen_m_corvette_02']/connections/connection[@name='con_engine_04']/@tags">advanced engine medium ship_gen_m_corvette_01</replace>
+	<replace sel="//component[@name='ship_gen_m_corvette_02']/connections/connection[@name='con_shield_01']/@tags">advanced medium shield ship_gen_m_corvette_01 unhittable</replace>
+	<replace sel="//component[@name='ship_gen_m_corvette_02']/connections/connection[@name='con_shield_02']/@tags">advanced medium shield ship_gen_m_corvette_01 unhittable</replace>
+	<replace sel="//component[@name='ship_gen_m_corvette_02']/connections/connection[@name='con_shield_03']/@tags">advanced medium shield ship_gen_m_corvette_01 unhittable</replace>
+</diff>

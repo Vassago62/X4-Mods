@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
-	<!--<replace sel="//component[@name='shield_gen_m_yacht_01_mk1']/connections/connection[@name='con_shieldgen_01']/@tags">component mandatory medium shield ship_gen_m_yacht_01 unhittable</replace>-->
+	<replace sel="//component[@name='shield_gen_m_yacht_01_mk1']/connections/connection[@name='con_shieldgen_01']/@tags">advanced component medium shield unhittable</replace>
 </diff>

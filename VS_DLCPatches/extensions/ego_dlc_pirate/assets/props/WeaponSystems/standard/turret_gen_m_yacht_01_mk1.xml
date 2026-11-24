@@ -1,4 +1,4 @@
 <?xml version="1.0"?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
-	<replace sel="//component[@name='turret_gen_m_yacht_01_mk1']/connections/connection[@name='con_turret_01']/@tags">turret medium standard mandatory ship_gen_m_yacht_01 unhittable component</replace>
+	<replace sel="//component[@name='turret_gen_m_yacht_01_mk1']/connections/connection[@name='con_turret_01']/@tags">advanced combat turret medium unhittable component</replace>
 </diff>

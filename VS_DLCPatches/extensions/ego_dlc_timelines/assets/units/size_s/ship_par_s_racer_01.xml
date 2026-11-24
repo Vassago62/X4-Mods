@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='ship_par_s_racer_01']/connections/connection[@name='con_engine_01_racer']/@tags">advanced engine small small_racer</replace>
+	<replace sel="//component[@name='ship_par_s_racer_01']/connections/connection[@name='con_engine_02_racer']/@tags">advanced engine small small_racer</replace>
+	<replace sel="//component[@name='ship_par_s_racer_01']/connections/connection[@name='con_shield_01_racer']/@tags">advanced shield small small_racer</replace>
+</diff>
