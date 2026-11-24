@@ -12240,14 +12240,92 @@
 		</ware>
 
 		<!--Shields-->
-		<ware id="shield_pla_l_standard_01_mk4" name="{414161,3034}" description="{414161,3032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="121525" average="135028" max="148531" />
+		<ware id="shield_pla_l_standard_01_mk1" name="{414161,3014}" description="{414161,3012}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="41386" average="45984" max="50582" />
+			<production time="20" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="1" />
+					<ware ware="energycells" amount="107" />
+					<ware ware="metallicmicrolattice" amount="15" />
+					<ware ware="siliconcarbide" amount="2" />
+				</primary>
+			</production>
+			<production time="20" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="184" />
+					<ware ware="helium" amount="12" />
+					<ware ware="hydrogen" amount="23" />
+					<ware ware="methane" amount="19" />
+					<ware ware="ore" amount="40" />
+					<ware ware="silicon" amount="50" />
+				</primary>
+			</production>
+			<component ref="shield_pla_l_standard_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_l_standard_01_mk2" name="{414161,3024}" description="{414161,3022}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="110765" average="123072" max="135379" />
 			<production time="20" amount="1" method="default" name="{20206,101}">
 				<primary>
 					<ware ware="computronicsubstrate" amount="2" />
-					<ware ware="energycells" amount="316" />
-					<ware ware="metallicmicrolattice" amount="43" />
-					<ware ware="siliconcarbide" amount="5" />
+					<ware ware="energycells" amount="288" />
+					<ware ware="metallicmicrolattice" amount="39" />
+					<ware ware="siliconcarbide" amount="4" />
+				</primary>
+			</production>
+			<production time="20" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="456" />
+					<ware ware="helium" amount="31" />
+					<ware ware="hydrogen" amount="47" />
+					<ware ware="methane" amount="38" />
+					<ware ware="ore" amount="82" />
+					<ware ware="silicon" amount="99" />
+				</primary>
+			</production>
+			<component ref="shield_pla_l_standard_01_mk2_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.31" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_l_standard_01_mk3" name="{414161,3044}" description="{414161,3042}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="143197" average="159108" max="175019" />
+			<production time="20" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="3" />
+					<ware ware="energycells" amount="372" />
+					<ware ware="metallicmicrolattice" amount="51" />
+					<ware ware="siliconcarbide" amount="6" />
+				</primary>
+			</production>
+			<production time="20" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="613" />
+					<ware ware="helium" amount="40" />
+					<ware ware="hydrogen" amount="70" />
+					<ware ware="methane" amount="58" />
+					<ware ware="ore" amount="121" />
+					<ware ware="silicon" amount="149" />
+				</primary>
+			</production>
+			<component ref="shield_pla_l_standard_01_mk3_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.41" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_l_standard_01_mk4" name="{414161,3034}" description="{414161,3032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="175629" average="195143" max="214657" />
+			<production time="20" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="3" />
+					<ware ware="energycells" amount="456" />
+					<ware ware="metallicmicrolattice" amount="62" />
+					<ware ware="siliconcarbide" amount="7" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12255,12 +12333,12 @@
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="494" />
-					<ware ware="helium" amount="34" />
-					<ware ware="hydrogen" amount="47" />
-					<ware ware="methane" amount="48" />
-					<ware ware="ore" amount="83" />
-					<ware ware="silicon" amount="106" />
+					<ware ware="energycells" amount="718" />
+					<ware ware="helium" amount="49" />
+					<ware ware="hydrogen" amount="70" />
+					<ware ware="methane" amount="67" />
+					<ware ware="ore" amount="124" />
+					<ware ware="silicon" amount="156" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12275,13 +12353,13 @@
 		</ware>
 
 		<ware id="shield_pla_l_standard_01_mk5" name="{414161,3074}" description="{414161,3072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="473899" average="526554" max="579209" />
+			<price min="684881" average="760979" max="837077" />
 			<production time="20" amount="1" method="default" name="{20206,101}" dismantlefactor="1.47">
 				<primary>
-					<ware ware="computronicsubstrate" amount="12" />
-					<ware ware="energycells" amount="1628" />
-					<ware ware="metallicmicrolattice" amount="173" />
-					<ware ware="siliconcarbide" amount="24" />
+					<ware ware="computronicsubstrate" amount="17" />
+					<ware ware="energycells" amount="2353" />
+					<ware ware="metallicmicrolattice" amount="250" />
+					<ware ware="siliconcarbide" amount="35" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12289,12 +12367,12 @@
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="2603" />
-					<ware ware="helium" amount="137" />
-					<ware ware="hydrogen" amount="282" />
-					<ware ware="methane" amount="230" />
-					<ware ware="ore" amount="475" />
-					<ware ware="silicon" amount="595" />
+					<ware ware="energycells" amount="3748" />
+					<ware ware="helium" amount="198" />
+					<ware ware="hydrogen" amount="399" />
+					<ware ware="methane" amount="335" />
+					<ware ware="ore" amount="675" />
+					<ware ware="silicon" amount="850" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12309,13 +12387,13 @@
 		</ware>
 
 		<ware id="shield_pla_l_standard_01_mk6" name="{414161,3084}" description="{414161,3082}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="1217950" average="1353278" max="1488606" />
+			<price min="1760189" average="1955765" max="2151342" />
 			<production time="40" amount="1" method="default" name="{20206,101}" dismantlefactor="1.47">
 				<primary>
-					<ware ware="computronicsubstrate" amount="48" />
-					<ware ware="energycells" amount="6343" />
-					<ware ware="metallicmicrolattice" amount="676" />
-					<ware ware="siliconcarbide" amount="95" />
+					<ware ware="computronicsubstrate" amount="69" />
+					<ware ware="energycells" amount="9167" />
+					<ware ware="metallicmicrolattice" amount="976" />
+					<ware ware="siliconcarbide" amount="137" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_03" />
@@ -12323,12 +12401,12 @@
 			</production>
 			<production time="40" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="10208" />
-					<ware ware="helium" amount="535" />
-					<ware ware="hydrogen" amount="1127" />
-					<ware ware="methane" amount="910" />
-					<ware ware="ore" amount="1896" />
-					<ware ware="silicon" amount="2373" />
+					<ware ware="energycells" amount="14734" />
+					<ware ware="helium" amount="772" />
+					<ware ware="hydrogen" amount="1619" />
+					<ware ware="methane" amount="1313" />
+					<ware ware="ore" amount="2726" />
+					<ware ware="silicon" amount="3414" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_03" />
@@ -12342,14 +12420,87 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_m_standard_01_mk4" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="44428" average="49364" max="54300" />
+		<ware id="shield_pla_m_standard_01_mk1" name="{414161,2014}" description="{414161,2012}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="16174" average="17971" max="19768" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="16" />
+					<ware ware="metallicmicrolattice" amount="2" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="19" />
+					<ware ware="helium" amount="2" />
+					<ware ware="ore" amount="1" />
+				</primary>
+			</production>
+			<component ref="shield_pla_m_standard_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_m_standard_01_mk2" name="{414161,2024}" description="{414161,2022}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="33385" average="37094" max="40804" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
 					<ware ware="computronicsubstrate" amount="1" />
-					<ware ware="energycells" amount="43" />
+					<ware ware="energycells" amount="32" />
+					<ware ware="metallicmicrolattice" amount="5" />
+					<ware ware="siliconcarbide" amount="1" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="90" />
+					<ware ware="helium" amount="4" />
+					<ware ware="hydrogen" amount="23" />
+					<ware ware="methane" amount="10" />
+					<ware ware="ore" amount="37" />
+					<ware ware="silicon" amount="42" />
+				</primary>
+			</production>
+			<component ref="shield_pla_m_standard_01_mk2_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.31" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_m_standard_01_mk3" name="{414161,2044}" description="{414161,2042}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="46923" average="52137" max="57351" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="1" />
+					<ware ware="energycells" amount="46" />
 					<ware ware="metallicmicrolattice" amount="6" />
 					<ware ware="siliconcarbide" amount="1" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="106" />
+					<ware ware="helium" amount="5" />
+					<ware ware="hydrogen" amount="23" />
+					<ware ware="methane" amount="10" />
+					<ware ware="ore" amount="37" />
+					<ware ware="silicon" amount="42" />
+				</primary>
+			</production>
+			<component ref="shield_pla_m_standard_01_mk3_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.41" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_m_standard_01_mk4" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="60461" average="67179" max="73897" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="2" />
+					<ware ware="energycells" amount="59" />
+					<ware ware="metallicmicrolattice" amount="8" />
+					<ware ware="siliconcarbide" amount="2" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12357,12 +12508,12 @@
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="103" />
-					<ware ware="helium" amount="5" />
-					<ware ware="hydrogen" amount="23" />
-					<ware ware="methane" amount="10" />
-					<ware ware="ore" amount="37" />
-					<ware ware="silicon" amount="42" />
+					<ware ware="energycells" amount="174" />
+					<ware ware="helium" amount="6" />
+					<ware ware="hydrogen" amount="47" />
+					<ware ware="methane" amount="19" />
+					<ware ware="ore" amount="73" />
+					<ware ware="silicon" amount="85" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12377,13 +12528,13 @@
 		</ware>
 
 		<ware id="shield_pla_m_standard_01_mk5" name="{414161,2074}" description="{414161,2072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="199759" average="221954" max="244149" />
+			<price min="271846" average="302051" max="332256" />
 			<production time="10" amount="1" method="default" name="{20206,101}" dismantlefactor="1.79">
 				<primary>
-					<ware ware="computronicsubstrate" amount="5" />
-					<ware ware="energycells" amount="660" />
-					<ware ware="metallicmicrolattice" amount="58" />
-					<ware ware="siliconcarbide" amount="14" />
+					<ware ware="computronicsubstrate" amount="7" />
+					<ware ware="energycells" amount="898" />
+					<ware ware="metallicmicrolattice" amount="78" />
+					<ware ware="siliconcarbide" amount="20" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12391,12 +12542,12 @@
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="1079" />
-					<ware ware="helium" amount="46" />
-					<ware ware="hydrogen" amount="117" />
-					<ware ware="methane" amount="134" />
-					<ware ware="ore" amount="194" />
-					<ware ware="silicon" amount="277" />
+					<ware ware="energycells" amount="1481" />
+					<ware ware="helium" amount="62" />
+					<ware ware="hydrogen" amount="164" />
+					<ware ware="methane" amount="192" />
+					<ware ware="ore" amount="270" />
+					<ware ware="silicon" amount="390" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12410,14 +12561,87 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_m_standard_02_mk4" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="44428" average="49364" max="54300" />
+		<ware id="shield_pla_m_standard_02_mk1" name="{414161,2014}" description="{414161,2012}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="16174" average="17971" max="19768" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="16" />
+					<ware ware="metallicmicrolattice" amount="2" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="19" />
+					<ware ware="helium" amount="2" />
+					<ware ware="ore" amount="1" />
+				</primary>
+			</production>
+			<component ref="shield_pla_m_standard_02_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_m_standard_02_mk2" name="{414161,2024}" description="{414161,2022}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="33385" average="37094" max="40804" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
 					<ware ware="computronicsubstrate" amount="1" />
-					<ware ware="energycells" amount="43" />
+					<ware ware="energycells" amount="32" />
+					<ware ware="metallicmicrolattice" amount="5" />
+					<ware ware="siliconcarbide" amount="1" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="90" />
+					<ware ware="helium" amount="4" />
+					<ware ware="hydrogen" amount="23" />
+					<ware ware="methane" amount="10" />
+					<ware ware="ore" amount="37" />
+					<ware ware="silicon" amount="42" />
+				</primary>
+			</production>
+			<component ref="shield_pla_m_standard_02_mk2_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.31" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_m_standard_02_mk3" name="{414161,2044}" description="{414161,2042}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="46923" average="52137" max="57351" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="1" />
+					<ware ware="energycells" amount="46" />
 					<ware ware="metallicmicrolattice" amount="6" />
 					<ware ware="siliconcarbide" amount="1" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="106" />
+					<ware ware="helium" amount="5" />
+					<ware ware="hydrogen" amount="23" />
+					<ware ware="methane" amount="10" />
+					<ware ware="ore" amount="37" />
+					<ware ware="silicon" amount="42" />
+				</primary>
+			</production>
+			<component ref="shield_pla_m_standard_02_mk3_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.41" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_m_standard_02_mk4" name="{414161,2034}" description="{414161,2032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="60461" average="67179" max="73897" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="2" />
+					<ware ware="energycells" amount="59" />
+					<ware ware="metallicmicrolattice" amount="8" />
+					<ware ware="siliconcarbide" amount="2" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12425,12 +12649,12 @@
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="103" />
-					<ware ware="helium" amount="5" />
-					<ware ware="hydrogen" amount="23" />
-					<ware ware="methane" amount="10" />
-					<ware ware="ore" amount="37" />
-					<ware ware="silicon" amount="42" />
+					<ware ware="energycells" amount="174" />
+					<ware ware="helium" amount="6" />
+					<ware ware="hydrogen" amount="47" />
+					<ware ware="methane" amount="19" />
+					<ware ware="ore" amount="73" />
+					<ware ware="silicon" amount="85" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12445,13 +12669,13 @@
 		</ware>
 
 		<ware id="shield_pla_m_standard_02_mk5" name="{414161,2074}" description="{414161,2072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="198058" average="220064" max="242070" />
+			<price min="269531" average="299479" max="329427" />
 			<production time="10" amount="1" method="default" name="{20206,101}" dismantlefactor="1.79">
 				<primary>
-					<ware ware="computronicsubstrate" amount="5" />
-					<ware ware="energycells" amount="680" />
-					<ware ware="metallicmicrolattice" amount="72" />
-					<ware ware="siliconcarbide" amount="13" />
+					<ware ware="computronicsubstrate" amount="7" />
+					<ware ware="energycells" amount="926" />
+					<ware ware="metallicmicrolattice" amount="98" />
+					<ware ware="siliconcarbide" amount="18" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12459,12 +12683,12 @@
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="1101" />
-					<ware ware="helium" amount="57" />
-					<ware ware="hydrogen" amount="117" />
-					<ware ware="methane" amount="125" />
-					<ware ware="ore" amount="198" />
-					<ware ware="silicon" amount="269" />
+					<ware ware="energycells" amount="1510" />
+					<ware ware="helium" amount="78" />
+					<ware ware="hydrogen" amount="164" />
+					<ware ware="methane" amount="173" />
+					<ware ware="ore" amount="276" />
+					<ware ware="silicon" amount="376" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12478,12 +12702,75 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="shield_pla_s_standard_01_mk4" name="{414161,1034}" description="{414161,1032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="3617" average="4019" max="4421" />
+		<ware id="shield_pla_s_standard_01_mk1" name="{414161,1014}" description="{414161,1012}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="1901" average="2112" max="2323" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
-					<ware ware="energycells" amount="25" />
-					<ware ware="metallicmicrolattice" amount="14" />
+					<ware ware="energycells" amount="13" />
+					<ware ware="metallicmicrolattice" amount="8" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="17" />
+					<ware ware="helium" amount="6" />
+					<ware ware="ore" amount="2" />
+				</primary>
+			</production>
+			<component ref="shield_pla_s_standard_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_s_standard_01_mk2" name="{414161,1024}" description="{414161,1022}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="4579" average="5088" max="5597" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="32" />
+					<ware ware="metallicmicrolattice" amount="18" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="42" />
+					<ware ware="helium" amount="14" />
+					<ware ware="ore" amount="5" />
+				</primary>
+			</production>
+			<component ref="shield_pla_s_standard_01_mk2_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.31" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_s_standard_01_mk3" name="{414161,1044}" description="{414161,1042}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="4615" average="5128" max="5641" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="32" />
+					<ware ware="metallicmicrolattice" amount="18" />
+				</primary>
+			</production>
+			<production time="10" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="42" />
+					<ware ware="helium" amount="14" />
+					<ware ware="ore" amount="5" />
+				</primary>
+			</production>
+			<component ref="shield_pla_s_standard_01_mk3_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0.41" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="shield_pla_s_standard_01_mk4" name="{414161,1034}" description="{414161,1032}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+			<price min="4650" average="5167" max="5684" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="32" />
+					<ware ware="metallicmicrolattice" amount="19" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12491,9 +12778,9 @@
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="33" />
-					<ware ware="helium" amount="11" />
-					<ware ware="ore" amount="4" />
+					<ware ware="energycells" amount="43" />
+					<ware ware="helium" amount="15" />
+					<ware ware="ore" amount="6" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_01" />
@@ -12508,12 +12795,12 @@
 		</ware>
 
 		<ware id="shield_pla_s_standard_01_mk5" name="{414161,1074}" description="{414161,1072}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="29423" average="32692" max="35961" />
+			<price min="37829" average="42032" max="46235" />
 			<production time="10" amount="1" method="default" name="{20206,101}" dismantlefactor="1.82">
 				<primary>
-					<ware ware="energycells" amount="74" />
-					<ware ware="metallicmicrolattice" amount="22" />
-					<ware ware="siliconcarbide" amount="6" />
+					<ware ware="energycells" amount="96" />
+					<ware ware="metallicmicrolattice" amount="28" />
+					<ware ware="siliconcarbide" amount="8" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12521,11 +12808,11 @@
 			</production>
 			<production time="10" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="121" />
-					<ware ware="helium" amount="18" />
-					<ware ware="methane" amount="58" />
-					<ware ware="ore" amount="7" />
-					<ware ware="silicon" amount="43" />
+					<ware ware="energycells" amount="157" />
+					<ware ware="helium" amount="22" />
+					<ware ware="methane" amount="77" />
+					<ware ware="ore" amount="9" />
+					<ware ware="silicon" amount="58" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_02" />
@@ -12540,13 +12827,13 @@
 		</ware>
 
 		<ware id="shield_pla_s_standard_01_mk6" name="{414161,1084}" description="{414161,1082}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="143774" average="159749" max="175724" />
+			<price min="184852" average="205391" max="225930" />
 			<production time="20" amount="1" method="default" name="{20206,101}" dismantlefactor="1.82">
 				<primary>
-					<ware ware="computronicsubstrate" amount="5" />
-					<ware ware="energycells" amount="749" />
-					<ware ware="metallicmicrolattice" amount="58" />
-					<ware ware="siliconcarbide" amount="18" />
+					<ware ware="computronicsubstrate" amount="6" />
+					<ware ware="energycells" amount="963" />
+					<ware ware="metallicmicrolattice" amount="74" />
+					<ware ware="siliconcarbide" amount="23" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_03" />
@@ -12554,12 +12841,12 @@
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
-					<ware ware="energycells" amount="1200" />
-					<ware ware="helium" amount="46" />
-					<ware ware="hydrogen" amount="117" />
-					<ware ware="methane" amount="173" />
-					<ware ware="ore" amount="194" />
-					<ware ware="silicon" amount="305" />
+					<ware ware="energycells" amount="1522" />
+					<ware ware="helium" amount="59" />
+					<ware ware="hydrogen" amount="141" />
+					<ware ware="methane" amount="220" />
+					<ware ware="ore" amount="234" />
+					<ware ware="silicon" amount="377" />
 				</primary>
 				<research>
 					<ware ware="research_pla_nanite_03" />

@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 9) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships and the XL ship build module, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| Player Shipyard (version 11) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 6) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000` |
 | Cheats (version 2) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order. It can run a satellite grid, add blueprints and adjust some achievement stats. Changes some equipment mod values. | `vs_1000000` | `vs_1000003` |
 
@@ -82,6 +82,7 @@ research also gates the Mk4 to Mk6 custom engines and shields.
 | Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. Mk2 versions of the L combat ships whose blueprint you own, including the Sapporo. |
 | Nanite Production III | Nanite Production II | Mk4 production modules (8 times the speed). Mk6 shields. Mk2 versions of the XL combat ships whose blueprint you own. |
 
+- Mk1 to Mk3 shields (S, M and L) need no research and are granted from the start.
 - Each project is done at the research module of your player headquarters,
   as in vanilla. The headquarters must be unlocked first.
 - Nanite Production II and III also need the Terran computronic substrate.
@@ -174,6 +175,7 @@ build method for the module.
 - Nanite Production II gates the Mk5 engines and shields and the L Mk3 engine.
 - Nanite Production III gates the Mk6 shields (S and L).
 - The yacht engine and yacht shield are not gated.
+- Mk1 to Mk3 shields are not gated.
 - Items already fitted are not affected.
 - NPC factions are not affected, as far as the game files show. This is not yet
   confirmed in game.
@@ -955,15 +957,28 @@ that are not in the clone, so a build from a clone may report missing files.
   lower top speed and about 30% lower boost than the stock frigate with its
   combat engine. Its boost and travel values come from the matching Terran
   engine. How they work with the 9.00 engine properties is untested.
-- The mod's shields are about 20% better than the Terran shield of the same
-  size and mark. The yacht shield is compared with the Terran M mk3 shield.
-  Some shields are much weaker than before, for example the S Mk6 and yacht
-  shields. The three L shields have the disruption stability of the Terran L
-  shields.
-- Engine and shield blueprints are not granted on a new game. Their prices
-  rise in proportion to the benefit over the Terran equivalent. For example, a
-  shield about 20% better than the Terran shield costs about 1.2 times that
-  shield's price. A blueprint costs ten times the item's average price.
+- Mk1 and Mk2 shields match the Xenon shields of their size in capacity,
+  recharge and delay. Mk3 is the midpoint between the Xenon Mk2 and the Mk4 of
+  the same size. Mk4 to Mk6 have 1.2 times the capacity of the Terran shields
+  of the same size. The Mk4 recharge is 1.89 (S), 2.07 (M) and 2.27 (L) times
+  the recharge of the Terran Mk1 shield of the same size, and Mk5 and Mk6 keep
+  their Terran ratio to Mk4. Their average prices are 1.54 (S), 1.63 (M) and
+  1.73 (L) times the average price of the Terran shield of the same size and
+  mark: Mk4 against Terran Mk1, Mk5 against Terran Mk2 and Mk6 against Terran
+  Mk3. Not yet tested in game.
+  The yacht shield is compared with the Terran M mk3 shield.
+  Some shields are much weaker than before the 2026-11-21 rebalance. The S Mk6
+  capacity is 2520, against 9380 before. The yacht shield has 11664 capacity and
+  232 recharge, against 50911 and 709. The three L shields have the disruption
+  stability of the Terran L shields.
+- Mk1 to Mk3 shields are player-only. NPC equipment docks do not sell them,
+  and you build them at your own wharf, shipyard or equipment dock. Not yet
+  tested in game.
+- Engine and shield blueprints are not granted on a new game, except the Mk1
+  to Mk3 shields. Their prices rise in proportion to the benefit over the
+  Terran equivalent. For example, the S Mk4 shield costs about 1.54 times the
+  price of the Terran S Mk1 shield. A blueprint costs ten times the item's
+  average price.
   Whether Terran and Pioneer faction representatives list them is not yet
   confirmed in game.
 - Each custom engine and shield has two production recipes. The default recipe
@@ -1110,6 +1125,30 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 
 ## Changelog
+
+### 2026-11-24: Player Shipyard Mk1 to Mk3 shields
+
+- Player Shipyard is now version 11. Version 10 was a local test build, so it
+  is skipped.
+- New: 12 shields of Mk1, Mk2 and Mk3 for the S, M and L sizes. The M size has
+  two variants, which have the same capacity, recharge and delay.
+- The Mk1 and Mk2 shields match the Xenon shields of their size. The Mk3 shield
+  is the midpoint between the Xenon Mk2 and the Mk4 of its size.
+- The new shields need no research. They are player-only.
+- Changed: the recharge of the Mk4 to Mk6 shields is raised. The new recharge
+  is 119, 175 and 272 for S; 238 and 326 for M (Mk4 and Mk5); and 662, 1007 and
+  1397 for L. Their capacity is unchanged.
+- Changed: the prices and build recipes of the Mk4 to Mk6 shields rise with
+  the benefit.
+- Old saves:
+  - Fitted Mk4 to Mk6 shields are expected to take the new recharge on load.
+  - The blueprint and market prices of the Mk4 to Mk6 shields rise. For
+    example, the L Mk6 blueprint goes from about 13.5 million Cr to about
+    19.6 million Cr.
+  - The Mk1 to Mk3 blueprints are granted on the first load.
+- None of this is tested in game. Check the grant, the fit on S, M and L
+  slots, the names, icons and stats of the new shields, and the new recharge
+  of Mk4 to Mk6.
 
 ### 2026-11-23: playtest fixes
 
