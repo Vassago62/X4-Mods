@@ -6,6 +6,9 @@
 !/THIRD-PARTY-NOTICES.md
 !/VS_*/
 !/*.sln
+# Local-only test mods: never tracked, never published.
+# Keep this rule BELOW every "!/VS_*/" line: a later re-include of VS_* folders would un-ignore them.
+/VS_Local_*/
 
 # Build output and IDE state
 x64/
