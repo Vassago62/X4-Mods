@@ -67,6 +67,14 @@ __pycache__/
 !/VS_DLCPatches/extensions/ego_dlc_timelines/assets/units/size_s/ship_gen_s_racer_01.xml
 !/VS_DLCPatches/extensions/ego_dlc_timelines/assets/units/size_s/ship_par_s_racer_01.xml
 !/VS_DLCPatches/extensions/ego_dlc_timelines/assets/units/size_s/ship_tel_s_racer_01.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_s_beam_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_s_beam_01_mk2.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_s_gatling_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_s_gatling_01_mk2.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_m_beam_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_m_beam_01_mk2.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_m_gatling_01_mk1.xml
+!/VS_DLCPatches/extensions/ego_dlc_terran/assets/props/weaponsystems/highpower/weapon_ter_m_gatling_01_mk2.xml
 !/VS_YachtWeaponTest/extensions/ego_dlc_pirate/assets/units/size_m/ship_gen_m_yacht_01.xml
 # Not a diff and authorship unconfirmed: stays unpublished.
 /VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/capital/weapon_pir_xl_battleship_01_mk1.xml

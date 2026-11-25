@@ -140,6 +140,8 @@
 				<add_blueprints wares="ware.engine_pla_s_combat_01_mk5"/>
 				<add_blueprints wares="ware.engine_pla_l_allround_01_mk3"/>
 				<add_blueprints wares="ware.shield_pla_l_standard_01_mk6"/>
+				<add_blueprints wares="ware.shield_pla_m_standard_01_mk6"/>
+				<add_blueprints wares="ware.shield_pla_m_standard_02_mk6"/>
 				<add_blueprints wares="ware.shield_pla_s_standard_01_mk6"/>
 				<add_blueprints wares="ware.weapon_ter_l_destroyer_01_mk1"/>
 			</do_if>

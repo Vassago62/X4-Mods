@@ -30,8 +30,10 @@
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk5_macro.xml" />
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk4_macro.xml" />
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk5_macro.xml" />
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_01_mk6_macro.xml" />
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk4_macro.xml" />
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk5_macro.xml" />
+    <Xml Include="assets\props\SurfaceElements\macros\shield_pla_m_standard_02_mk6_macro.xml" />
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk4_macro.xml" />
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk5_macro.xml" />
     <Xml Include="assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk1_macro.xml" />
@@ -363,8 +365,10 @@
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk5_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_01_mk4_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_01_mk5_macro.gz" />
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_01_mk6_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_02_mk4_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_02_mk5_macro.gz" />
+    <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_standard_02_mk6_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_m_yacht_01_mk1_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk4_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk5_macro.gz" />

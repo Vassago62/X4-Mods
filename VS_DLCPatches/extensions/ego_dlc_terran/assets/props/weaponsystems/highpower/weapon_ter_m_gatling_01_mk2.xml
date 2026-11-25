@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='weapon_ter_m_gatling_01_mk2']/connections/connection[@name='WeaponCon_01']/@tags">advanced combat component medium weapon</replace>
+</diff>

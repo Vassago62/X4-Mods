@@ -336,6 +336,30 @@
     <Xml Include="extensions\ego_dlc_terran\assets\props\storagemodules\macros\storage_ter_s_scout_02_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_s_beam_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_s_beam_01_mk2.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_s_gatling_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_s_gatling_01_mk2.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_m_beam_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_m_beam_01_mk2.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_m_gatling_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="extensions\ego_dlc_terran\assets\props\weaponsystems\highpower\weapon_ter_m_gatling_01_mk2.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="extensions\ego_dlc_terran\assets\units\size_l\macros\storage_ter_l_destroyer_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
