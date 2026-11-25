@@ -26,7 +26,7 @@ mod's `content.xml`.
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 15) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 8) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
+| DLC Patches (version 9) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 4) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -547,7 +547,7 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 8. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 9. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
 
 The Envoy Pack (`ego_dlc_mini_02`) is optional. Its patches are expected to do
@@ -602,7 +602,8 @@ and the ware tags of the yacht and the four racers. It also grants one more
 racing engine blueprint and adds the Envoy Pack as an optional dependency. It
 changes no stats, prices or models. The changes let the normal gear of a class
 fit more ships. Version 8 also opens the eight Terran S and M beam and gatling
-weapons.
+weapons. Version 9 also opens the Gamma HEPT plasma gun to the S ships that
+take the Terran lasers. See the bullet below.
 
 - Gear that now fits the ships of its size. Xenon and Khaak ships do not take it.
   - The Astrid yacht's engine, shield and turret (M). The turret fits the
@@ -621,6 +622,16 @@ weapons.
     the Ventures tier ships, list only that loadout, so these weapons do not
     show on them. The equipment screen's label on these weapons is expected to
     change to the lasers' label. Not tested in game.
+  - The Gamma HEPT plasma gun (`ARG S Gamma HEPT Mk1`), the Xperimental
+    shuttle's gun. It fits every S ship weapon slot that takes the Terran
+    lasers, on the Xperimental shuttle and on other S ships. This is done by
+    giving the gun the same slot tags as the lasers. No ship slot is changed.
+    Its stats, price, general-use licence and Terran ownership are unchanged.
+    DLC Patches already grants its blueprint. It is listed under Argon in the
+    equipment screen's race filter, because its maker race is Argon. Its model
+    was built for the Xperimental shuttle. How it looks on other hulls is not
+    yet checked in game. No Xenon or Khaak ship takes it. Drones are not
+    expected to list it. Not tested in game.
 - Ships that now take normal gear of their class:
   - The Astrid yacht: its engine, shield and turret slots.
   - The Envoy and the Cypher: their engine and shield slots.
@@ -660,10 +671,11 @@ weapons.
     normal turrets in those slots could stop NPC Manticores from salvaging. Its
     engine and shield slots already took normal M gear. They now also take the
     opened Envoy and Astrid engines and shields.
-  - Ship-specific main weapons. The ship-specific Terran main weapons are a
-    planned follow-up, not part of version 8.
-  - The Ventures engine and laser, the Xperimental plasma gun and the Manticore
-    scrap beam. Each has its own visible model, so they wait for a visual test.
+  - Ship-specific main weapons. The Terran destroyer main battery, the
+    Asgard's main beam and the Sapporo's launcher array stay ship-only. This
+    is a deliberate choice, so they are not opened to other ships.
+  - The Ventures engine and laser and the Manticore scrap beam. Each has its
+    own visible model, so they wait for a visual test.
 
 ### Timelines ships
 
@@ -1329,6 +1341,12 @@ that are not in the clone, so a build from a clone may report missing files.
   models, mounting, muzzle and firing on the ships that now take them. Check
   the compatibility label and the equipment screen label. NPC ships may now
   fit them. This is not yet checked.
+- DLC Patches version 9: the Gamma HEPT plasma gun is not yet tested in game.
+  Check that it appears in the S ship weapon slots that take the Terran
+  lasers, on the Xperimental shuttle and on other S ships, and that no Xenon
+  or Khaak ship offers it. Check its model, mounting and firing on the hulls
+  that now take it. The game files tag the gun `missiononly`. Check whether
+  Terran shipyards sell it. NPC ships may fit it too. This is not yet checked.
 - DLC Patches: the tag `allowloadoutoverride` on the yacht and the four racers
   is not yet tested in game. The files do not show whether it also changes the
   loadout of yachts and racers that story scripts or NPC factions create.
@@ -1454,6 +1472,17 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-25: Xperimental plasma gun on S ships
+
+- DLC Patches is now version 9.
+- Changed: the Gamma HEPT plasma gun (`ARG S Gamma HEPT Mk1`), the
+  Xperimental shuttle's gun, now fits every S ship weapon slot that takes the
+  Terran lasers. Its stats, price, licence and ownership are unchanged, and
+  nothing new is granted. Its blueprint was already granted. No Xenon or Khaak
+  ship takes it. The Terran destroyer main battery, the Asgard's main beam and
+  the Sapporo's launcher array stay ship-only. Not yet tested in game.
+  See "DLC Patches".
 
 ### 2026-11-25: Terran S and M weapons on more ships, M shield Mk6
 

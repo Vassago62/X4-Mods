@@ -402,6 +402,9 @@
     <Xml Include="extensions\ego_dlc_timelines\assets\props\surfaceelements\shield_ter_s_xperimental_01.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="extensions\ego_dlc_timelines\assets\props\weaponsystems\heavy\weapon_ter_s_plasma_01_mk1.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_arg_s_racer_01.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
