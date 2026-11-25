@@ -12073,7 +12073,7 @@
 		</ware>
 		<!--GENERATED:010:ships END-->
 
-		<ware id="turret_pla_m_yacht_01_mk1" name="{20105,9004}" description="{20105,9002}" group="weapons" transport="equipment" volume="1" tags="equipment turret">
+		<ware id="turret_pla_m_yacht_01_mk1" name="{414164,9004}" description="{414164,9002}" group="weapons" transport="equipment" volume="1" tags="equipment turret">
 			<price min="81192" average="95520" max="109848" />
 			<production time="20" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -12104,7 +12104,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="turret_pla_m_yacht_02_mk1" name="{20105,9004}" description="{20105,9002}" group="weapons" transport="equipment" volume="1" tags="equipment turret">
+		<ware id="turret_pla_m_yacht_02_mk1" name="{414164,9004}" description="{414164,9002}" group="weapons" transport="equipment" volume="1" tags="equipment turret">
 			<price min="81192" average="95520" max="109848" />
 			<production time="20" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -12135,7 +12135,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="turret_pla_l_laser_01_mk1" name="{20105,5324}" description="{20105,5322}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+		<ware id="turret_pla_l_laser_01_mk1" name="{414164,5014}" description="{414164,5012}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
 			<price min="15392" average="16880" max="18368" />
 			<production time="10" amount="1" method="default" name="{20206,101}" dismantlefactor="3.17">
 				<primary>
@@ -12150,7 +12150,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="turret_pla_m_beam_02_mk1" name="{20105,4824}" description="{20105,4822}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+		<ware id="turret_pla_m_beam_02_mk1" name="{414164,4024}" description="{414164,4022}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
 			<price min="25243" average="27825" max="30407" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -12165,7 +12165,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="turret_pla_m_laser_01_mk1" name="{20105,4814}" description="{20105,4812}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+		<ware id="turret_pla_m_laser_01_mk1" name="{414164,4014}" description="{414164,4012}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
 			<price min="25242" average="27824" max="30406" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -12180,7 +12180,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="turret_pla_m_laser_02_mk1" name="{20105,4814}" description="{20105,4812}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+		<ware id="turret_pla_m_laser_02_mk1" name="{414164,4014}" description="{414164,4012}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
 			<price min="25242" average="27824" max="30406" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -12195,7 +12195,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="weapon_pla_m_laser_01_mk1" name="{20105,2414}" description="{20105,2412}" group="weapons" transport="equipment" volume="1" tags="equipment  weapon">
+		<ware id="weapon_pla_m_laser_01_mk1" name="{414164,2014}" description="{414164,2012}" group="weapons" transport="equipment" volume="1" tags="equipment  weapon">
 			<price min="26019" average="28688" max="31357" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -12210,7 +12210,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="weapon_pla_m_mining_01_mk1" name="{20105,2484}" description="{20105,2482}" group="weapons" transport="equipment" volume="1" tags="equipment  weapon">
+		<ware id="weapon_pla_m_mining_01_mk1" name="{414164,2114}" description="{414164,2112}" group="weapons" transport="equipment" volume="1" tags="equipment  weapon">
 			<price min="26019" average="28688" max="31357" />
 			<production time="10" amount="1" method="default" name="{20206,101}">
 				<primary>
@@ -12225,7 +12225,7 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="weapon_pla_s_laser_01_mk1" name="{20105,1414}" description="{20105,1412}" group="weapons" transport="equipment" volume="1" tags="equipment  weapon">
+		<ware id="weapon_pla_s_laser_01_mk1" name="{414164,1014}" description="{414164,1012}" group="weapons" transport="equipment" volume="1" tags="equipment  weapon">
 			<price min="978" average="1064" max="1150" />
 			<production time="4" amount="1" method="default" name="{20206,101}" dismantlefactor="18.93">
 				<primary>
