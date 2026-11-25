@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE icons SYSTEM "../../_X4Unpacked/libraries/icons.dtd" >
 <icons>
 	<icon name="order_traderoutine_expert" texture="assets\textures\ui\order\order_traderoutine_advanced.tga" height="32" width="32"/>
 </icons>

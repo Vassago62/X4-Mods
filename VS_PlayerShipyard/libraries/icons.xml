@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE icons SYSTEM "../../_X4Unpacked/libraries/icons.dtd" >
 <icons>
 	<!--GENERATED:009:icons BEGIN (tools\gen_production_modules.py, do not edit)-->
 	<icon name="module_prod_pla_arg_foodrations_nanite2_macro" texture="assets\textures\ui\stationmodules\prod_arg_foodrations_macro.tga" height="256" width="256"></icon>

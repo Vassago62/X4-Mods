@@ -40,7 +40,6 @@
 	<init>
 		<set_value name="$debug_path" exact="'satellite_grid'"/>
 		<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Satellite Grid script initialising...'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
-		<!--<set_order_syncpoint_reached order="this.ship.order"/>-->
 		<set_command_action commandaction="commandaction.standingby"/>
 		
 		<do_if value="$destination.{1}.isclass.sector">
@@ -86,6 +85,11 @@
 			<param name="debugchance" value="$debugchance"/>
 		</run_script>
 		
+		<!-- syncpoint reached after the first grid pass; required for infinite orders (the sub-script also marks it) -->
+		<do_if value="@this.ship.order.isinfinite">
+			<set_order_syncpoint_reached order="this.ship.order"/>
+		</do_if>
+
 		<!-- Player notification -->
 		<set_value name="$speakline" exact="10304" comment="Awaiting orders."/>
 		<run_script name="'player.interaction'">
