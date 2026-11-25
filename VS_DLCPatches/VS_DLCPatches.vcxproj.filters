@@ -29,6 +29,8 @@
     <Xml Include="extensions\ego_dlc_pirate\assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_02_mk1.xml" />
     <Xml Include="assets\props\WeaponSystems\heavy\turret_pir_m_battleship_01_gatling_01_mk1.xml" />
     <Xml Include="assets\props\WeaponSystems\heavy\macros\turret_pir_m_battleship_01_gatling_01_mk1_macro.xml" />
+    <Xml Include="assets\units\size_m\ship_xen_m_fighter_01.xml" />
+    <Xml Include="assets\units\size_m\ship_xen_m_miner_01.xml" />
     <Xml Include="md\setup_dlcpatches.xml" />
     <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_xl_resupplier_01_a_macro.xml" />
     <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_l_carrier_01_a_macro.xml" />
@@ -92,6 +94,7 @@
     <Xml Include="extensions\ego_dlc_timelines\assets\props\engines\engine_gen_s_racer_01.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\props\surfaceelements\shield_gen_s_racer_01_mk1.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\props\surfaceelements\shield_ter_s_xperimental_01.xml" />
+    <Xml Include="extensions\ego_dlc_timelines\assets\props\weaponsystems\heavy\weapon_ter_s_plasma_01_mk1.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_arg_s_racer_01.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_gen_s_racer_01.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_par_s_racer_01.xml" />

@@ -25,8 +25,8 @@ mod's `content.xml`.
 | Satellite Grid (version 4) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 15) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 9) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
+| Player Shipyard (version 16) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| DLC Patches (version 10) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 4) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -174,7 +174,7 @@ build method for the module.
   the Mk4 shields (S, M01, M02 and L), and the L Mk2 engine.
 - Nanite Production II gates the Mk5 engines and shields and the L Mk3 engine.
 - Nanite Production III gates the Mk6 shields (S, M and L).
-- The yacht engine and yacht shield are not gated.
+- The yacht engine is not gated.
 - Mk1 to Mk3 shields are not gated.
 - Items already fitted are not affected.
 - NPC factions are not affected, as far as the game files show. This is not yet
@@ -547,7 +547,7 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 9. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 10. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
 
 The Envoy Pack (`ego_dlc_mini_02`) is optional. Its patches are expected to do
@@ -603,9 +603,12 @@ racing engine blueprint and adds the Envoy Pack as an optional dependency. It
 changes no stats, prices or models. The changes let the normal gear of a class
 fit more ships. Version 8 also opens the eight Terran S and M beam and gatling
 weapons. Version 9 also opens the Gamma HEPT plasma gun to the S ships that
-take the Terran lasers. See the bullet below.
+take the Terran lasers. Version 10 also lets the Xenon P fighter and the
+Xenon miner take the advanced medium shields. See the bullets below.
 
-- Gear that now fits the ships of its size. Xenon and Khaak ships do not take it.
+- Gear that now fits the ships of its size. Xenon and Khaak ships do not take it,
+  except that the Xenon P fighter and the Xenon miner take the Astrid and Envoy
+  shields (M). See the Xenon bullet below.
   - The Astrid yacht's engine, shield and turret (M). The turret fits the
     medium turret slots that are unhittable. Those are on M ships only, not on
     L or XL ships.
@@ -637,6 +640,17 @@ take the Terran lasers. See the bullet below.
   - The Envoy and the Cypher: their engine and shield slots.
   - The four racers (Dart, Elite Sport, Theseus Sport and Kestrel Sport): their
     engine and shield slots.
+- Two Xenon ships, the Xenon P fighter (`ship_xen_m_fighter_01`) and the Xenon
+  miner (`ship_xen_m_miner_01`), from version 10 of DLC Patches. Each of their
+  two medium shield slots now also takes every shield tagged `advanced`. These
+  include the Argon, Paranid, Teladi, Split, Terran and Boron medium shields, the
+  Player Shipyard M01 shields (Mk1 to Mk6) and the Astrid shield. In all, 25
+  more shields fit, by a file simulation. Before, the slots took only the Xenon
+  and Khaak medium shields. The other Xenon ships and the Khaak ships do not
+  change. Loot and Salvage can capture Xenon ships, so this matters for a
+  captured one. NPC Xenon ships are not expected to change, because none of the
+  new shields belongs to the Xenon faction. This is inferred from the files. Not
+  tested in game.
 - Slots that were mandatory stay mandatory. Other gear can be fitted in them,
   but a mandatory slot cannot be left empty.
 - The yacht and the four racers have the ware tag `allowloadoutoverride`.
@@ -752,8 +766,8 @@ This part makes the Ventures ships and equipment usable. It needs the Ventures e
 
 Two yacht patch files are in the repository and listed in the project. The
 build does not install them. The yacht engine and yacht shield patches are
-installed; see "What it changes". The DLC Patches project lists 119 items, and
-the build installs 117 of them. Each held-back file has a reason:
+installed; see "What it changes". The DLC Patches project lists 130 items, and
+the build installs 128 of them. Each held-back file has a reason:
 
 - `ship_gen_m_yacht_01_a_macro.xml`: removes the yacht's default loadout. The
   Pirate story creates yachts without a loadout of their own, so they rely on the
@@ -765,6 +779,10 @@ the build installs 117 of them. Each held-back file has a reason:
 
 ### Player Shipyard
 
+- Version 16 removes the mod's own yacht shield, the Astrid M Shield Generator.
+  Use the game's Astrid shield instead. Ships that carry the removed shield are
+  not refitted automatically; see "Known limitations". The files are listed in
+  "Removed files: Player Shipyard yacht shield" below.
 - Player Shipyard lists DLC Patches as an optional dependency. Its game starts
   list the Pirate battleship gatling turret, and only DLC Patches defines that
   turret. What a game start does without DLC Patches is not yet tested in game.
@@ -775,9 +793,8 @@ the build installs 117 of them. Each held-back file has a reason:
   this repository".
 - Version 15 adds the M shield Mk6, in both M versions:
   `shield_pla_m_standard_01_mk6` and `shield_pla_m_standard_02_mk6`. Its
-  capacity is 11,664, its recharge 399 and its delay 12.83 s. The yacht shield
-  has the same capacity and delay, with a recharge of 232. The average price is
-  1,319,669 Cr, in a range of 1,187,702 to 1,451,636 Cr. Its build time is 20 s.
+  capacity is 11,664, its recharge 399 and its delay 12.83 s. The average price
+  is 1,319,669 Cr, in a range of 1,187,702 to 1,451,636 Cr. Its build time is 20 s.
 - Like the S and L Mk6 shields, it needs Nanite Production III. Like the other
   Mk4 to Mk6 shields, it is bought from Terran and Pioneer faction
   representatives, and its blueprint is not granted on a new game. The Cheats module blueprint option (on by default)
@@ -792,6 +809,22 @@ the build installs 117 of them. Each held-back file has a reason:
 
 Nothing in this section is tested in game yet. The open points are listed in
 "Known limitations".
+
+### Removed files: Player Shipyard yacht shield
+
+Version 16 removes the mod's own yacht shield, `shield_pla_m_yacht_01_mk1`. Its
+macro file and its icon file are no longer part of the mod.
+
+If you update an installed copy by hand, delete these two old files from the
+installed Player Shipyard folder:
+
+- `<your X4 Foundations folder>\extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_yacht_01_mk1_macro.xml`
+- `<your X4 Foundations folder>\extensions\PlayerShipyard\assets\fx\gui\textures\upgrades\shield_pla_m_yacht_01_mk1_macro.gz`
+
+The build does not delete files. Delete the two files as part of the update. If
+the macro file stays after the index is updated, it is stale but harmless. If
+the macro file is deleted but the old index entry stays, the game logs a
+"Missing component macro" error.
 
 ## Yacht weapon test
 
@@ -1211,7 +1244,9 @@ that are not in the clone, so a build from a clone may report missing files.
   option is off by default.
 - The mod's S and M engines and shields fit its S and M ships. This comes from
   the game files and is not yet confirmed in game. They no longer fit Xenon,
-  Kha'ak or XS drone slots. The two `shield_pla_m_standard_02` shields stay
+  Kha'ak or XS drone slots, except that with DLC Patches version 10 the M01
+  shields fit the Xenon P fighter and the Xenon miner (see "Gear for each ship
+  class"). The two `shield_pla_m_standard_02` shields stay
   L-ship medium shields.
 - The 11 ships use the Terran ships' flight values for acceleration factors,
   jerk and steering. Their mass and drag are changed too. Mass and forward and
@@ -1245,10 +1280,8 @@ that are not in the clone, so a build from a clone may report missing files.
   1.73 (L) times the average price of the Terran shield of the same size and
   mark: Mk4 against Terran Mk1, Mk5 against Terran Mk2 and Mk6 against Terran
   Mk3. Not yet tested in game.
-  The yacht shield is compared with the Terran M mk3 shield.
   Some shields are much weaker than before the 2026-11-21 rebalance. The S Mk6
-  capacity is 2520, against 9380 before. The yacht shield has 11664 capacity and
-  232 recharge, against 50911 and 709. The three L shields have the disruption
+  capacity is 2520, against 9380 before. The three L shields have the disruption
   stability of the Terran L shields.
 - Mk1 to Mk3 shields are player-only. NPC equipment docks do not sell them,
   and you build them at your own wharf, shipyard or equipment dock. Not yet
@@ -1354,6 +1387,11 @@ that are not in the clone, so a build from a clone may report missing files.
   Envoy Pack. The log may show an error instead. Not yet tested in game.
 - DLC Patches: opening a slot does not make the gear obtainable. Whether the
   factions' docks stock the opened gear is not yet confirmed in game.
+- DLC Patches version 10: the Xenon P fighter and the Xenon miner take the
+  advanced medium shields. This is the first patch of DLC Patches to a base-game
+  file, and it is not yet tested in game. Check that a captured one of these
+  ships takes the Astrid shield and the Player Shipyard M01 shields. Look in the
+  game's debug log for errors that name the two ships.
 - Player Shipyard: the medium laser turret's Argon model is not yet checked in
   game. In an existing save, the large-ship version is expected to show the Argon
   model after the update. Its ware id does not change. Its name changed in version 14, see the changelog. Not yet tested.
@@ -1362,10 +1400,27 @@ that are not in the clone, so a build from a clone may report missing files.
   Check their stats, their Nanite Production III gate, both build methods and
   their fit on the ships of each M version. Check the Mk5 icon and the names
   in the equipment screen.
-- Player Shipyard version 15: the M Mk6 shields have the same capacity and delay
-  as the yacht shield, with a higher recharge. The yacht shield has one mark.
-  Tiers for the yacht shield are a later task. The balance of the M Mk6 shields
-  against it is not checked in game.
+- Player Shipyard version 16: the mod's own yacht shield, the Astrid M Shield
+  Generator, is removed, with its macro, icon and text entries. Use the game's
+  Astrid shield instead. Not yet tested in game.
+  - The game's Astrid shield has the same name as the removed shield, "Astrid M
+    Shield Generator". Its price is about 75,000 Cr. The removed shield cost
+    about 970,000 Cr. Check the price when you look for it.
+  - By a file simulation, the game's Astrid shield fits 47 of the 52 M ship hulls
+    that have M shield slots. The five it does not fit are the two Khaak
+    fighters, the two Xenon corvettes and the Xenon solid miner.
+  - The points below are inferred from the files and are not tested in game.
+    Ships in old saves that carry the removed shield may show an empty shield
+    slot. On the yacht that slot is mandatory, so the ship configuration asks for
+    a shield. Refit those ships on version 15 before you update, if you can.
+    Then save and update.
+  - NPC Terran and Pioneer medium ships may also carry the removed shield,
+    because the game could choose it for them. Their factions' stock may hold it
+    too. Those ships may show empty shield slots after the update.
+  - A blueprint of the removed shield that you hold, for example from the Cheats
+    blueprint option, is expected to be dropped.
+  - The debug log may show errors that name the removed macro,
+    `shield_pla_m_yacht_01_mk1_macro`, or its text entries.
 - Timelines ships: nothing in this change is tested in game. Check the load, the
   blueprints, the builds, the flight and the custom game starts.
 - Timelines is now a required dependency of DLC Patches and Player Shipyard.
@@ -1472,6 +1527,25 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-25: Player Shipyard Astrid shield removed, two Xenon ships
+
+- Player Shipyard is now version 16. DLC Patches is now version 10.
+- Removed: the Player Shipyard Astrid M Shield Generator
+  (`shield_pla_m_yacht_01_mk1`), with its macro, icon and text entries. Use the
+  game's own Astrid shield instead. Ships that carry the removed shield are not
+  refitted automatically; see "Known limitations". Its blueprint comes from the
+  Pirate DLC's Astrid story. This mod adds no blueprint. See "Player Shipyard".
+- Changed: the Xenon P fighter and the Xenon miner take every shield tagged
+  `advanced` in their two medium shield slots. Before, they took only the Xenon
+  and Khaak medium shields. See "Gear for each ship class".
+- Save note (inferred from the files, not tested): a ship in an old save that
+  carries the removed shield, including NPC Terran and Pioneer M ships, may load
+  with an empty shield slot. Refit your own ships on version 15 before you
+  update, if you can. See "Known limitations".
+- Install note: if you update an installed copy by hand, delete the two old
+  files named in "Removed files: Player Shipyard yacht shield".
+- Checked outside the game only. Not yet playtested.
 
 ### 2026-11-25: Xperimental plasma gun on S ships
 

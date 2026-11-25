@@ -34,7 +34,6 @@
 	<entry name="shield_pla_s_standard_01_mk4_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk4_macro" />
 	<entry name="shield_pla_s_standard_01_mk5_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk5_macro" />
 	<entry name="shield_pla_s_standard_01_mk6_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_s_standard_01_mk6_macro" />
-	<entry name="shield_pla_m_yacht_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_yacht_01_mk1_macro" />
 
 	<!--Weapons-->
 	<entry name="weapon_pla_m_mining_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\WeaponSystems\mining\macros\weapon_pla_m_mining_01_mk1_macro" />

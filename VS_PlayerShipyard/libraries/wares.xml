@@ -12927,41 +12927,6 @@
 			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
-
-		<ware id="shield_pla_m_yacht_01_mk1" name="{414161,9004}" description="{414161,9002}" group="shields" transport="equipment" volume="1" tags="equipment shield">
-			<price min="872753" average="969725" max="1066698" />
-			<production time="10" amount="1" method="default" name="{20206,101}">
-				<primary>
-					<ware ware="computronicsubstrate" amount="35" />
-					<ware ware="energycells" amount="4544" />
-					<ware ware="metallicmicrolattice" amount="485" />
-					<ware ware="siliconcarbide" amount="68" />
-				</primary>
-			</production>
-			<production time="10" amount="1" method="closedloop" name="{20206,1201}">
-				<primary>
-					<ware ware="claytronics" amount="109" />
-					<ware ware="energycells" amount="2615" />
-					<ware ware="hullparts" amount="669" />
-				</primary>
-			</production>
-			<production time="10" amount="1" method="player" name="{414157,101}">
-				<primary>
-					<ware ware="energycells" amount="7342" />
-					<ware ware="helium" amount="384" />
-					<ware ware="hydrogen" amount="821" />
-					<ware ware="methane" amount="652" />
-					<ware ware="ore" amount="1380" />
-					<ware ware="silicon" amount="1721" />
-				</primary>
-			</production>
-			<component ref="shield_pla_m_yacht_01_mk1_macro" amount="1" />
-			<restriction licence="generaluseequipment" />
-			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
-			<owner faction="player" />
-		</ware>
 	</add>
 
 	<add sel="//ware[@id='satellite_mk3']">
