@@ -27,7 +27,7 @@ mod's `content.xml`.
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 17) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 11) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
-| Cheats (version 5) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
+| Cheats (version 6) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. You start it as a ship's default behaviour. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
 
@@ -1010,10 +1010,27 @@ Other changes:
 ### Cheat Script order
 
 - The order is in the Navigation category.
-- It runs once and ends. It used to repeat every 1 to 2 hours. To run it
-  again, give the order again from the order menu.
-- The game only accepts default orders that do not end on their own. So the
-  Cheat Script can no longer be set as a default behaviour.
+- It runs once and ends. It used to wait 1 to 2 hours before ending.
+
+To start it, set it as the ship's default behaviour:
+
+1. Select a ship that has a pilot, is not the ship you are flying, and has no
+   commander.
+2. Open the Behaviour tab.
+3. Choose Set default behaviour.
+4. Choose "[VASS] Cheat Script", set the options, and choose Confirm.
+
+- The game warns that setting a default behaviour removes all existing orders
+  on the ship.
+- When the run ends, the order removes itself as the ship's default behaviour.
+  The ship then has no default behaviour from this order. Give the ship a new
+  default behaviour if you want it to do something else. To run the order
+  again, set it as the default behaviour again. What the ship shows after the
+  run is not yet playtested.
+- The run ends with an "Awaiting orders" message. If the ship receives another
+  order in those few seconds, the whole run may start again once that order is
+  done. The blueprints would be granted again, and the grid and beacons placed
+  again. This is possible. It has not been seen in the game.
 - Each run places new beacons. It does not remove old ones.
 - The satellite type option (1, 2 or 3, default 3) is now passed to the
   satellite grid. Before, the grid did not receive it.
@@ -1612,6 +1629,24 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-26: Cheat Script order can be started again
+
+- Cheats is now version 6.
+- Fixed: the Cheat Script order could not be started since the 2026-11-24
+  change. That change made it a run-once order. The game does not offer such
+  an order as a default behaviour, and the ship's order queue has no way to
+  add it.
+- Changed: the Cheat Script order can be set as a ship's default behaviour
+  again. It still runs once and ends. When the run ends, it removes itself as
+  the default behaviour. See "Cheat Script order".
+- Changed: the order now has a sync point at the end of its run. This should
+  stop the game log from warning that the order has none. Not yet confirmed in
+  game.
+- Save note (inferred from the files, not tested): a ship that has the Cheat
+  Script order as its default behaviour in an old save runs it once and then
+  drops it.
+- Not yet playtested.
 
 ### 2026-11-26: Fleet Tools trade log
 

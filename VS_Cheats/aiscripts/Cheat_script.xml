@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
 <aiscript name="cheat_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="2">
-	<order id="CheatScript" name="{414153, 18}" description="Cheat Script" category="navigation" infinite="false">
+	<order id="CheatScript" name="{414153, 18}" description="Cheat Script" category="navigation" infinite="true">
 		<params>
 			<param name="create_grid" default="true" type="bool" text="Create Satellite Grid?" comment="create grid"/>
 			<param name="place_sat" default="3" type="number" text="{414153, 6}" comment="Which Satellite to use">
@@ -210,6 +210,8 @@
 				<param name="debugchance" value="$debugchance"/>
 			</run_script>
 			<remove_value name="$speakline"/>
+			<!--Task 031: the order is infinite="true" only so the game lists it as a default behaviour (one-shot orders cannot be started in the normal UI). It still runs once: the block below removes it as the default order. Do not set infinite to false.-->
+			<set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
 
 			<do_if value="this.assignedcontrolled.order and (this.assignedcontrolled.order == this.assignedcontrolled.defaultorder)">
 				<!-- defaultorder is no longer valid or was allowed to finish. should get a new default order. -->
