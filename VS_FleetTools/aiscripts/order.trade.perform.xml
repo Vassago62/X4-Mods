@@ -2,4 +2,23 @@
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
 	<!--Task 008a: no "all trades done" message for ships whose default order is Expert AutoTrade (as vanilla Basic/Advanced)-->
 	<replace sel="/aiscript/attention/actions/do_else/do_if[@value=&quot;this.isplayerowned and this.shouldinformplayer and (@this.ship.defaultorder.id != 'TradeRoutine') and (@this.ship.defaultorder.id != 'TradeRoutine_Basic') and (@this.ship.defaultorder.id != 'TradeRoutine_Advanced') and (@this.ship.defaultorder.id != 'Middleman')&quot;]/@value">this.isplayerowned and this.shouldinformplayer and (@this.ship.defaultorder.id != 'TradeRoutine') and (@this.ship.defaultorder.id != 'TradeRoutine_Basic') and (@this.ship.defaultorder.id != 'TradeRoutine_Advanced') and (@this.ship.defaultorder.id != 'TradeRoutine_Expert') and (@this.ship.defaultorder.id != 'Middleman')</replace>
+	<!--Task 028: trade log. One CSV line per executed trade of a player ship whose top-level order is AutoTrade (TradeRoutine, _Basic, _Advanced, _Expert, or Assist resolving to one of them), appended to trade_log.csv in the FleetTools folder of the game's logs. Written only when the game is started with -scriptlogfiles. Columns: README "Trade log".
+		Inside the vanilla success and player-owned checks, before the trade-result script. Ware and crew exchanges are excluded. Non-blocking actions only; the temporary values are removed before the next blocking action.-->
+	<add sel="/aiscript/attention/actions/do_if/do_if[@value='$traderesult']/do_if[@value='this.isplayerowned']/run_script[@name=&quot;'player.interaction.traderesult'&quot;]" pos="before">
+		<do_if value="not $tradedeal.iswareexchange">
+			<set_value name="$vs_tradelog_order" exact="if @this.assignedcontrolled.defaultorder.id == 'Assist' then @this.assignedcontrolled.defaultorder.$baseorder else @this.assignedcontrolled.defaultorder"/>
+			<do_if value="@$vs_tradelog_order and ['TradeRoutine', 'TradeRoutine_Basic', 'TradeRoutine_Advanced', 'TradeRoutine_Expert'].indexof.{@$vs_tradelog_order.id}">
+				<substitute_text text="$vs_tradelog_ship" source="this.assignedcontrolled.knownname">
+					<replace string="';'" with="','"/>
+				</substitute_text>
+				<substitute_text text="$vs_tradelog_partner" source="@$targetobject.knownname">
+					<replace string="';'" with="','"/>
+				</substitute_text>
+				<debug_to_file name="'trade_log.csv'" directory="'FleetTools'" append="true" text="'FT3;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s'.[player.age, $vs_tradelog_ship, this.assignedcontrolled.idcode, (if this.assignedcontrolled.isclass.ship_xl then 'XL' else (if this.assignedcontrolled.isclass.ship_l then 'L' else (if this.assignedcontrolled.isclass.ship_m then 'M' else 'S'))), this.assignedcontrolled.cargo.capacity.all, $vs_tradelog_order.id, (if @this.assignedcontrolled.defaultorder.id == 'Assist' then 'assist' else (if @this.assignedcontrolled.commander.isclass.[class.station, class.buildstorage] then 'station' else 'free')), (if @this.assignedcontrolled.commander.exists then this.assignedcontrolled.commander.idcode else ''), (if $isbuying then 'buy' else 'sell'), $tradedeal.ware.id, $tradedeal.transferredamount, $tradedeal.ware.volume, $tradedeal.transferredamount * 100 / [this.assignedcontrolled.cargo.{$tradedeal.ware}.max, 1].max, $tradedeal.unitprice, (if @$tradedeal.buyfree.{$buyer} then 1 else 0), @$targetobject.idcode, $vs_tradelog_partner, @$targetobject.owner.id, (if @$vs_tradelog_order.$vs_minload then $vs_tradelog_order.$vs_minload else '')]"/>
+				<remove_value name="$vs_tradelog_ship"/>
+				<remove_value name="$vs_tradelog_partner"/>
+			</do_if>
+			<remove_value name="$vs_tradelog_order"/>
+		</do_if>
+	</add>
 </diff>

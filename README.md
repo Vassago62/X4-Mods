@@ -305,6 +305,74 @@ it is switched on.
 The trade order also has its own "Print debug output" option. That option is
 separate from this switch.
 
+### Trade log
+
+The trade log writes one line for each completed trade of your own ships on
+AutoTrade (Local, Advanced and Expert). It covers the ships that trade for
+you, the ships that assist them, and your station traders.
+
+Not logged:
+
+- Miners.
+- The trade-for-station (Middleman) order.
+- Plunder, restock and salvage.
+- A single manual trade order on a ship without AutoTrade.
+- NPC ships.
+- Ware and crew exchanges.
+
+To switch the log on, start X4 with the `-scriptlogfiles` option. Without this
+option, nothing is written. The log does not use the switch in "Debug output".
+
+The file is `trade_log.csv`. It is in a `FleetTools` folder, inside the `logs`
+folder of your X4 user folder under Documents.
+
+- The file has no header line. Fields are separated by `;`.
+- A `;` in a ship or station name is written as `,`. Quote marks, line breaks
+  and a leading `=`, `+`, `-` or `@` are written unchanged. Such a name can
+  upset a spreadsheet that opens the file.
+- Ship and station names are written as you typed them. Check the file before
+  you share it.
+- Each trade adds a line at the end of the file. Lines are kept across game
+  sessions. The mod never clears the file. Delete or rename it between
+  measurements.
+- Each line has 20 fields, in the order of the table below.
+
+| No. | Name | Meaning |
+|---|---|---|
+| 1 | build | The mod build that wrote the line. `FT3` is Fleet Tools 3. |
+| 2 | time | Game time of the trade. |
+| 3 | ship | Name of the ship. |
+| 4 | ship_id | ID code of the ship. |
+| 5 | size | `S` (also for anything smaller), `M`, `L` or `XL`. |
+| 6 | hold | Cargo capacity of the ship, all storage types, in cubic metres. |
+| 7 | order | ID of the AutoTrade order, such as `TradeRoutine_Expert`. For kind `assist`, it is the AutoTrade order of the commander that the ship assists. |
+| 8 | kind | `free` for a ship with no commander, or with a ship as commander, when it does not assist. `station` if the commander is a station. `assist` for a ship that assists an AutoTrade commander. |
+| 9 | commander | ID code of the station or ship that commands this ship. Empty if there is none. |
+| 10 | dir | `buy` if the ship buys the ware, `sell` if it sells. |
+| 11 | ware | ID of the ware. |
+| 12 | amount | Number of units that were moved. |
+| 13 | ware_vol | Volume of one unit of the ware, in cubic metres. |
+| 14 | fill_pct | Amount as a percentage of the hold that can carry this ware. Whole number. |
+| 15 | unit_price | Price of one unit, as the game gives it. |
+| 16 | buyfree | `1` if the game marks the trade as free for the buyer, otherwise `0`. |
+| 17 | partner_id | ID code of the trade partner. |
+| 18 | partner | Name of the trade partner. `;` is written as `,`. |
+| 19 | partner_owner | Faction ID of the partner's owner, such as `player` or `argon`. |
+| 20 | minload | Minimum load of the order. Always empty in Fleet Tools 3. |
+
+The printed format of time, hold, unit price and partner owner has not been
+checked in game yet.
+
+Known limits:
+
+- A trade order that is added to a ship already on AutoTrade, by you or by a
+  mission, is logged as an AutoTrade trade.
+- An AutoTrade order that is queued, instead of being the ship's default
+  order, is not logged.
+- Fill % uses only the part of the hold that can carry the ware. It is not a
+  share of the whole hold.
+- Not yet tested in game.
+
 ### Compatibility and removal
 
 - Fleet Tools patches these vanilla scripts: `order.trade.routine`,
@@ -1544,6 +1612,17 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-26: Fleet Tools trade log
+
+- Fleet Tools stays version 3.
+- New: a trade log for your own AutoTrade ships, station traders and the ships
+  that assist them. It writes one line per completed trade to `trade_log.csv`.
+  It writes only when X4 starts with the `-scriptlogfiles` option. See "Trade
+  log" under "Fleet Tools trade range and fleets".
+- Changed: the `aiscripts\order.trade.perform` script has one new block. The
+  block only writes the log line.
+- Not yet playtested.
 
 ### 2026-11-25: icon files without DOCTYPE, Satellite Grid order fix
 
