@@ -31,6 +31,10 @@
     <Xml Include="assets\props\WeaponSystems\heavy\macros\turret_pir_m_battleship_01_gatling_01_mk1_macro.xml" />
     <Xml Include="assets\units\size_m\ship_xen_m_fighter_01.xml" />
     <Xml Include="assets\units\size_m\ship_xen_m_miner_01.xml" />
+    <Xml Include="assets\units\size_s\ship_xen_s_heavyfighter_01.xml" />
+    <Xml Include="assets\units\size_m\ship_xen_m_corvette_01.xml" />
+    <Xml Include="assets\units\size_m\ship_xen_m_corvette_02.xml" />
+    <Xml Include="assets\units\size_m\ship_xen_m_miner_solid_01.xml" />
     <Xml Include="md\setup_dlcpatches.xml" />
     <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_xl_resupplier_01_a_macro.xml" />
     <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_l_carrier_01_a_macro.xml" />

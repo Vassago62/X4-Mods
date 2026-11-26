@@ -164,6 +164,18 @@
     <Xml Include="assets\units\size_m\ship_xen_m_miner_01.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="assets\units\size_s\ship_xen_s_heavyfighter_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\ship_xen_m_corvette_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\ship_xen_m_corvette_02.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
+    <Xml Include="assets\units\size_m\ship_xen_m_miner_solid_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_l_carrier_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>

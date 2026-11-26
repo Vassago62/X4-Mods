@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_engine_01']/@tags">advanced engine small xenon</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_engine_02']/@tags">advanced engine small xenon</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_engine_03']/@tags">advanced engine small xenon</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_shield_01']/@tags">advanced shield small xenon</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_shield_02']/@tags">advanced shield small xenon</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_weapon_01']/@tags">advanced combat platformcollision small weapon xenon symmetry symmetry_left symmetry_1</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_weapon_02']/@tags">advanced combat platformcollision small weapon xenon symmetry symmetry_right symmetry_2</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_weapon_03']/@tags">advanced combat platformcollision small weapon xenon symmetry symmetry_right symmetry_1</replace>
+	<replace sel="//component[@name='ship_xen_s_heavyfighter_01']/connections/connection[@name='con_weapon_04']/@tags">advanced combat platformcollision small weapon xenon symmetry symmetry_right symmetry_2</replace>
+</diff>

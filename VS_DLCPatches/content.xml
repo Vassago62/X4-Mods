@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content name="DLC Patches" id="vs_1000004" author="Vassago" version="11" date="2026-11-25" save="0" description="DLC Patches" enabled="1">
+<content name="DLC Patches" id="vs_1000004" author="Vassago" version="12" date="2026-11-26" save="0" description="DLC Patches" enabled="1">
   <dependency id="ego_dlc_split" optional="false"/>
   <dependency id="ego_dlc_terran" optional="false"/>
   <dependency id="ego_dlc_pirate" optional="false"/>

@@ -83,6 +83,10 @@ __pycache__/
 # Base-game component diffs (no DLC folder).
 !/VS_DLCPatches/assets/units/size_m/ship_xen_m_fighter_01.xml
 !/VS_DLCPatches/assets/units/size_m/ship_xen_m_miner_01.xml
+!/VS_DLCPatches/assets/units/size_s/ship_xen_s_heavyfighter_01.xml
+!/VS_DLCPatches/assets/units/size_m/ship_xen_m_corvette_01.xml
+!/VS_DLCPatches/assets/units/size_m/ship_xen_m_corvette_02.xml
+!/VS_DLCPatches/assets/units/size_m/ship_xen_m_miner_solid_01.xml
 # Not a diff and authorship unconfirmed: stays unpublished.
 /VS_DLCPatches/extensions/ego_dlc_pirate/assets/props/WeaponSystems/capital/weapon_pir_xl_battleship_01_mk1.xml
 *.xmf
