@@ -10981,6 +10981,56 @@
 
 		<!--Engines-->
 
+		<ware id="engine_pla_s_virtual_01_mk1" name="{414160,1214}" description="{414160,1212}" group="engines" transport="equipment" volume="1" tags="engine equipment">
+			<price min="6134" average="6816" max="7498" />
+			<production time="2" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="6" />
+					<ware ware="metallicmicrolattice" amount="2" />
+				</primary>
+			</production>
+			<production time="2" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="21" />
+					<ware ware="helium" amount="1" />
+					<ware ware="hydrogen" amount="6" />
+					<ware ware="methane" amount="3" />
+					<ware ware="ore" amount="10" />
+					<ware ware="silicon" amount="12" />
+				</primary>
+			</production>
+			<component ref="engine_pla_s_virtual_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="engine_pla_m_virtual_01_mk1" name="{414160,2214}" description="{414160,2212}" group="engines" transport="equipment" volume="1" tags="engine equipment">
+			<price min="15811" average="17568" max="19325" />
+			<production time="4" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="computronicsubstrate" amount="1" />
+					<ware ware="energycells" amount="11" />
+					<ware ware="metallicmicrolattice" amount="4" />
+					<ware ware="siliconcarbide" amount="1" />
+				</primary>
+			</production>
+			<production time="4" amount="1" method="player" name="{414157,101}">
+				<primary>
+					<ware ware="energycells" amount="51" />
+					<ware ware="helium" amount="3" />
+					<ware ware="hydrogen" amount="17" />
+					<ware ware="methane" amount="6" />
+					<ware ware="ore" amount="26" />
+					<ware ware="silicon" amount="30" />
+				</primary>
+			</production>
+			<component ref="engine_pla_m_virtual_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
 		<ware id="engine_pla_m_combat_01_mk4" name="{414160,2234}" description="{414160,2232}" group="engines" transport="equipment" volume="1" tags="engine equipment ">
 			<price min="904532" average="1005035" max="1105539" />
 			<production time="4" amount="1" method="default" name="{20206,101}">
@@ -12200,6 +12250,50 @@
 			<component ref="weapon_pla_s_laser_01_mk1_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0"  />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="weapon_pla_s_gatling_01_mk1" name="{414164,1114}" description="{414164,1112}" group="weapons" transport="equipment" volume="1" tags="equipment weapon">
+			<price min="33797" average="37552" max="41307" />
+			<production time="4" amount="1" method="default" name="{20206,101}" dismantlefactor="18.93">
+				<primary>
+					<ware ware="energycells" amount="177" />
+					<ware ware="ore" amount="71" />
+				</primary>
+			</production>
+			<component ref="weapon_pla_s_gatling_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="weapon_pla_m_beam_01_mk1" name="{414164,2214}" description="{414164,2212}" group="weapons" transport="equipment" volume="1" tags="equipment weapon">
+			<price min="34961" average="38846" max="42731" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="14" />
+					<ware ware="ore" amount="41" />
+					<ware ware="silicon" amount="41" />
+				</primary>
+			</production>
+			<component ref="weapon_pla_m_beam_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
+			<owner faction="player" />
+		</ware>
+
+		<ware id="turret_pla_m_gatling_01_mk1" name="{414164,4034}" description="{414164,4032}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+			<price min="14853" average="16503" max="18154" />
+			<production time="10" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="energycells" amount="6" />
+					<ware ware="ore" amount="17" />
+					<ware ware="silicon" amount="17" />
+				</primary>
+			</production>
+			<component ref="turret_pla_m_gatling_01_mk1_macro" amount="1" />
+			<restriction licence="generaluseequipment" />
+			<use threshold="0" />
 			<owner faction="player" />
 		</ware>
 

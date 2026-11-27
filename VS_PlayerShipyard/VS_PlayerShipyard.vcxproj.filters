@@ -12,8 +12,13 @@
     <Xml Include="assets\props\Engines\macros\engine_pla_m_combat_01_mk4_macro.xml" />
     <Xml Include="assets\props\Engines\macros\engine_pla_m_travel_01_mk4_macro.xml" />
     <Xml Include="assets\props\Engines\macros\engine_pla_s_combat_01_mk4_macro.xml" />
+    <Xml Include="assets\props\Engines\macros\engine_pla_s_virtual_01_mk1_macro.xml" />
+    <Xml Include="assets\props\Engines\macros\engine_pla_m_virtual_01_mk1_macro.xml" />
     <Xml Include="assets\props\WeaponSystems\standard\macros\weapon_pla_m_laser_01_mk1_macro.xml" />
     <Xml Include="assets\props\WeaponSystems\standard\macros\weapon_pla_s_laser_01_mk1_macro.xml" />
+    <Xml Include="assets\props\WeaponSystems\standard\macros\weapon_pla_s_gatling_01_mk1_macro.xml" />
+    <Xml Include="assets\props\WeaponSystems\standard\macros\weapon_pla_m_beam_01_mk1_macro.xml" />
+    <Xml Include="assets\props\WeaponSystems\standard\macros\turret_pla_m_gatling_01_mk1_macro.xml" />
     <Xml Include="assets\units\size_s\macros\ship_pla_s_fighter_01_a_macro.xml" />
     <Xml Include="assets\units\size_s\macros\ship_pla_s_fighter_02_a_macro.xml" />
     <Xml Include="assets\units\size_s\macros\ship_pla_s_scout_01_a_macro.xml" />
@@ -336,6 +341,7 @@
     <Xml Include="md\playershipyard_nanite.xml" />
     <Xml Include="md\playershipyard_mk2.xml" />
     <Xml Include="md\playershipyard_shields.xml" />
+    <Xml Include="md\playershipyard_xenon.xml" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\fx\gui\textures\ships\ship_pla_s_scout_01_a_macro.gz" />
@@ -348,6 +354,9 @@
     <None Include="assets\fx\gui\textures\upgrades\turret_pla_m_yacht_01_mk1_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\turret_pla_m_yacht_02_mk1_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\weapon_pla_s_laser_01_mk1_macro.gz" />
+    <None Include="assets\fx\gui\textures\upgrades\weapon_pla_s_gatling_01_mk1_macro.gz" />
+    <None Include="assets\fx\gui\textures\upgrades\weapon_pla_m_beam_01_mk1_macro.gz" />
+    <None Include="assets\fx\gui\textures\upgrades\turret_pla_m_gatling_01_mk1_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\weapon_pla_m_laser_01_mk1_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\turret_pla_m_laser_02_mk1_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\turret_pla_m_laser_01_mk1_macro.gz" />
@@ -372,6 +381,8 @@
     <None Include="assets\fx\gui\textures\ships\ship_pla_l_destroyer_01_a_macro.gz" />
     <None Include="assets\fx\gui\textures\stationmodules\buildmodule_pla_ships_l_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk4_macro.gz" />
+    <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_virtual_01_mk1_macro.gz" />
+    <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_virtual_01_mk1_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_l_allround_01_mk3_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_l_standard_01_mk6_macro.gz" />
     <None Include="assets\fx\gui\textures\upgrades\shield_pla_s_standard_01_mk6_macro.gz" />

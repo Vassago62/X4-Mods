@@ -25,7 +25,7 @@ mod's `content.xml`.
 | Satellite Grid (version 5) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 18) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module and the Mk1 to Mk3 shields, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| Player Shipyard (version 18) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives, except the two PLA Mk1 engines. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the Mk1 to Mk3 shields and the five PLA Mk1 copies, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 12) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 6) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. You start it as a ship's default behaviour. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
@@ -175,6 +175,8 @@ build method for the module.
 - Nanite Production II gates the Mk5 engines and shields and the L Mk3 engine.
 - Nanite Production III gates the Mk6 shields (S, M and L).
 - Mk1 to Mk3 shields are not gated.
+- The two PLA Mk1 engines copied from Xenon are not gated. They sit outside the
+  Mk4 to Mk6 engine line, and their blueprints come from the Xenon research.
 - Items already fitted are not affected.
 - NPC factions are not affected, as far as the game files show. This is not yet
   confirmed in game.
@@ -880,6 +882,25 @@ the build installs 132 of them. Each held-back file has a reason:
 
 ### Player Shipyard
 
+- Version 18 also adds five PLA Mk1 copies of researchable Xenon items. They
+  carry the Xenon values, and ordinary S and M ships are meant to fit them:
+  - PLA S Combat Engine Mk1 and PLA M Combat Engine Mk1: the S and M engines.
+  - PLA S Needler Gun Mk1: a small gatling weapon.
+  - PLA M Plasma Cutter Beam Mk1: a medium beam.
+  - PLA M Needler Turret Mk1: an unhittable medium gatling turret, meant for
+    the medium turret slots of M ships only.
+- Their prices are the Xenon prices. Their build recipes are scaled from PLA
+  items of the same size and kind, in proportion to the price.
+- Each blueprint is granted when you own the blueprint of the matching Xenon
+  item from the Xenon research. The grant is checked at game start, on every
+  load, when the research completes and when a blueprint is added. A new game
+  does not grant them.
+- Only you can own them. No Terran or Pioneer representative sells them, and no
+  NPC owns them.
+- The two engines are Mk1. They are not gated by the Nanite research, and they
+  sit outside the Mk4 to Mk6 engine line. See "Known limitations".
+- The beam keeps the Xenon turning rate of 15, so it fires almost straight
+  ahead. Its range is 2,700 m.
 - Version 18 removes the mod's own yacht engine, the Astrid M Engine
   (`engine_pla_m_yacht_01_mk1`). Use the game's Astrid engine instead. It is
   stronger: forward thrust 2415, against 1727.52 for the removed engine. No
@@ -1114,6 +1135,8 @@ To start it, set it as the ship's default behaviour:
   also names the two M Mk6 shields, `shield_pla_m_standard_01_mk6` and
   `shield_pla_m_standard_02_mk6`. Without Player Shipyard these wares do not
   exist, as for the other Player Shipyard wares in this option.
+- The module option also grants the five PLA Mk1 copies of the Xenon items,
+  because they carry the "equipment" tag. Not yet confirmed in game.
 
 ### Existing saves
 
@@ -1295,13 +1318,17 @@ incomplete.
 - `VS_PlayerShipyard/t/0001.xml`, the English text page. It contains Egosoft
   text. Player Shipyard has no English text in this repository. The names and
   descriptions of the nanite research and modules are on this page too. The
-  names of the Mk2 ships are on page 414163.
+  names of the Mk2 ships are on page 414163. The names and descriptions of the
+  five PLA Mk1 copies are also on this page.
 - `VS_PlayerShipyard/assets/`: the textures and the macro files. No component
   files remain there. The ships reference Egosoft's Terran DLC ship definitions
   and models by name. No Egosoft model or ship definition file is in this
   repository or in the mod. The 227 production module macros and the 30 Mk2
   ship and build module macros are copies of Egosoft's macros with changes. The
   scripts in "Install and build" write them from your own copy of the game.
+- The five macros of the PLA Mk1 copies of Xenon items are local files. Their
+  icons are copies of game icons, and they are local files that are not
+  included.
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml`. It patches a
   story script from a paid DLC.
 - Other files under any `assets/` folder: models, textures and full game
@@ -1476,10 +1503,28 @@ that are not in the clone, so a build from a clone may report missing files.
   The large-ship twin of the M laser turret takes the same price and recipe.
   Fitted items are expected to take the new values on load (inferred from the
   files). Not yet tested in game.
-- The researchable Xenon S and M engines, the S gatling weapon, the M beam
-  weapon and the unhittable M gatling turret have no Player Shipyard
-  counterpart. Ordinary ships still cannot use them. A follow-up task would add
-  counterparts if wanted.
+- The five PLA Mk1 copies of Xenon items (see "Player Shipyard" above) are not
+  yet tested in game. Not yet checked:
+  - How each weapon looks and sounds on its ordinary model. The copies use the
+    Xenon bullets and their firing sounds on generic weapon parts. The number of
+    barrels and the animations may differ from the Xenon originals.
+  - Whether the five items show and fit as expected on ordinary S and M ships,
+    under the player maker.
+  - When the blueprints are granted. The grant runs at the times in "Player
+    Shipyard" above. Whether the Cheat Script's module option grants the copies
+    is also not confirmed.
+  - The actual fire rates and damage per second.
+  - Whether the Xenon engine sound plays on a player ship.
+  - Whether NPC ships ever fit the copies. This is not expected, since no NPC
+    owns them.
+- The Xenon engines start their travel drive sooner and have more travel thrust
+  than the PLA Mk4 engines. The S engine also has more reverse thrust. Both take
+  longer to reach full travel thrust: travel attack time 22 against 11 for the S
+  engine, and 20 against 18.7 for the M engine. The Mk4 engines have more
+  forward thrust: 548.74 against 503 for the S engine, and 1439.6 against 1286
+  for the M engine.
+- The beam keeps the Xenon turning rate of 15. It turns slowly, so it fires
+  almost straight ahead. Its range is 2,700 m. Not yet checked in game.
 - Mk1 to Mk3 shields are player-only. NPC equipment docks do not sell them,
   and you build them at your own wharf, shipyard or equipment dock. Not yet
   tested in game.
@@ -1490,6 +1535,15 @@ that are not in the clone, so a build from a clone may report missing files.
   average price.
   Whether Terran and Pioneer faction representatives list them is not yet
   confirmed in game.
+- The two PLA Mk1 engines copied from Xenon are exceptions to the blueprint,
+  price and recipe rules above. Their price is the Xenon price, not one that
+  rises with the benefit. Their default recipe is the Mk4 default recipe scaled
+  by price. For the S engine, two inputs round to zero and are left out
+  (computronic substrate and silicon carbide), so its default recipe is 6 energy
+  cells and 2 metallic microlattice. Their "Player" recipe is the Mk4 raw recipe
+  scaled by the same ratio, so it is not 15% more than their own default recipe.
+  The Mk1 copies have no representative and no NPC owner. Their blueprints come
+  from the Xenon research. The three weapons have only the default recipe.
 - Each custom engine and shield has two production recipes. The default recipe
   uses Terran intermediate goods, scaled to the benefit. The "Player" recipe
   uses raw materials, with about 15% more material. Choose the "Player" build
@@ -1751,6 +1805,33 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-27: Player Shipyard: five PLA Mk1 copies of Xenon items
+
+- Player Shipyard version 18 also adds five PLA Mk1 items. Each one has the
+  values of a researchable Xenon item from the Xenon research. Ordinary S and M
+  ships are meant to fit them:
+  - PLA S Combat Engine Mk1 and PLA M Combat Engine Mk1: the S and M engines.
+  - PLA S Needler Gun Mk1: a small gatling weapon.
+  - PLA M Plasma Cutter Beam Mk1: a medium beam.
+  - PLA M Needler Turret Mk1: an unhittable medium gatling turret, meant for
+    the medium turret slots of M ships only.
+- Prices are the Xenon prices. Build recipes are scaled from PLA items of the
+  same size and kind, in proportion to the price. The two engines also have a
+  "Player" recipe.
+- The blueprints come with the Xenon research. Each copy is granted when you own
+  the blueprint of its Xenon item. The game checks this at game start, on every
+  load, when the research completes and when a blueprint is added. A new game
+  does not grant them.
+- Only you can own these items. No Terran or Pioneer representative sells them,
+  and no NPC owns them.
+- The two engines are Mk1. They are not gated by the Nanite research, and they
+  sit outside the Mk4 to Mk6 engine line. The Xenon engines start their travel
+  drive sooner and have more travel thrust than the PLA Mk4 engines.
+- Save note (inferred from the files, not tested): the change is additive. No
+  existing item changes. Removing Player Shipyard later deletes the copies
+  fitted to ships.
+- Not yet playtested.
 
 ### 2026-11-26: Player Shipyard Astrid engine removed
 

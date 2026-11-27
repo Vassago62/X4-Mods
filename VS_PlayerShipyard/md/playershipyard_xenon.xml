@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="PlayerShipyard_Xenon" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+		<!--Task 034: grants the blueprint of each PLA Mk1 copy of a researchable Xenon item once the player owns the Xenon item's blueprint. $Xenon and $Copies are index-aligned-->
+		<cue name="Init">
+			<actions>
+				<include_actions ref="Grant"/>
+			</actions>
+			<cues>
+				<cue name="Setup_Done">
+					<conditions>
+						<event_cue_signalled cue="md.Setup.Start"/>
+					</conditions>
+					<delay exact="2s"/>
+					<actions>
+						<include_actions ref="Grant"/>
+					</actions>
+				</cue>
+				<cue name="Game_Loaded" instantiate="true">
+					<conditions>
+						<event_game_loaded/>
+					</conditions>
+					<actions>
+						<include_actions ref="Grant"/>
+					</actions>
+				</cue>
+				<cue name="Research_Unlocked" instantiate="true">
+					<conditions>
+						<event_player_research_unlocked ware="ware.research_equipment_xenon"/>
+					</conditions>
+					<delay exact="1s"/>
+					<actions>
+						<include_actions ref="Grant"/>
+					</actions>
+				</cue>
+				<cue name="Blueprint_Added" instantiate="true">
+					<conditions>
+						<event_player_blueprint_added/>
+						<check_value value="$Xenon.indexof.{event.param2}"/>
+					</conditions>
+					<actions>
+						<include_actions ref="Grant"/>
+					</actions>
+				</cue>
+			</cues>
+		</cue>
+
+		<library name="Grant">
+			<actions>
+				<set_value name="$Xenon" exact="[ware.engine_xen_s_virtual_01_mk1, ware.engine_xen_m_virtual_01_mk1, ware.weapon_xen_s_gatling_01_mk1, ware.weapon_xen_m_beam_01_mk1, ware.turret_xen_m_gatling_01_mk1]"/>
+				<set_value name="$Copies" exact="[ware.engine_pla_s_virtual_01_mk1, ware.engine_pla_m_virtual_01_mk1, ware.weapon_pla_s_gatling_01_mk1, ware.weapon_pla_m_beam_01_mk1, ware.turret_pla_m_gatling_01_mk1]"/>
+				<do_all exact="$Xenon.count" counter="$i">
+					<do_if value="player.blueprints.{$Xenon.{$i}}.any.exists and not player.blueprints.{$Copies.{$i}}.any.exists">
+						<add_blueprints wares="$Copies.{$i}"/>
+					</do_if>
+				</do_all>
+			</actions>
+		</library>
+	</cues>
+</mdscript>
