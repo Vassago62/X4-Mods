@@ -11185,42 +11185,6 @@
 			<owner faction="player" />
 		</ware>
 
-		<ware id="engine_pla_m_yacht_01_mk1" name="{414160,9004}" description="{414160,9002}" group="engines" transport="equipment" volume="1" tags="engine equipment">
-			<price min="1085438" average="1206042" max="1326646" />
-			<production time="20" amount="1" method="default" name="{20206,101}">
-				<primary>
-					<ware ware="computronicsubstrate" amount="50" />
-					<ware ware="energycells" amount="785" />
-					<ware ware="metallicmicrolattice" amount="267" />
-					<ware ware="siliconcarbide" amount="46" />
-				</primary>
-			</production>
-			<production time="20" amount="1" method="closedloop" name="{20206,1201}">
-				<primary>
-					<ware ware="claytronics" amount="58" />
-					<ware ware="energycells" amount="784" />
-					<ware ware="hullparts" amount="336" />
-				</primary>
-			</production>
-			<production time="20" amount="1" method="player" name="{414157,101}">
-				<primary>
-					<ware ware="energycells" amount="3551" />
-					<ware ware="helium" amount="212" />
-					<ware ware="hydrogen" amount="1173" />
-					<ware ware="methane" amount="441" />
-					<ware ware="ore" amount="1842" />
-					<ware ware="silicon" amount="2091" />
-				</primary>
-			</production>
-			<component ref="engine_pla_m_yacht_01_mk1_macro" amount="1" />
-			<icon video="engine_gen_m_yacht_01_mk1_video_macro" />
-			<restriction licence="generaluseequipment" />
-			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
-			<owner faction="player" />
-		</ware>
-
 		<ware id="ship_pla_m_frigate_01_a" name="{414156,61301}" description="{414156,61311}" group="ships_player" transport="ship" volume="1" tags="ship">
 			<price min="2630959" average="3095246" max="3559533" />
 			<production time="37" amount="1" method="default" name="{20206,901}">

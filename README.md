@@ -174,7 +174,6 @@ build method for the module.
   the Mk4 shields (S, M01, M02 and L), and the L Mk2 engine.
 - Nanite Production II gates the Mk5 engines and shields and the L Mk3 engine.
 - Nanite Production III gates the Mk6 shields (S, M and L).
-- The yacht engine is not gated.
 - Mk1 to Mk3 shields are not gated.
 - Items already fitted are not affected.
 - NPC factions are not affected, as far as the game files show. This is not yet
@@ -881,6 +880,12 @@ the build installs 132 of them. Each held-back file has a reason:
 
 ### Player Shipyard
 
+- Version 18 removes the mod's own yacht engine, the Astrid M Engine
+  (`engine_pla_m_yacht_01_mk1`). Use the game's Astrid engine instead. It is
+  stronger: forward thrust 2415, against 1727.52 for the removed engine. No
+  blueprint is added. Ships that carry the removed engine are not refitted
+  automatically; see "Known limitations". The files are listed in "Removed
+  files: Player Shipyard yacht engine" below.
 - Version 16 removes the mod's own yacht shield, the Astrid M Shield Generator.
   Use the game's Astrid shield instead. Ships that carry the removed shield are
   not refitted automatically; see "Known limitations". The files are listed in
@@ -926,6 +931,22 @@ installed Player Shipyard folder:
 
 - `<your X4 Foundations folder>\extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_m_yacht_01_mk1_macro.xml`
 - `<your X4 Foundations folder>\extensions\PlayerShipyard\assets\fx\gui\textures\upgrades\shield_pla_m_yacht_01_mk1_macro.gz`
+
+The build does not delete files. Delete the two files as part of the update. If
+the macro file stays after the index is updated, it is stale but harmless. If
+the macro file is deleted but the old index entry stays, the game logs a
+"Missing component macro" error.
+
+### Removed files: Player Shipyard yacht engine
+
+Version 18 removes the mod's own yacht engine, `engine_pla_m_yacht_01_mk1`, the
+Astrid M Engine. Its macro file and its icon file are no longer part of the mod.
+
+If you update an installed copy by hand, delete these two old files from the
+installed Player Shipyard folder:
+
+- `<your X4 Foundations folder>\extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_m_yacht_01_mk1_macro.xml`
+- `<your X4 Foundations folder>\extensions\PlayerShipyard\assets\fx\gui\textures\upgrades\engine_pla_m_yacht_01_mk1_macro.gz`
 
 The build does not delete files. Delete the two files as part of the update. If
 the macro file stays after the index is updated, it is stale but harmless. If
@@ -1410,7 +1431,7 @@ that are not in the clone, so a build from a clone may report missing files.
 - The mod's S and M Mk4 engines are about 9% stronger than the matching Terran
   mk3 engine of the same role. The L Mk2 engine is about 9% stronger than the
   Terran L all-round engine. Ships with them are estimated at about 20% faster
-  than the Terran originals. The S Mk5, L Mk3 and yacht engines have about 20%
+  than the Terran originals. The S Mk5 and L Mk3 engines have about 20%
   more thrust again. Ships with them are estimated at about 44% faster. The L ships have
   one engine instead of three. The three S ships have fewer engines than
   before. The M travel engine is compared with the Terran M travel engine, not
@@ -1608,6 +1629,22 @@ that are not in the clone, so a build from a clone may report missing files.
     blueprint option, is expected to be dropped.
   - The debug log may show errors that name the removed macro,
     `shield_pla_m_yacht_01_mk1_macro`, or its text entries.
+- Player Shipyard version 18: the mod's own yacht engine, the Astrid M Engine
+  (`engine_pla_m_yacht_01_mk1`), is removed, with its macro, icon and text
+  entries. Use the game's Astrid engine instead. Not yet tested in game.
+  - The game's Astrid engine is stronger: forward thrust 2415, against 1727.52
+    for the removed engine. Its blueprint comes with the Pirate DLC's Astrid
+    story, and this mod adds none. Until the story grants it, the player may
+    have no way to get the Astrid engine. Not yet confirmed in game.
+  - Ships in old saves that carry the removed engine may show an empty engine
+    slot. Engines held as station stock or as a blueprint are expected to be
+    dropped. The debug log may show errors that name the removed macro,
+    `engine_pla_m_yacht_01_mk1_macro`, or its text entries.
+  - NPC Terran and Pioneer M ships may also carry the removed engine, because
+    the game could choose it for them. Their factions' stock may hold it too.
+    Those ships may show empty engine slots after the update.
+  - Refit your own ships that carry the removed engine before you update, if
+    you can. Then save and update.
 - Timelines ships: nothing in this change is tested in game. Check the load, the
   blueprints, the builds, the flight and the custom game starts.
 - Timelines is now a required dependency of DLC Patches and Player Shipyard.
@@ -1714,6 +1751,21 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-26: Player Shipyard Astrid engine removed
+
+- Player Shipyard version 18 also removes the mod's own yacht engine, the Astrid
+  M Engine (`engine_pla_m_yacht_01_mk1`), with its macro, icon and text entries.
+  Use the game's own Astrid engine instead. It is stronger: forward thrust 2415,
+  against 1727.52 for the removed engine.
+- No blueprint is added. The game's Astrid engine comes with the Pirate DLC's
+  Astrid story.
+- Save note (inferred from the files, not tested): ships in an old save that
+  carry the removed engine, including NPC Terran and Pioneer M ships, may load
+  with an empty engine slot. See "Known limitations".
+- Install note: if you update an installed copy by hand, delete the two old
+  files named in "Removed files: Player Shipyard yacht engine".
+- Not yet playtested.
 
 ### 2026-11-26: Xenon S/M hulls take ordinary equipment; PLA Mk1 items matched to Xenon
 

@@ -167,9 +167,6 @@
     <Xml Include="assets\props\Engines\macros\engine_pla_m_travel_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
-    <Xml Include="assets\props\Engines\macros\engine_pla_m_yacht_01_mk1_macro.xml">
-      <DeploymentContent>true</DeploymentContent>
-    </Xml>
     <Xml Include="assets\props\Engines\macros\engine_pla_s_combat_01_mk4_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
@@ -1215,9 +1212,6 @@
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_travel_01_mk4_macro.gz">
-      <DeploymentContent>true</DeploymentContent>
-    </None>
-    <None Include="assets\fx\gui\textures\upgrades\engine_pla_m_yacht_01_mk1_macro.gz">
       <DeploymentContent>true</DeploymentContent>
     </None>
     <None Include="assets\fx\gui\textures\upgrades\engine_pla_s_combat_01_mk5_macro.gz">

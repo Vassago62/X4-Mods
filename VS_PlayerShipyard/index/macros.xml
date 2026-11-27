@@ -7,7 +7,6 @@
 	<entry name="engine_pla_s_combat_01_mk5_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_s_combat_01_mk5_macro" />
 	<entry name="engine_pla_l_allround_01_mk2_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_l_allround_01_mk2_macro" />
 	<entry name="engine_pla_l_allround_01_mk3_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_l_allround_01_mk3_macro" />
-	<entry name="engine_pla_m_yacht_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\Engines\macros\engine_pla_m_yacht_01_mk1_macro" />
 	
 	<!--SurfaceElements-->
 	<entry name="shield_pla_l_standard_01_mk1_macro" value="extensions\PlayerShipyard\assets\props\SurfaceElements\macros\shield_pla_l_standard_01_mk1_macro" />
