@@ -109,8 +109,9 @@ EXCLUDED_RACES = ("xenon", "khaak")
 NO_OWNER = "ownerless"
 
 # Ships that get a Mk2 copy in every SCOPE although their only owner in the
-# game is "ownerless": ships of the Timelines extension, which VS_DLCPatches
-# makes buildable. They are no candidates: their name texts are numbered from
+# game is "ownerless": ships of the Timelines extension, whose build limit and
+# custom-start exclusion VS_DLCPatches lifts (their blueprints come through
+# Timelines play). They are no candidates: their name texts are numbered from
 # EXTRA_TEXT_ID + 1 in the order given here, so the text ids of the candidates
 # stay as they are.
 EXTRA_SHIPS = ("ship_ter_l_flagship_01_a", "ship_ter_m_corvette_02_a")

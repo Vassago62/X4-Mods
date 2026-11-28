@@ -26,7 +26,7 @@ mod's `content.xml`.
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 18) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives, except the two PLA Mk1 engines. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the Mk1 to Mk3 shields and the five PLA Mk1 copies, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 12) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Makes eight Timelines ships buildable, and four Ventures ships when Ventures is loaded. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
+| DLC Patches (version 13) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 6) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. You start it as a ship's default behaviour. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -192,7 +192,9 @@ that has one.
 
 Two of the 29 ships, the Sapporo and the Odachi, come from the Timelines DLC.
 The base game gives them no owner, so the Mk2 script adds them to every scope
-setting by name. DLC Patches makes them buildable.
+setting by name. From version 13, DLC Patches no longer changes their owner.
+They have no owner, as in the game. Their blueprints come only through normal
+Timelines play.
 
 - Hull, top speed, boost, travel and reverse speed, acceleration, strafing and
   turning are estimated at about 15% better than the standard ship. The
@@ -616,7 +618,7 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 12. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 13. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
 
 The Envoy Pack (`ego_dlc_mini_02`) is optional. Its patches are expected to do
@@ -630,10 +632,10 @@ Ventures part of this mod adds nothing, and the rest of DLC Patches still loads.
 
 Without the Ventures extension loaded, the rest of DLC Patches and of Player
 Shipyard is expected to work. That covers the cargo patches, the Erlking slots,
-the Timelines ships and their blueprints, the Pirate gatling turret blueprint,
-and the rest of Player Shipyard. There are no Yasur ships, no Ventures
-equipment, no Ventures blueprints and no "Player" recipes for those wares. This
-is expected from the files. It is not yet tested in game.
+the Pirate gatling turret blueprint, and the rest of Player Shipyard. There are
+no Yasur ships, no Ventures equipment, no Ventures blueprints and no "Player"
+recipes for those wares. This is expected from the files. It is not yet tested
+in game.
 
 The Yasur ships, the Ventures equipment, their blueprints and their "Player"
 recipes need the extension loaded. Loading a save that has Yasur ships built
@@ -773,14 +775,16 @@ newer Xenon S and M hulls take ordinary S and M gear. See the bullets below.
     (`envoy_access`). The Envoy Pack adds that licence when its story starts, in
     the main universe. DLC Patches does not grant their blueprints. The files do
     not show how the player gets them.
-  - The racing engines and shields have no owning faction. DLC Patches grants
-    the blueprints of the four racing shields and of all five racing engines,
-    including the general racing engine Mk1, `engine_gen_s_racer_01_mk1`. Like
-    the other Timelines blueprints, they are granted on a new game and on every
-    load, only when the player does not already have them. Existing saves get
-    them on their next load. Not yet tested in game.
-  - The Xperimental shield belongs to the Terran faction. DLC Patches grants its
-    blueprint.
+  - The racing engines and shields have no owning faction. From version 13,
+    DLC Patches no longer grants their blueprints, except the Mk1 racing engine
+    `engine_gen_s_racer_01_mk1`, which DLC Patches grants once the player owns
+    the Dart blueprint. The four racing shields and the other four racing
+    engines come through the game's own Timelines unlocks. Saves keep the blueprints
+    they already have. Not yet tested in game.
+  - The Xperimental shield belongs to the Terran faction. From version 13,
+    DLC Patches no longer grants its blueprint. It comes through the game's
+    own Timelines unlocks. In the game the shield is a Terran ware, so a Terran
+    representative may also list it. Not tested in game.
 - Not changed, and kept as before:
   - The yacht's two main weapons. Only the yacht weapon test can change that.
   - The Manticore's turret slots. They still take only the scrap beam. The
@@ -797,54 +801,52 @@ newer Xenon S and M hulls take ordinary S and M gear. See the bullets below.
 ### Timelines ships
 
 Eight ships of the Timelines DLC can be built by the player, with no build
-limit. Each ship has the owner faction in this table.
+limit: the Sapporo, Odachi, Cutlass, Xperimental Shuttle, Dart, Elite Sport,
+Theseus Sport and Kestrel Sport. From version 13 of DLC Patches, the ships
+have no owner, as in the base game. No faction's representative is expected
+to sell their blueprints, and NPC yards are not expected to list them.
 
-| Ship | Owner faction |
-|---|---|
-| Sapporo | Terran |
-| Odachi | Terran |
-| Cutlass | Terran |
-| Xperimental Shuttle | Terran |
-| Dart | Terran |
-| Elite Sport | Argon |
-| Theseus Sport | Paranid |
-| Kestrel Sport | Teladi |
-
-- The ships lose the game's build limit. They also lose the exclusion from
-  custom game starts, so they can appear there. Not yet tested in game.
+- The blueprints come only through normal Timelines play: the scenario
+  ratings, claiming and researching the abandoned ships, and the epilogue.
+  DLC Patches does not grant them, except the Mk1 racing engine. See "Blueprints".
+- Saves keep the blueprints they already have. Saves are not otherwise
+  changed.
+- The one-ship build cap stays lifted for the Dart, the Xperimental Shuttle
+  and the three sport racers (Elite Sport, Theseus Sport and Kestrel Sport).
+- The ships stay eligible for a custom game start. Whether they still appear
+  there now that they have no owner is not yet tested in game.
 - The Sapporo's slots are not changed. The four racers (Dart, Elite Sport,
   Theseus Sport and Kestrel Sport) take racer engines and racer shields in
   their engine and shield slots, and also the normal S engines and shields of
   their class. See "Gear for each ship class".
-- The owner is set on these eight ships only. No equipment changes owner.
-- Expected, but not yet confirmed in game:
-  - A faction's representative lists the blueprints of that faction's ships.
-  - The wharfs and shipyards of that faction probably offer those ships.
-  - Diplomacy with that faction can give one of those ships as a blueprint
-    reward.
-  - As far as the game files show, NPC factions do not fly these ships.
 
 ### Blueprints
 
 - DLC Patches grants the blueprint for the Pirate battleship gatling turret.
-- It also grants 39 Timelines blueprints: the eight ships above and their 31
-  pieces of equipment, such as engines, shields, weapons, turrets and missiles.
-- The grant runs on a new game and on every load of a save. Saves made before
-  this version should get the grant on their next load. Not yet tested in game.
-- A blueprint is granted only when the player does not already have it. So it is
-  never granted twice.
-- The Timelines grant does not wait for the Timelines story. It does not need
-  the scenario ratings, the claiming of abandoned ships, the research or the
-  epilogue.
+- DLC Patches also grants the Mk1 racing engine `engine_gen_s_racer_01_mk1`
+  once the player owns the Dart blueprint. This is checked on load and when the
+  Dart blueprint is added. Not yet tested in game.
+- The gatling turret grant runs on a new game and on every load of a save. Not
+  yet tested in game.
+- A blueprint is granted only when the player does not already have it. So it
+  is never granted twice.
+- From version 13, DLC Patches grants no other Timelines blueprint. The eight
+  ships and the other 30 pieces of Timelines equipment come only through normal
+  Timelines play. Saves keep the Timelines blueprints they already have.
 
 ### Profile flag
 
-Owning the Xperimental Shuttle blueprint, which this mod grants, makes the
-game's own Timelines script mark the Timelines epilogue as completed in your
-player profile. This is permanent. It is stored outside the save, applies to
-all your saves and new games, unlocks the "epilogue completed" option in custom
-game starts, and is not undone by removing the mod. Inferred from the game
-scripts; not yet tested in game.
+Owning the Xperimental Shuttle blueprint makes the game's own Timelines script
+mark the Timelines epilogue as completed in your player profile. This is
+permanent. It is stored outside the save, applies to all your saves and new
+games, unlocks the "epilogue completed" option in custom game starts, and is
+not undone by removing the mod. Inferred from the game scripts; not yet tested
+in game.
+
+History, for users of versions 3 to 12: those versions granted the Xperimental
+Shuttle blueprint themselves, so this mod set the flag. From version 13 the flag
+is set only when the game itself grants that blueprint, for example through
+normal Timelines play. Not yet tested in game.
 
 ### Ventures
 
@@ -1699,22 +1701,25 @@ that are not in the clone, so a build from a clone may report missing files.
     Those ships may show empty engine slots after the update.
   - Refit your own ships that carry the removed engine before you update, if
     you can. Then save and update.
-- Timelines ships: nothing in this change is tested in game. Check the load, the
-  blueprints, the builds, the flight and the custom game starts.
+- Timelines ships (version 13): not yet tested in game. Check that the ships
+  have no owner, that their blueprints come through normal Timelines play, the
+  builds (two of one racer, or two Dart or two Xperimental Shuttles, in one
+  order), the flight, and whether the ships appear in custom game starts.
 - Timelines is now a required dependency of DLC Patches and Player Shipyard.
   Without it, the game should refuse both mods. Not yet tested.
-- The racers and the Sapporo may be listed at NPC yards but not be orderable
-  there. The racers' engines and shields and the Sapporo's main weapon and
-  missiles have no faction owner. Whether to change this is decided after the
-  playtest.
-- On the first load the game shows its blueprint notification. It lists at most
-  12 entries, so not all granted blueprints may be named. Not yet confirmed in
-  game.
+- Version 13 gives the Timelines ships no owner, so no faction is expected to
+  sell them, and no NPC yard is expected to list them. The earlier note about
+  the racers and the Sapporo being listed at NPC yards no longer applies.
+- The first-load blueprint notification lists at most 12 entries, so not all
+  granted blueprints may be named. From version 13 DLC Patches no longer grants
+  the Timelines blueprints, except the Mk1 racing engine of the Dart. That engine
+  may appear once the Dart blueprint is owned. Not yet confirmed in game.
 - The Mk2 Sapporo and Odachi have the standard and the Player build recipes. They
   do not have the Terran build recipe that the Timelines DLC gives the Sapporo
   and the Odachi.
-- One missile slot of the Xperimental Shuttle has no item among the granted
-  blueprints that fits it. The slot is not mandatory.
+- One missile slot of the Xperimental Shuttle has no item among the blueprints
+  that versions 3 to 12 granted that fits it. The slot is not mandatory. Whether
+  a blueprint from normal Timelines play fits it is not yet checked.
 - The profile flag from the Xperimental Shuttle blueprint is inferred from the
   game scripts. See "Profile flag". Not yet tested in game.
 - Mk2 ships are not yet tested in game. Check that the blueprints appear at
@@ -1805,6 +1810,32 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-11-28: DLC Patches 13: Timelines ships through normal play
+
+- DLC Patches is now version 13.
+- Changed: the eight Timelines ships no longer have an owner faction. Sapporo,
+  Odachi, Cutlass, Xperimental Shuttle, Dart, Elite Sport, Theseus Sport and
+  Kestrel Sport are ownerless again, as in the base game. No faction's
+  representative is expected to sell their blueprints, and NPC yards are not
+  expected to list them.
+- Removed: DLC Patches no longer grants the Timelines blueprints on load,
+  except the Mk1 racing engine below. In version 12 that was 39 blueprints: the
+  8 ships and their 31 pieces of Timelines equipment. They come only through
+  normal Timelines play: the scenario ratings, claiming and researching the
+  abandoned ships, and the epilogue.
+- Added: DLC Patches grants the Mk1 racing engine `engine_gen_s_racer_01_mk1`
+  once the player owns the Dart blueprint. It is checked on load and when the
+  Dart blueprint is added. Not yet tested in game.
+- Kept: the one-ship build cap stays lifted for the Dart, the Xperimental
+  Shuttle and the three sport racers. The eight ships stay eligible for a custom
+  game start. Whether they still appear there now that they have no owner is
+  not yet tested in game.
+- Kept: the Pirate gatling turret blueprint and the Ventures grants are
+  unchanged.
+- Saves: existing saves keep the blueprints they already have. Saves are not
+  otherwise changed.
+- Not yet playtested.
 
 ### 2026-11-27: Player Shipyard: five PLA Mk1 copies of Xenon items
 
