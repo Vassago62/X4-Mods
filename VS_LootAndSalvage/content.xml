@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content name="Loot and Salvage" id="vs_1000001" author="Vassago" version="4" date="2026-11-25" save="0" description="Loot and Salvage" enabled="1">
+<content name="Loot and Salvage" id="vs_1000001" author="Vassago" version="5" date="2026-12-02" save="0" description="Loot and Salvage" enabled="1">
   <text language="7" name="Loot and Salvage" description="Loot and Salvage"></text>
   <text language="86" name="Loot and Salvage" description="Loot and Salvage"></text>
   <text language="33" name="Loot and Salvage" description="Loot and Salvage"></text>

@@ -3,6 +3,7 @@
 	<cues>
 		<!--Debug switch for the Loot and Salvage md scripts: the md.Notifications and md.Conversations patches (folder loot_and_salvage),
 			PlayerLootBoxCollector (folder lockbox_collector) and AbandonedShipCleanup (folder AbandonedShipCleanup) write their debug output only while global.$VS_LootAndSalvage_Debug is 100.
+			The move.claim aiscript patch (file claim in folder loot_and_salvage) and the Debug_ClaimTrace cue below write the claim trace under the same switch.
 			The Lockbox Collector and Abandoned Ship Explorer orders use their own "Print debug output" option instead.
 			Set exact="100" below to turn it on, "0" (default) to turn it off; applied on game start and on every load.-->
 		<cue name="Debug_Init" namespace="this">
@@ -19,6 +20,20 @@
 					</actions>
 				</cue>
 			</cues>
+		</cue>
+
+		<!--Claim trace (move.claim patch): 15 s after a claim script starts for a player marine, one line with the state of the ship, its pilot and the player's boarding pods. Writes only while the switch is 100.-->
+		<cue name="Debug_ClaimTrace" instantiate="true">
+			<conditions>
+				<event_object_signalled object="player.entity" param="'VS_ClaimTrace'"/>
+			</conditions>
+			<actions>
+				<find_ship name="$pods" space="player.galaxy" owner="faction.player" multiple="true">
+					<match macro="macro.ship_gen_xs_boardingpod_01_a_macro"/>
+				</find_ship>
+				<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: check: marine %s, pod exists %s, target %s owner %s, pilot %s, pilot controls %s, order %s, default order %s, player pods %s'.[player.age, @event.param2.{3}, @event.param2.{1}.exists, @event.param2.{2}.idcode, @event.param2.{2}.trueowner, @event.param2.{2}.pilot, @event.param2.{2}.pilot.assignedcontrolled, @event.param2.{2}.order.id, @event.param2.{2}.defaultorder.id, $pods.count]" output="false" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
+				<remove_value name="$pods"/>
+			</actions>
 		</cue>
 
 		<library name="Set_Debug">

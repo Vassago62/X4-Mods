@@ -23,7 +23,7 @@ mod's `content.xml`.
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
 | Satellite Grid (version 5) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
-| Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
+| Loot and Salvage (version 5) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 19) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 15) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lets the Sapporo's engine, L shield, M shield and M turret slots take ordinary L gear, see "Gear for each ship class". Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
@@ -436,8 +436,27 @@ These are the same as in the base game:
   not only small and medium ones.
 - The option appears when the ship has no shield or its shield is below 20 %,
   and its hull is below 75 %.
-- Your marines claim an abandoned ship at once. They do not fly to it or attach.
-  A message says that the ship has been claimed.
+- Your marines do not fly a boarding pod to an abandoned ship, and they do not
+  attach to it. The claim takes a few seconds. "Near you" and "far away" follow
+  the game's attention level for the marine's ship, not strictly the distance.
+  For a ship near you, the marine waits about 1 second, claims the ship, and then
+  needs about 2 seconds more, so the whole claim takes about 3 seconds. For a
+  ship far away, the marine waits 1 to 3 seconds before the claim and 1 to 3
+  seconds after it, so the whole claim takes 2 to 6 seconds. A message says that
+  the ship has been claimed.
+- The claim runs once. The boarding pod is removed after the claim. This also
+  happens when the marine joins the crew, when the marine is taken prisoner, and
+  when the target is lost. If the marine is still in the pod, it is lost with the
+  pod.
+- If the target is gone before the claim starts, the boarding pod is removed, and
+  the marine is lost with it.
+- If the claim script is cut off after the claim, the mod tries to complete the
+  claim. This is not yet tested. It does so only when the marine is then the
+  target's pilot. The hull and equipment damage to the claimed ship, the
+  ships-claimed statistic, the marine's experience and the claim message are
+  skipped. The boarding pod is removed.
+- If the claim script is cut off before the claim, the boarding pod and the marine
+  are lost, and the ship stays ownerless.
 - NPC marines still fly a boarding pod to the ship and attach. They show no
   message.
 
@@ -599,21 +618,43 @@ Loot and Salvage writes its md debug output only when it is switched on.
 4. Start a game or load a save. The switch is applied on each start and load.
 5. When you are done, set the value back to `0`.
 
-The switch covers three folders. `loot_and_salvage` holds the bail checks and
-the hail checks. `lockbox_collector` holds the output of your own lockbox
-opening. `AbandonedShipCleanup` holds the clean-up output.
+The switch covers three folders. `loot_and_salvage` holds the bail checks, the
+hail checks and the claim trace. `lockbox_collector` holds the output of your
+own lockbox opening. `AbandonedShipCleanup` holds the clean-up output.
 
 The Lockbox Collector and the Abandoned Ship Explorer each have their own
 "Print debug output" option. It is off by default. The Lockbox Collector writes
 to `lockbox_collector`, and the explorer writes to `Abandoned Ship Explorer`.
+
+#### Claim trace
+
+The claim trace writes to a file named `claim` in the `loot_and_salvage` folder.
+It is off by default. It is written only while the switch is 100 and the game
+was started with `-scriptlogfiles`. It is for testing the claim fix.
+
+- Each step of a marine claim writes one line. Only the line for the move shows
+  the time, the marine, its ship, its boarding pod, the target, the owner of the
+  target and the ship the marine controls. The other lines show part of this.
+- Fifteen seconds after a player marine starts a claim, one more line shows the
+  state of the target, its pilot and the player's boarding pods.
+- If a claim script is cut off, one line says so. It shows whether the claim had
+  run, whether it had finished, and whether the boarding pod still existed.
+
+The name of the file and the lines may change before the fix is confirmed.
 
 ### Saves
 
 - Running orders keep working. The order ids, names and settings did not
   change.
 - Both orders have an upgrade step for saves made before this version.
-- A save made in the middle of a marine claim or a scrap delivery may resume at
-  a different step. This is not yet tested.
+- A save made during a marine claim may resume at a different step. This is not
+  yet tested in game. Expected from the code:
+  - A save made after the ship has become yours does not claim it again.
+  - A save made before the claim usually claims once, as normal.
+  - A save made while the marine waits to clean up keeps its boarding pod until
+    the ship's attention changes. The old version waited for that change.
+- A save made in the middle of a scrap delivery may resume at a different step.
+  This is not yet tested.
 
 ### Compatibility
 
@@ -1409,13 +1450,38 @@ that are not in the clone, so a build from a clone may report missing files.
   a ship in a far, unloaded sector. Not yet confirmed in game.
 - Loot and Salvage: the distance order for ships three or more gates away is not
   yet confirmed in game.
-- Loot and Salvage: a save made in the middle of a marine claim or a scrap
-  delivery may resume at a different step. Not yet tested in game.
+- Loot and Salvage: a save made in the middle of a scrap delivery may resume at
+  a different step. Not yet tested in game. For marine claims, see "Saves".
 - Loot and Salvage: the lockbox opening for your own ship still has the Paranid
   story step from version 2. It may run in a flow it was not written for.
 - Loot and Salvage: where the debug files are written in the game is not yet
   confirmed.
-- Loot and Salvage versions 3 and 4 have not been playtested yet.
+- Loot and Salvage versions 3, 4 and 5 have not been playtested yet.
+- Loot and Salvage version 5: the captain is sometimes not recognised after a
+  claim, and a boarding pod is sometimes left behind. The cause of this is not
+  proven. The fix in version 5 is not yet tested in game, and it may not solve
+  the problem.
+- Loot and Salvage version 5: the waits before a claim (about 1 second for a
+  ship near you, and 1 to 3 seconds for a ship far away) are set in the script.
+  They are not measured. If the boarding pod is not ready in time, the claim
+  trace should show it.
+- Loot and Salvage version 5: boarding pods that the old version left in a save
+  are not cleaned up. Count your boarding pods before a test, so that you can tell
+  old pods from new ones.
+- Loot and Salvage version 5: if the claim script is cut off before the claim,
+  the boarding pod and the marine are lost, and the ship stays ownerless. The
+  claim trace shows this case.
+- Loot and Salvage version 5: if the claim script is cut off inside the claim
+  itself, the mod may miss the abort, and the claim may not be completed. Not
+  tested.
+- Loot and Salvage version 5: if the marine is killed, the abort handler is
+  meant to do nothing. Not yet tested.
+- Loot and Salvage version 5: the mod does not destroy the claimed ship if the
+  claim script restarts after the claim on load. A guard is in the script for
+  this. Not yet tested.
+- Loot and Salvage version 5: two ships that claim the same target within about
+  2 seconds can lose the second marine. The game removes everyone on board when
+  the first claim completes. The unmodded game has the same window. Not tested.
 - Some selectors do not match in 9.00. The game logs errors for
   `order.assist.xml`.
 - DLC Patches version 6 removes the Split XL battleship, named Python in game,
@@ -1453,8 +1519,9 @@ that are not in the clone, so a build from a clone may report missing files.
 - Debug files are off by default, with these exceptions:
   - The Satellite Grid writes its debug files only when "Print debug output" is
     ticked in the grid order's advanced settings.
-  - Loot and Salvage's md debug output (the `loot_and_salvage`,
-    `lockbox_collector` and `AbandonedShipCleanup` folders) is switched by
+  - Loot and Salvage's md debug output (the `loot_and_salvage` folder, which
+    includes the claim trace, and the `lockbox_collector` and
+    `AbandonedShipCleanup` folders) is switched by
     `md/LootAndSalvage_Debug.xml`. The value there is 0 (off). Set it to 100 to
     turn it on. The two orders use their own "Print debug output" option. See
     "Loot and Salvage capture and collectors".
@@ -1845,6 +1912,32 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-12-02: Loot and Salvage 5: marine claims take a few seconds
+
+- Loot and Salvage is now version 5.
+- Changed: your marines still do not fly to an abandoned ship or attach to it.
+  The claim now waits first: about 1 second for a ship near you, and 1 to 3
+  seconds for a ship far away. A claim near you takes about 3 seconds in all.
+  A claim far away takes 2 to 6 seconds.
+- Changed: a claim runs once. The boarding pod is removed afterwards, also when
+  the marine joins the crew, when the marine is taken prisoner, and when the
+  target is lost. A marine still in the pod is lost with it.
+- Changed: if the claim script is cut off after the claim, the mod tries to
+  complete it. Not yet tested, and only when the marine is then the target's
+  pilot. The hull and equipment damage to the claimed ship, the ships-claimed
+  statistic, the marine's experience and the claim message are skipped, and the
+  boarding pod is removed. If the claim script is cut off before the claim, the
+  pod and the marine are lost, and the ship stays ownerless.
+- New: a claim trace for testing. It is off by default. See "Debug output".
+- Not changed: NPC marines, the Lockbox Collector and the Abandoned Ship
+  Explorer.
+- Fix attempt for a reported problem: sometimes the captain was not recognised
+  after a claim, and a boarding pod was left behind. The cause is not proven.
+- Save note: a save made during a claim may resume differently. Expected from
+  the code, not tested. See "Saves".
+- Not yet playtested. The waits and the guards come from the scripts, not from
+  the game.
 
 ### 2026-12-02: DLC Patches 15: Sapporo takes ordinary L gear
 

@@ -1,23 +1,75 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
 <diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
-	<!--Loot and Salvage: the player's marines claim abandoned ships at once (no flight to and attach on the target); other factions as in 9.00.
-		The resume and the message use chance, so no lines are added beyond the existing patch.-->
+	<!--Loot and Salvage: the player's marines claim abandoned ships without flying to and attaching on the target; other factions as in 9.00.
+		For the player the claim is made once (a guard skips it on re-entry), after 1 s in high attention (9.00: 3 s) and after the 9.00 wait in low attention.
+		The pre-claim wait and the claim are not changed for other factions. For the player the end steps run in one pass: no lib.request.orders (ProcessClaimedShip sets the order),
+		no endless clean-up wait, and on_abort destroys the pod of a living marine (not when the marine itself is killed), only if it is an operational XS ship other than the target. The debug_to_file lines write only while global.$VS_LootAndSalvage_Debug is 100 (file loot_and_salvage/claim).
+		The pod destroy_object calls do nothing when $startship is the target (script restarted after claim_ship on load). The resume, the player-only changes and the message use chance, so no blocking action is added beyond the 9.00 ones.-->
+	<add sel="/aiscript/init/do_if/return" pos="before">
+		<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: not started: marine %s, pod %s'.[player.age, this, @this.ship]" output="false" append="true" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
+		<destroy_object object="this.ship" explosion="false" chance="if this.trueowner == faction.player and @this.ship.isclass.ship_xs then 100 else 0"/>
+	</add>
+	<add sel="/aiscript/init/set_value" pos="after">
+		<signal_objects object="player.entity" param="'VS_ClaimTrace'" param2="[$startship, $target, this]" delay="15s" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
+	</add>
 	<add sel="/aiscript/attention[@min='visible']/actions/label[@name='move']" pos="after">
+		<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: high move: marine %s, ship %s, controls %s, pod %s, target %s, owner %s, attention %s'.[player.age, this, @this.ship, @this.assignedcontrolled, $startship, $target, @$target.trueowner, @this.ship.attention]" output="false" append="true" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
 		<resume label="claim" chance="if this.trueowner == faction.player then 100 else 0"/>
 	</add>
-	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='$target.isoperational']" pos="before">
+	<add sel="/aiscript/attention[@min='visible']/actions/wait[@exact='3s']" pos="before">
 		<label name="claim"/>
 	</add>
+	<replace sel="/aiscript/attention[@min='visible']/actions/wait[@exact='3s']/@exact">if this.trueowner == faction.player then 1s else 3s</replace>
+	<replace sel="/aiscript/attention[@min='visible']/actions/do_if[@value='$cleanmeup?']/@value">$cleanmeup? and this.trueowner != faction.player</replace>
+	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='$target.isoperational']" pos="before">
+		<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: high claim: marine %s, ship %s, controls %s, target owner %s, already run %s'.[player.age, this, @this.ship, @this.assignedcontrolled, @$target.trueowner, $vs_claim_run?]" output="false" append="true" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
+		<resume label="finish" chance="if this.trueowner == faction.player and ($vs_claim_run? or this.ship == $target) then 100 else 0"/>
+		<set_value name="$vs_claim_run" exact="true"/>
+	</add>
+	<add sel="/aiscript/attention[@min='visible']/actions/label[@name='finish']" pos="after">
+		<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: high finish: marine %s, ship %s, controls %s, target pilot %s, owner %s, clean up %s'.[player.age, this, @this.ship, @this.assignedcontrolled, @$target.pilot, @$target.trueowner, $cleanmeup?]" output="false" append="true" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
+	</add>
+	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='this.ship == $target']/run_script" type="@chance">if this.trueowner == faction.player then 0 else 100</add>
 	<add sel="/aiscript/attention[@min='visible']/actions/do_if[@value='this.ship == $target']">
+		<set_value name="$vs_claim_done" exact="true"/>
 		<show_help custom="{414155, 107}.[this.ship.knownname]" duration="10s" position="2" allowclose="true" chance="if this.trueowner == faction.player then 100 else 0"/>
 	</add>
 	<add sel="/aiscript/attention[@min='unknown']/actions/label[@name='move']" pos="after">
+		<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: low move: marine %s, ship %s, controls %s, pod %s, target %s, owner %s, attention %s'.[player.age, this, @this.ship, @this.assignedcontrolled, $startship, $target, @$target.trueowner, @this.ship.attention]" output="false" append="true" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
 		<resume label="claim" chance="if this.trueowner == faction.player then 100 else 0"/>
 	</add>
-	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='$target.isoperational']" pos="before">
+	<add sel="/aiscript/attention[@min='unknown']/actions/move_to" pos="after">
 		<label name="claim"/>
 	</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='$target.isoperational']" pos="before">
+		<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: low claim: marine %s, ship %s, controls %s, target owner %s, already run %s'.[player.age, this, @this.ship, @this.assignedcontrolled, @$target.trueowner, $vs_claim_run?]" output="false" append="true" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
+		<resume label="finish" chance="if this.trueowner == faction.player and ($vs_claim_run? or this.ship == $target) then 100 else 0"/>
+		<set_value name="$vs_claim_run" exact="true"/>
+	</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/label[@name='finish']" pos="after">
+		<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: low finish: marine %s, ship %s, controls %s, target pilot %s, owner %s, clean up %s'.[player.age, this, @this.ship, @this.assignedcontrolled, @$target.pilot, @$target.trueowner, $cleanmeup?]" output="false" append="true" chance="if this.isplayerowned then @global.$VS_LootAndSalvage_Debug else 0"/>
+	</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='this.ship == $target']/run_script" type="@chance">if this.trueowner == faction.player then 0 else 100</add>
 	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='this.ship == $target']">
+		<set_value name="$vs_claim_done" exact="true"/>
 		<show_help custom="{414155, 107}.[this.ship.knownname]" duration="10s" position="2" allowclose="true" chance="if this.trueowner == faction.player then 100 else 0"/>
+	</add>
+	<add sel="/aiscript/attention[@min='visible']/actions/destroy_object[@object='$startship']" type="@chance">if @$startship == $target then 0 else 100</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/do_if[@value='$cleanmeup?']/destroy_object[@object='$startship']" type="@chance">if @$startship == $target then 0 else 100</add>
+	<add sel="/aiscript/attention[@min='unknown']/actions/destroy_object[@object='$startship']" type="@chance">if @$startship == $target then 0 else 100</add>
+	<add sel="/aiscript">
+		<on_abort>
+			<do_if value="@this.isoperational">
+				<do_if value="this.trueowner == faction.player">
+					<debug_to_file directory="'loot_and_salvage'" name="'claim'" text="'%s: aborted: marine %s, ship %s, target pilot %s, owner %s, run %s, done %s, pod exists %s'.[player.age, this, @this.ship, @$target.pilot, @$target.trueowner, $vs_claim_run?, $vs_claim_done?, @$startship.exists]" output="false" append="true" chance="@global.$VS_LootAndSalvage_Debug"/>
+					<do_if value="not $vs_claim_done? and @this.isoperational and @$target.isoperational and $target.trueowner == faction.player and $target.pilot == this">
+						<signal_objects object="player.entity" param="'ClaimedShip'" param2="this" param3="$recycle" delay="10ms"/>
+					</do_if>
+					<do_if value="@$startship.isoperational and $startship.isclass.ship_xs and $startship != $target">
+						<destroy_object object="$startship" explosion="false"/>
+					</do_if>
+				</do_if>
+			</do_if>
+		</on_abort>
 	</add>
 </diff>
