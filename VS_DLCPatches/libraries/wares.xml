@@ -5,6 +5,9 @@
 	<replace sel="//ware[@id='ship_gen_m_yacht_01_a']/@tags">allowloadoutoverride ship</replace>
 	<replace sel="//ware[@id='ship_spl_xl_carrier_01_a']/@tags">ship</replace>
 	<replace sel="//ware[@id='ship_bor_m_corvette_02_a']/@tags">ship</replace>
+	<!-- Xenon B/PE: macros have a fixed default loadout, so allow loadout override -->
+	<replace sel="//ware[@id='ship_xen_m_corvette_01_a']/@tags">allowloadoutoverride nocustomgamestart ship</replace>
+	<replace sel="//ware[@id='ship_xen_m_corvette_02_a']/@tags">allowloadoutoverride nocustomgamestart ship</replace>
 	<!-- TIMELINES -->
 	<replace sel="//ware[@id='ship_arg_s_racer_01_a']/@tags">allowloadoutoverride ship</replace>
 	<replace sel="//ware[@id='ship_gen_s_racer_01_a']/@tags">allowloadoutoverride ship</replace>
