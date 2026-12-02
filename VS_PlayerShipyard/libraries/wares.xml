@@ -11060,8 +11060,6 @@
 			<component ref="engine_pla_m_combat_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -11094,8 +11092,6 @@
 			<component ref="engine_pla_m_travel_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -11128,8 +11124,6 @@
 			<component ref="engine_pla_s_combat_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -11162,8 +11156,6 @@
 			<component ref="engine_pla_s_combat_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -11196,8 +11188,6 @@
 			<component ref="engine_pla_l_allround_01_mk2_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -11230,8 +11220,6 @@
 			<component ref="engine_pla_l_allround_01_mk3_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12333,6 +12321,9 @@
 					<ware ware="metallicmicrolattice" amount="39" />
 					<ware ware="siliconcarbide" amount="4" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -12343,6 +12334,9 @@
 					<ware ware="ore" amount="82" />
 					<ware ware="silicon" amount="99" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="shield_pla_l_standard_01_mk2_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -12359,6 +12353,9 @@
 					<ware ware="metallicmicrolattice" amount="51" />
 					<ware ware="siliconcarbide" amount="6" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<production time="20" amount="1" method="player" name="{414157,101}">
 				<primary>
@@ -12369,6 +12366,9 @@
 					<ware ware="ore" amount="121" />
 					<ware ware="silicon" amount="149" />
 				</primary>
+				<research>
+					<ware ware="research_pla_nanite_01" />
+				</research>
 			</production>
 			<component ref="shield_pla_l_standard_01_mk3_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
@@ -12405,8 +12405,6 @@
 			<component ref="shield_pla_l_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12439,8 +12437,6 @@
 			<component ref="shield_pla_l_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12473,8 +12469,6 @@
 			<component ref="shield_pla_l_standard_01_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12580,8 +12574,6 @@
 			<component ref="shield_pla_m_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12614,8 +12606,6 @@
 			<component ref="shield_pla_m_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12648,8 +12638,6 @@
 			<component ref="shield_pla_m_standard_01_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12755,8 +12743,6 @@
 			<component ref="shield_pla_m_standard_02_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12789,8 +12775,6 @@
 			<component ref="shield_pla_m_standard_02_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12823,8 +12807,6 @@
 			<component ref="shield_pla_m_standard_02_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12915,8 +12897,6 @@
 			<component ref="shield_pla_s_standard_01_mk4_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12947,8 +12927,6 @@
 			<component ref="shield_pla_s_standard_01_mk5_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 
@@ -12981,8 +12959,6 @@
 			<component ref="shield_pla_s_standard_01_mk6_macro" amount="1" />
 			<restriction licence="generaluseequipment" />
 			<use threshold="0.7" />
-			<owner faction="pioneers" />
-			<owner faction="terran" />
 			<owner faction="player" />
 		</ware>
 	</add>

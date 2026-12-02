@@ -19,13 +19,13 @@
 	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier1']/@tags" silent="1">allowloadoutoverride ship</replace>
 	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier2']/@tags" silent="1">allowloadoutoverride ship</replace>
 	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier3']/@tags" silent="1">allowloadoutoverride ship</replace>
-	<replace sel="//ware[@id='ship_ven_s_fighter_01_a']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
-	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier1']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
-	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier2']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
-	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier3']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a']/owner[@faction='visitor']/@faction" silent="1">player</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier1']/owner[@faction='visitor']/@faction" silent="1">player</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier2']/owner[@faction='visitor']/@faction" silent="1">player</replace>
+	<replace sel="//ware[@id='ship_ven_s_fighter_01_a_tier3']/owner[@faction='visitor']/@faction" silent="1">player</replace>
 
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/@tags" silent="1">equipment shield</replace>
-	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/owner[@faction='visitor']/@faction" silent="1">player</replace>
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk1']/price" silent="1">
 		<price min="1219" average="1354" max="1489" />
 	</replace>
@@ -39,7 +39,7 @@
 	</replace>
 
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/@tags" silent="1">equipment shield</replace>
-	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/owner[@faction='visitor']/@faction" silent="1">player</replace>
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk2']/price" silent="1">
 		<price min="10186" average="11318" max="12449" />
 	</replace>
@@ -54,7 +54,7 @@
 	</replace>
 
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/@tags" silent="1">equipment shield</replace>
-	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
+	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/owner[@faction='visitor']/@faction" silent="1">player</replace>
 	<replace sel="//ware[@id='shield_ven_s_standard_01_mk3']/price" silent="1">
 		<price min="49892" average="55436" max="60979" />
 	</replace>
@@ -69,7 +69,7 @@
 	</replace>
 
 	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/@tags" silent="1">equipment weapon</replace>
-	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
+	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/owner[@faction='visitor']/@faction" silent="1">player</replace>
 	<replace sel="//ware[@id='weapon_ven_s_laser_01_mk1']/price" silent="1">
 		<price min="12208" average="13564" max="14920" />
 	</replace>
@@ -84,7 +84,7 @@
 	</replace>
 
 	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/@tags" silent="1">equipment engine</replace>
-	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/owner[@faction='visitor']/@faction" silent="1">argon</replace>
+	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/owner[@faction='visitor']/@faction" silent="1">player</replace>
 	<replace sel="//ware[@id='engine_ven_s_allround_01_mk1']/price" silent="1">
 		<price min="5526" average="6140" max="6754" />
 	</replace>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="PlayerShipyard_Shields" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
 	<cues>
-		<!--Task 017: grants the Mk1 to Mk3 shield blueprints (S, M01, M02 and L) on a new game and on every load, while the player does not have them-->
+		<!--Task 017: grants the Mk1 to Mk3 shield blueprints (S, M01, M02) and the L Mk1 shield blueprint on a new game and on every load, while the player does not have them. L Mk2 and up come with nanite research (task 036, playershipyard_nanite.xml)-->
 		<cue name="Init">
 			<actions>
 				<include_actions ref="Grant"/>
@@ -29,7 +29,7 @@
 
 		<library name="Grant">
 			<actions>
-				<set_value name="$Shields" exact="[ware.shield_pla_s_standard_01_mk1, ware.shield_pla_s_standard_01_mk2, ware.shield_pla_s_standard_01_mk3, ware.shield_pla_m_standard_01_mk1, ware.shield_pla_m_standard_01_mk2, ware.shield_pla_m_standard_01_mk3, ware.shield_pla_m_standard_02_mk1, ware.shield_pla_m_standard_02_mk2, ware.shield_pla_m_standard_02_mk3, ware.shield_pla_l_standard_01_mk1, ware.shield_pla_l_standard_01_mk2, ware.shield_pla_l_standard_01_mk3]"/>
+				<set_value name="$Shields" exact="[ware.shield_pla_s_standard_01_mk1, ware.shield_pla_s_standard_01_mk2, ware.shield_pla_s_standard_01_mk3, ware.shield_pla_m_standard_01_mk1, ware.shield_pla_m_standard_01_mk2, ware.shield_pla_m_standard_01_mk3, ware.shield_pla_m_standard_02_mk1, ware.shield_pla_m_standard_02_mk2, ware.shield_pla_m_standard_02_mk3, ware.shield_pla_l_standard_01_mk1]"/>
 				<do_all exact="$Shields.count" counter="$i">
 					<do_if value="not player.blueprints.{$Shields.{$i}}.any.exists">
 						<add_blueprints wares="$Shields.{$i}"/>

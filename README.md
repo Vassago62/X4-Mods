@@ -25,8 +25,8 @@ mod's `content.xml`.
 | Satellite Grid (version 5) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
 | Loot and Salvage | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships at once. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 18) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are bought from Terran and Pioneer faction representatives, except the two PLA Mk1 engines. Adds Mk1 to Mk3 shields (S, M and L). Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. Mk4 to Mk6 engines and shields need that research before they can be built or fitted. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the Mk1 to Mk3 shields and the five PLA Mk1 copies, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 13) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
+| Player Shipyard (version 19) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| DLC Patches (version 14) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear, opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 6) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. You start it as a ship's default behaviour. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -72,17 +72,19 @@ Other restock cases:
 
 Player Shipyard adds three research projects. They unlock faster versions of
 the game's production modules, raw production modules and Mk2 ships. The same
-research also gates the Mk4 to Mk6 custom engines and shields.
+research also gates the Nanite-tier engines and shields, including the L engines Mk2 and Mk3 and the L shields Mk2 and Mk3.
 
 ### The research projects
 
 | Project | Needs first | Unlocks |
 |---|---|---|
-| Nanite Production I | Nothing. Only the research module of your player headquarters | Mk2 production modules (2 times the speed). Raw production modules. Mk4 engines and shields, and the L Mk2 engine. Mk2 version of the Odachi, a medium combat ship, whose blueprint you own. |
-| Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). Mk5 engines and shields, and the L Mk3 engine. Mk2 versions of the L combat ships whose blueprint you own, including the Sapporo. |
+| Nanite Production I | Nothing. Only the research module of your player headquarters | Mk2 production modules (2 times the speed). Raw production modules. S and M Mk4 engines and shields, the L Mk2 engine, and the L Mk2, Mk3 and Mk4 shields. Mk2 version of the Odachi, a medium combat ship, whose blueprint you own. |
+| Nanite Production II | Nanite Production I | Mk3 production modules (4 times the speed). The S Mk5 engine, the Mk5 shields (S, M and L), and the L Mk3 engine. Mk2 versions of the L combat ships whose blueprint you own, including the Sapporo. |
 | Nanite Production III | Nanite Production II | Mk4 production modules (8 times the speed). Mk6 shields (S, M and L). Mk2 versions of the XL combat ships whose blueprint you own. |
 
-- Mk1 to Mk3 shields (S, M and L) need no research and are granted from the start.
+- The S and M Mk1 to Mk3 shields and the L Mk1 shield need no research and are
+  granted from the start. The L Mk2 and Mk3 shields need Nanite Production I. Their
+  blueprints are granted with it, and they can be built and fitted only when it is done.
 - Each project is done at the research module of your player headquarters,
   as in vanilla. The headquarters must be unlocked first.
 - Nanite Production II and III also need the Terran computronic substrate.
@@ -167,19 +169,22 @@ build method for the module.
 
 ### Equipment gate
 
+- The 20 Nanite-tier items are the S and M engines and shields from Mk4 on, the L
+  Mk2 and Mk3 engines, and the L Mk2 to Mk6 shields. Their blueprints come with the
+  matching research, also in existing saves. Terran and Pioneer representatives are
+  not expected to sell them.
 - Until the matching project is done, these items cannot be built or fitted.
-  Their blueprints can still be bought from Terran and Pioneer faction
-  representatives.
 - Nanite Production I gates the Mk4 engines (S combat, M combat and M travel),
-  the Mk4 shields (S, M01, M02 and L), and the L Mk2 engine.
+  the Mk4 shields (S, M01, M02 and L), the L Mk2 and Mk3 shields, and the L Mk2 engine.
 - Nanite Production II gates the Mk5 engines and shields and the L Mk3 engine.
 - Nanite Production III gates the Mk6 shields (S, M and L).
-- Mk1 to Mk3 shields are not gated.
+- The S and M Mk1 to Mk3 shields and the L Mk1 shield are not gated.
 - The two PLA Mk1 engines copied from Xenon are not gated. They sit outside the
   Mk4 to Mk6 engine line, and their blueprints come from the Xenon research.
 - Items already fitted are not affected.
-- NPC factions are not affected, as far as the game files show. This is not yet
-  confirmed in game.
+- The 20 items are owned by the player only. Terran and Pioneer representatives
+  and NPC ships are expected not to have them. NPC ships that already carry them
+  keep them. This follows from the owner setting. Not yet confirmed in game.
 
 ### Mk2 ships
 
@@ -618,7 +623,7 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 13. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 14. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
 
 The Envoy Pack (`ego_dlc_mini_02`) is optional. Its patches are expected to do
@@ -856,11 +861,13 @@ This part makes the Ventures ships and equipment usable. It needs the Ventures e
 - Equipment: three shields (Mk1 to Mk3), the laser and the engine. They are ordinary buildable equipment. They have no venture marking and no "cannot be reinstalled" warning.
 - Blueprints: nine are granted on the first new game or load in which the Ventures extension is loaded, and on each later load while it is loaded. They are the four ships and the five equipment items. A blueprint is never granted twice. A save that already has some of them gets only the missing ones.
 - Fit: the mod sets the engine and the laser to fit only the Yasur. The shields fit ordinary S ships.
-- Owner: all nine wares belong to the Argon faction. The effects below are expected. None is confirmed in game.
-  - The Argon representative lists the blueprints. The list may include all four Yasur entries, the three tier ships too.
-  - Argon wharfs probably sell the Yasur and its tiers. Argon equipment docks probably sell the five items.
-  - Argon S ships will probably fit the Ventures shields.
-  - The base Yasur and the five items become eligible for custom game starts. The tier ships are expected to stay out of them.
+- Owner: all nine wares belong to the player only. Before DLC Patches version 14 they
+  belonged to the Argon faction. The effects below are expected. None is confirmed in game.
+  - Argon representatives are not expected to list any of the nine wares.
+  - Argon wharfs and Argon equipment docks are not expected to sell them. Your own
+    docks are expected to offer them.
+  - Argon S ships are not expected to fit the Ventures shields.
+  - The base Yasur and the five items become eligible for custom game starts. The tier ships are expected to stay out of them. Custom game start eligibility with the owner set to player is not checked.
 - Tier loadouts: each tier comes with a ready-made loadout. It uses the Ventures engines, shields and laser. It also uses ordinary weapons, thrusters and flares. Only Player Shipyard grants the three thrusters. This mod does not grant the blueprints for the flares, the gatling gun or the plasma gun.
 - Prices and build recipes: the five equipment items follow the vanilla items of the same mark. The shields follow the Argon S shield of the same mark. The laser follows the S Pulse Laser Mk1. The engine follows the Argon S All-round Engine Mk1. The four ships keep their original prices and recipes.
 - Strength: the items are considerably stronger than the items they are priced against. The shields recharge about three times as fast as the Argon shield of the same mark. The engine has more thrust than the S Mk3 all-round engine of any race. The laser fires slowly and hits hard. It is not a faster pulse laser. This was a deliberate choice. The playtest is to judge it.
@@ -929,10 +936,10 @@ the build installs 132 of them. Each held-back file has a reason:
   recharge of 399 and an average price of 1,319,669 Cr, in a range of
   1,187,702 to 1,451,636 Cr. Both versions take 20 s to build.
 - Like the S and L Mk6 shields, it needs Nanite Production III. Like the other
-  Mk4 to Mk6 shields, it is bought from Terran and Pioneer faction
-  representatives, and its blueprint is not granted on a new game. The Cheats module blueprint option (on by default)
-  and its starting blueprints option also add it. Whether the representatives list it is
-  not yet confirmed in game.
+  Mk4 to Mk6 shields, it is owned by the player only. Its blueprint comes with that
+  research, not on a new game. The Cheats module blueprint option (on by default)
+  and its starting blueprints option also add it. Terran and Pioneer
+  representatives are not expected to list it. Not yet confirmed in game.
 - It is derived from the Terran M Mk3 shield by the same rule as the other Mk4
   to Mk6 shields. Its M01 capacity is 1.43 times the Terran capacity, and its
   average price is 2.11 times the Terran average price. The M02 version keeps
@@ -1527,15 +1534,16 @@ that are not in the clone, so a build from a clone may report missing files.
   for the M engine.
 - The beam keeps the Xenon turning rate of 15. It turns slowly, so it fires
   almost straight ahead. Its range is 2,700 m. Not yet checked in game.
-- Mk1 to Mk3 shields are player-only. NPC equipment docks do not sell them,
-  and you build them at your own wharf, shipyard or equipment dock. Not yet
+- Player Shipyard engines and shields are player-only (owner `player`). NPC
+  equipment docks are not expected to sell them, or to offer them for your own ships
+  either. Fit them at your own docks: a wharf, shipyard or equipment dock. Not yet
   tested in game.
-- Engine and shield blueprints are not granted on a new game, except the Mk1
-  to Mk3 shields. Their prices rise in proportion to the benefit over the
-  Terran equivalent. For example, the S Mk4 shield costs about 2.16 times the
-  price of the Terran S Mk1 shield. A blueprint costs ten times the item's
-  average price.
-  Whether Terran and Pioneer faction representatives list them is not yet
+- Engine and shield blueprints are not granted on a new game, except the S and M
+  Mk1 to Mk3 shields and the L Mk1 shield. Their prices rise in proportion to the
+  benefit over the Terran equivalent. For example, the S Mk4 shield costs about
+  2.16 times the price of the Terran S Mk1 shield. The blueprints of the 20
+  Nanite-tier items are granted with their research, so they have no buying price.
+  Terran and Pioneer representatives are not expected to list the 20 items. Not yet
   confirmed in game.
 - The two PLA Mk1 engines copied from Xenon are exceptions to the blueprint,
   price and recipe rules above. Their price is the Xenon price, not one that
@@ -1552,19 +1560,20 @@ that are not in the clone, so a build from a clone may report missing files.
   method in game as the preferred build method, globally or per station, to
   use the raw recipe. Whether the equipment dock follows that setting is not
   yet confirmed in game.
-- Terran and Pioneer NPCs could in principle fit these items. The items use
-  the same NPC use threshold as Terran mk3 equipment. Whether NPC ships carry
-  them is not yet confirmed in game.
+- Terran and Pioneer NPC ships are expected not to fit the 20 Nanite-tier items,
+  because their owner is the player only. NPC ships that already carry them keep
+  them. Not yet confirmed in game.
+- Player Shipyard version 19: removing the 18 items from the Terran and Pioneer station-equipment lists in old saves is expected from the files and is not tested in game. The lists decide what equipment new Terran or Pioneer stations are fitted with, not what they stock. Check that a new station is not fitted with them, and that an existing station keeps what is fitted.
 - The M shields named `shield_pla_m_standard_01_mk4`, `_mk5` and `_mk6` are linked
   to their `_02_` twins, `shield_pla_m_standard_02_mk4`, `_mk5` and `_mk6`, as the
-  Terran M shields are. Expected: they are not listed on their own, and buying
-  the `_02_` shield also gives the `_01_` shield. Not yet confirmed in game.
+  Terran M shields are. Expected: they are not listed on their own. All six M Mk4 to Mk6
+  shields come by research, not by purchase. Not yet confirmed in game.
 - Old saves keep the blueprints they already have, except for the engines and
   shields that were renamed. Player Shipyard version 2 renamed them, so a save
   made before version 2 keeps none of them. Fitted ones are dropped, and their
   blueprints are gone, because the old ids no longer exist. No script removes
-  blueprints from old saves, and the new engine and shield blueprints are not
-  added to them. Ships in an old save are expected to get the new handling
+  blueprints from old saves. The Nanite grant adds its blueprints on load, once
+  their research is done. Ships in an old save are expected to get the new handling
   values. This is not yet tested.
 - The L destroyer's three main-gun slots take the Terran destroyer main
   battery. A new game grants its blueprint, but the battery must still be
@@ -1601,7 +1610,7 @@ that are not in the clone, so a build from a clone may report missing files.
 - DLC Patches: the blueprint grant on load is not yet tested. On an old save, the
   gatling turret blueprint should appear once. It should not appear again on the
   next load.
-- Ventures: nothing in the Ventures part is tested in game. Check the four ships, the five items, the nine blueprints, the owner effects and the "Player" recipes.
+- Ventures: nothing in the Ventures part is tested in game. Check the four ships, the five items, the nine blueprints, the owner change to player and the "Player" recipes.
 - Ventures: it is not confirmed whether the player's wharf lists the tier ships, or pre-selects their loadout. Whether the loadout can be changed is not confirmed either.
 - Ventures: the Yasur and the laser may show a missing icon. No icon entries were added for them.
 - Ventures: the base Yasur is expected to have no default loadout. Not yet confirmed.
@@ -1760,8 +1769,10 @@ that are not in the clone, so a build from a clone may report missing files.
   more than the product is worth. These follow the game's own price ratios.
   They are not balanced. A later task can tune them.
 - The 227 new modules add 227 entries to the build menu.
-- The equipment gate (Mk4 to Mk6 items cannot be built or fitted before their
-  research, and can still be bought) is not yet confirmed in game.
+- The equipment gate (the 20 Nanite-tier items cannot be built or fitted before
+  their research) is not yet confirmed in game.
+- Player Shipyard version 19 and DLC Patches version 14 are not yet tested in game.
+  That covers the owner change, the grants on load and the L Mk2 and Mk3 shield gate.
 - Player Shipyard version 4 needs the Boron DLC. Without it, the game should
   refuse the mod. Not yet tested.
 - New games only. Stations built with the 30 nanite modules of version 3 may
@@ -1769,11 +1780,11 @@ that are not in the clone, so a build from a clone may report missing files.
 - A future game or DLC update may change the production recipes. Then the
   generator may stop with an error until it is updated for the new form.
 - Old saves: the research appears when the game loads. Blueprints you already
-  own for Mk4 to Mk6 equipment cannot be built or fitted until the matching
+  own for the Nanite-tier items cannot be built or fitted until the matching
   project is done. Items already fitted are not affected. Faster module
   versions are added for the modules you own, as each tier is researched.
-- NPC factions are not gated, as far as the game files show. Whether NPC
-  production and fitting of these items changes is not yet confirmed in game.
+- The owner of these items is the player only, so NPC factions are expected not to
+  fit them. This follows from the owner setting and is not yet confirmed in game.
 - Fleet Tools: the game may report an unnamed fleet as an empty name, or as a
   default name such as "Fleet N". The script assumes an empty name. If the game
   reports a default name, a cleared name is not named again. Not yet confirmed
@@ -1810,6 +1821,43 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-12-02: Player Shipyard 19 and DLC Patches 14: PLA and Ventures items player-only
+
+- Player Shipyard is now version 19. DLC Patches is now version 14.
+- Changed: 18 Player Shipyard engines and shields no longer have the Terran or Pioneer
+  owner. They are owned by the player only. They are the S and M engines and shields
+  from Mk4 on, the L engines Mk2 and Mk3, and the L shields Mk4 to Mk6. Terran and
+  Pioneer representatives and NPC ships are not expected to have them.
+- Changed: the nine Ventures wares (four ships and five pieces of equipment) belonged
+  to Argon. They are now owned by the player only.
+- Changed: the 20 Nanite-tier items are granted by research, also in existing saves.
+  - Nanite Production I: 10 blueprints. The S and M Mk4 engines and shields, the L Mk2
+    engine, and the L Mk2, Mk3 and Mk4 shields.
+  - Nanite Production II: 6 blueprints. The S Mk5 engine, the Mk5 shields (S, M and L),
+    and the L Mk3 engine.
+  - Nanite Production III: 4 blueprints. The Mk6 shields (S, both M versions and L).
+- Changed: the L Mk2 and Mk3 shields need Nanite Production I before they can be built
+  or fitted. Their blueprints come with that research.
+- Changed: the start grant no longer includes the L Mk2 and Mk3 shields. It is now the
+  S and M Mk1 to Mk3 shields and the L Mk1 shield.
+- Changed: on load, the 18 items are removed from the Terran and Pioneer station-equipment
+  lists stored in older saves. New Terran and Pioneer stations are expected not to get
+  them. Existing stations and ships keep what they have.
+- Unchanged: the Split bomber is still sold as before.
+- Save note: held blueprints, fitted items, stock and ships keep what they have. Nothing
+  is refitted. An old save that has the research gets the missing blueprints on load,
+  and a second load adds none. An old save without the research keeps any L Mk2 and Mk3
+  shield blueprints it holds, but cannot build or fit those shields until Nanite
+  Production I is done. NPC ships that already carry these items keep them. Removing
+  the mods later is expected to restore the NPC owners. The cleaned station lists stay
+  cleaned in that save. Granted blueprints stay. The
+  new blueprints may appear in one notification on first load. The 18 items are removed
+  from the Terran and Pioneer station-equipment lists in old saves. The lists decide what
+  equipment new stations are fitted with, so new stations are not fitted with them.
+  Existing stations keep what is fitted. Expected from the files, not tested.
+- Not yet playtested. The owner change, the grants and the build gate follow from the
+  files and are not confirmed in game.
 
 ### 2026-11-28: DLC Patches 13: Timelines ships through normal play
 
