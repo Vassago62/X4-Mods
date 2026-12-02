@@ -99,6 +99,7 @@
     <Xml Include="extensions\ego_dlc_timelines\assets\props\surfaceelements\shield_gen_s_racer_01_mk1.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\props\surfaceelements\shield_ter_s_xperimental_01.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\props\weaponsystems\heavy\weapon_ter_s_plasma_01_mk1.xml" />
+    <Xml Include="extensions\ego_dlc_timelines\assets\units\size_l\ship_ter_l_flagship_01.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_arg_s_racer_01.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_gen_s_racer_01.xml" />
     <Xml Include="extensions\ego_dlc_timelines\assets\units\size_s\ship_par_s_racer_01.xml" />
