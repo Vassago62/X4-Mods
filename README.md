@@ -758,12 +758,13 @@ Sapporo take ordinary L gear. See the bullets below.
     lasers, on the Xperimental shuttle and on other S ships. This is done by
     giving the gun the same slot tags as the lasers. No ship slot is changed.
     Its stats, price, general-use licence and Terran ownership are unchanged.
-    DLC Patches already grants its blueprint. It is listed under Argon in the
+    From version 13, DLC Patches no longer grants its blueprint. It comes through
+    the game's own Timelines play. It is listed under Argon in the
     equipment screen's race filter, because its maker race is Argon. Its model
     was built for the Xperimental shuttle. How it looks on other hulls is not
     yet checked in game. The Xenon heavy fighter takes it too (see the Xenon bullets below). No other
     Xenon or Khaak ship does. Drones are not
-    expected to list it. Not tested in game.
+    expected to list it. Fit, model and firing are not yet tested in game.
 - Ships that now take normal gear of their class:
   - The Astrid yacht: its engine, shield and turret slots.
   - The Envoy and the Cypher: their engine and shield slots.
@@ -1734,20 +1735,23 @@ that are not in the clone, so a build from a clone may report missing files.
   models, mounting, muzzle and firing on the ships that now take them. Check
   the compatibility label and the equipment screen label. NPC ships may now
   fit them. This is not yet checked.
-- DLC Patches version 9: the Gamma HEPT plasma gun is not yet tested in game.
+- DLC Patches version 9: the fit, model and firing of the Gamma HEPT plasma
+  gun are not yet tested in game.
   Check that it appears in the S ship weapon slots that take the Terran
   lasers, on the Xperimental shuttle and on other S ships, and that no Xenon
   or Khaak ship offers it, except the Xenon heavy fighter (version 12). Check
   its model, mounting and firing on the hulls
-  that now take it. The game files tag the gun `missiononly`. Check whether
-  Terran shipyards sell it. NPC ships may fit it too. This is not yet checked.
+  that now take it. The game files tag the gun `missiononly`. A playtest on
+  2026-12-02 found it on sale at a Terran equipment dock. Its Terran ownership
+  is the game's own. Whether NPC ships may fit it is not yet checked.
 - DLC Patches: the tag `allowloadoutoverride` on the yacht and the four racers, and
   from version 16 on the Xenon B and PE, is not yet tested in game. The files do not show whether it also changes the
   loadout of yachts and racers that story scripts or NPC factions create.
 - DLC Patches: the Envoy Pack patches are expected to do nothing without the
   Envoy Pack. The log may show an error instead. Not yet tested in game.
 - DLC Patches: opening a slot does not make the gear obtainable. Whether the
-  factions' docks stock the opened gear is not yet confirmed in game.
+  factions' docks stock the opened gear is not yet confirmed in game, except
+  the Gamma HEPT, seen on sale at a Terran equipment dock.
 - DLC Patches version 10: the Xenon P fighter and the Xenon miner take the
   advanced medium shields. This is the first patch of DLC Patches to a base-game
   file, and it is not yet tested in game. The P fighter and the miner cannot be captured according to the files, so no
