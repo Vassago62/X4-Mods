@@ -33,13 +33,14 @@ __pycache__/
 
 # Code-only repository: models, textures and other game assets stay local.
 # Everything under any assets/ folder is ignored, except the files re-included
-# below: XML diff patches (root element <diff>) and the two satellite macros.
+# below: XML diff patches (root element <diff>) and the satellite macros.
 # Git cannot test file content, so the exceptions are by path. Check a new
 # XML file's root element before adding a rule for it here.
 # Nothing under VS_PlayerShipyard/assets/ is published.
 **/assets/**
 !**/assets/**/
 !/VS_SatelliteGrid/assets/props/Equipment/Satelite/macros/eq_arg_satellite_03_macro.xml
+!/VS_SatelliteGrid/assets/props/Equipment/Satelite/macros/eq_arg_satellite_04_macro.xml
 !/VS_SatelliteGrid/assets/props/Equipment/Probe/macros/eq_arg_resourceprobe_02_macro.xml
 # Storage-capacity diffs, by folder and name. A file matching these names
 # must be a <diff> patch, never a full macro.

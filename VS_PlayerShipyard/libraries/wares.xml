@@ -12974,6 +12974,17 @@
 			</primary>
 		</production>
 	</add>
+	<add sel="//ware[@id='satellite_mk4']">
+		<production time="60" amount="1" method="player" name="{414157,101}">
+			<primary>
+				<ware ware="energycells" amount="266" />
+				<ware ware="helium" amount="8" />
+				<ware ware="methane" amount="34" />
+				<ware ware="ore" amount="166" />
+				<ware ware="silicon" amount="194" />
+			</primary>
+		</production>
+	</add>
 	<add sel="//ware[@id='resourceprobe_02']">
 		<production time="10" amount="1" method="player" name="{414157,101}">
 			<primary>

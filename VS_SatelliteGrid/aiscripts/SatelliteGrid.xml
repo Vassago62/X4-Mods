@@ -8,7 +8,7 @@
 			<param name="fs_usecore" default="true" type="bool" text="{414154, 5}" comment="Use sector core centre for centre of grid"/>
 			<param name="fs_usesat" default="3" type="number" text="{414154, 6}" comment="Which Satellite to use">
 				<input_param name="min" value="1"/>
-				<input_param name="max" value="3"/>
+				<input_param name="max" value="4"/>
 				<input_param name="step" value="1"/>
 			</param>
 			<param name="grid_radius" type="length" default="300km" text="{414154, 11}" comment="Radius of grid">

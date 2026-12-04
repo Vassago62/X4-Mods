@@ -146,6 +146,16 @@
 			</primary>
 		</production>
 	</add>
+	<add sel="//ware[@id='satellite_mk4']">
+		<production time="60" amount="1" method="terran" name="{20206,901}">
+			<primary>
+				<ware ware="computronicsubstrate" amount="14" />
+				<ware ware="energycells" amount="100" />
+				<ware ware="metallicmicrolattice" amount="100" />
+				<ware ware="siliconcarbide" amount="20" />
+			</primary>
+		</production>
+	</add>
 	<add sel="//ware[@id='resourceprobe_02']">
 		<production time="10" amount="1" method="terran" name="{20206,901}">
 			<primary>

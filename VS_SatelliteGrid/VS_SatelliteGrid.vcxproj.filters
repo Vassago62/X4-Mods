@@ -10,6 +10,7 @@
     <Xml Include="libraries\wares.xml" />
     <Xml Include="index\macros.xml" />
     <Xml Include="assets\props\Equipment\Satelite\macros\eq_arg_satellite_03_macro.xml" />
+    <Xml Include="assets\props\Equipment\Satelite\macros\eq_arg_satellite_04_macro.xml" />
     <Xml Include="assets\props\Equipment\Probe\macros\eq_arg_resourceprobe_02_macro.xml" />
     <Xml Include="libraries\loadoutrules.xml" />
     <Xml Include="aiscripts\order.resupply.xml" />

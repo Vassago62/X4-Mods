@@ -168,6 +168,9 @@
     <Xml Include="assets\props\Equipment\Satelite\macros\eq_arg_satellite_03_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="assets\props\Equipment\Satelite\macros\eq_arg_satellite_04_macro.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="content.xml">
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
       <DeploymentContent>true</DeploymentContent>

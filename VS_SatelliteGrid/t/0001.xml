@@ -31,6 +31,8 @@
 		<t id="10086">Print debug output</t>
 		<t id="20401">Super Advanced Satellite</t>
 		<t id="20402">An improved satellite with a far greater detection range and a reinforced hull. Once deployed it monitors ships, stations and open-frequency communications within its range, and it can be picked up again and redeployed elsewhere.</t>
+		<t id="20501">Ultra Advanced Satellite</t>
+		<t id="20502">The most advanced satellite, with twice the detection range of the Super Advanced Satellite and a heavily reinforced hull. Once deployed it monitors ships, stations and open-frequency communications within its range, and it can be picked up again and redeployed elsewhere.</t>
 		<t id="20701">Advanced Resource Probe</t>
 		<t id="20702">An improved resource probe with a reinforced hull that does not wear out. Deployed inside an asteroid field or gas cloud, it analyses which resources the region holds and estimates their yield.</t>
 	</page>

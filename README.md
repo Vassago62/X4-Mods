@@ -22,11 +22,11 @@ mod's `content.xml`.
 
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
-| Satellite Grid (version 5) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
+| Satellite Grid (version 6) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
 | Loot and Salvage (version 5) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
-| Player Shipyard (version 19) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 17) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear (the two corvettes from version 16; the captured B and PE list ordinary gear in game, see "Gear for each ship class"), opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lets the Sapporo's engine, L shield, M shield and M turret slots take ordinary L gear, see "Gear for each ship class". Lets the Xenon H (`ship_xen_l_terraformer_01`) take ordinary L and M gear in its engine, shield and turret slots, see "Gear for each ship class". Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
+| Player Shipyard (version 20) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
+| DLC Patches (version 18) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear (the two corvettes from version 16; the captured B and PE list ordinary gear in game, see "Gear for each ship class"), opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lets the Sapporo's engine, L shield, M shield and M turret slots take ordinary L gear, see "Gear for each ship class". Lets the Xenon H (`ship_xen_l_terraformer_01`) take ordinary L and M gear in its engine, shield and turret slots, see "Gear for each ship class". Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 7) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order and the Spawn Ship order. Each runs once and ends. You start them as a ship's default behaviour. The Cheat Script can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. Spawn Ship adds up to 10 player-owned ships next to the ship you fly. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -36,10 +36,10 @@ Two notes on dependencies:
   two changes. This is harmless.
 - Cheats can add Terran content even when Terran is not installed. That option
   is off by default.
-- The Super Advanced Satellite (mk3) and the Advanced Resource Probe have no
-  closed-loop production recipe. With Player Shipyard installed, they can be
-  built from raw materials with its "Player" build method. The probe does not
-  wear out.
+- The Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4) and
+  the Advanced Resource Probe have no closed-loop production recipe. With
+  Player Shipyard installed, they can be built from raw materials with its
+  "Player" build method. The probe does not wear out.
 
 ## Satellite Grid restock
 
@@ -664,8 +664,11 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 17. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 18. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
+
+Version 18 adds a Terran production method for the Ultra Advanced Satellite
+(mk4). It is not yet tested in game.
 
 The Envoy Pack (`ego_dlc_mini_02`) is optional. Its patches are expected to do
 nothing without it. Not yet tested in game.
@@ -1219,8 +1222,11 @@ To start it, set it as the ship's default behaviour:
   done. The blueprints would be granted again, and the grid and beacons placed
   again. This is possible. It has not been seen in the game.
 - Each run places new beacons. It does not remove old ones.
-- The satellite type option (1, 2 or 3, default 3) is now passed to the
+- The satellite type option (1, 2, 3 or 4, default 3) is now passed to the
   satellite grid. Before, the grid did not receive it.
+- Type 4 (the Ultra Advanced Satellite) needs Satellite Grid 6. With an older
+  Satellite Grid, type 4 places no grid. The script stops, and the reason shows
+  only in the debug log, when Print debug output is on.
 - With "Find Anomalies" or "Find Data Vaults" on, the order places a beacon
   within 15 km of each anomaly or data vault. Its name shows "SG - " and
   the sector name. It is named only when it is created.
@@ -1511,7 +1517,7 @@ incomplete.
 - `VS_DLCPatches/extensions/ego_dlc_pirate/md/story_thefan.xml`. It patches a
   story script from a paid DLC.
 - Other files under any `assets/` folder: models, textures and full game
-  files. The XML diff patches under `assets/` are included, plus two satellite
+  files. The XML diff patches under `assets/` are included, plus three satellite
   macros.
 - The `.xsd` schema files, which belong to Egosoft.
 
@@ -1614,8 +1620,24 @@ that are not in the clone, so a build from a clone may report missing files.
 - Satellite Grid: after a restock, the "finished exploring" message may not
   appear on the next pass if no new satellite was placed. Accepted; not yet
   confirmed in game.
-- Satellite Grid version 5 is checked outside the game only. It is not yet
-  playtested. To check in game:
+- Satellite Grid: the Ultra Advanced Satellite (mk4) is not tested in game.
+- Satellite Grid: the 400 km radar of the mk4 is not tested in the engine.
+  Radar range past the edge of a sector may go unused. Not yet confirmed in
+  game.
+- Satellite Grid: with the default 300 km radius setting, the grid range is the
+  sector core size plus 50 km, or 300 km if that is larger. If a station or
+  gate is further out than the core size plus 50 km, the range is its distance
+  plus 70 km, and never less than 300 km. A mk4 grid places only the centre
+  satellite when the range is under about 346 km. Above that, it adds rings. Not tested in game.
+- Satellite Grid: the mk4 blueprint comes the same way as the mk3 blueprint,
+  through the Cheat Script blueprint option. Not tested in game. A faction
+  representative sale is not confirmed.
+- Satellite Grid: a grid order counts only the satellites of its own tier. Mk3
+  and mk4 satellites in one sector are not counted together.
+- Satellite Grid: the encyclopedia shows the mk3 icon for both the mk3 and the
+  mk4 satellite.
+- Satellite Grid versions 5 and 6 are checked outside the game only. They are
+  not yet playtested. To check in game:
   - The order icons, the Player Shipyard module icons and the DLC Patches
     turret icon still show.
   - A newly given Satellite Grid order does not write a log line saying that
@@ -2093,9 +2115,36 @@ that are not in the clone, so a build from a clone may report missing files.
 
 ## Changelog
 
+### 2026-12-04: Satellite Grid 6: Ultra Advanced Satellite (mk4) (not tested in game)
+
+- Satellite Grid is now version 6.
+- New: the Ultra Advanced Satellite (mk4). It has twice the radar range of
+  the Super Advanced Satellite (mk3): 400 km, against 200 km. Its hull is 600,
+  against 300.
+- Price: 160,000 to 208,090, average 184,430. The mk3 average is 92,215.
+- Build recipe (default method): 20 advanced electronics, 40 energy cells and
+  20 scanning arrays, 60 seconds. Xenon recipe: 40 energy cells and 20 silicon,
+  60 seconds.
+- Player Shipyard is now version 20. It adds a "Player" method: 266 energy
+  cells, 8 helium, 34 methane, 166 ore and 194 silicon, 60 seconds.
+- DLC Patches is now version 18. It adds a Terran method: 14 computronic
+  substrate, 100 energy cells, 100 metallic microlattice and 20 silicon
+  carbide, 60 seconds.
+- Cheats stays at version 7. See the Cheats 7 entry below.
+- The mk4 is in the NPC loadout rules like the mk3, with weight 1 for fighting
+  on small ships and for building.
+- The grid order takes a satellite type from 1 to 4. The default stays 3.
+- The blueprint comes the same way as the mk3: through the Cheat Script
+  blueprint option. Not tested in game. A faction representative sale is not
+  confirmed.
+- Save note: adding the mod to an old save is expected to be safe. Old orders
+  keep their satellite type. Removing Satellite Grid after mk4s are deployed or
+  carried leaves them with missing macros, as with mk3.
+
 ### 2026-12-04: Cheats 7: Spawn Ship order (not tested in game)
 
 - Cheats is now version 7.
+- The Cheat Script satellite option now goes from 1 to 4. The default is still 3.
 - New: the Spawn Ship order, "[VASS] Spawn Ship". Set it as a ship's default
   behaviour, pick a ship and a count, and choose Confirm. It spawns up to 10
   player-owned ships next to the ship you fly. See "Spawn Ship order".

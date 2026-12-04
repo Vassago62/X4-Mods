@@ -21,6 +21,25 @@
 			<use threshold="0" />
 		</ware>
 
+		<ware id="satellite_mk4" name="{414154,20501}" description="{414154,20502}" transport="equipment" volume="1" tags="equipment satellite">
+			<price min="160000" average="184430" max="208090" />
+			<production time="60" amount="1" method="default" name="{20206,101}">
+				<primary>
+					<ware ware="advancedelectronics" amount="20" />
+					<ware ware="energycells" amount="40" />
+					<ware ware="scanningarrays" amount="20" />
+				</primary>
+			</production>
+			<production time="60" amount="1" method="xenon" name="{20206,601}" tags="noplayerbuild">
+				<primary>
+					<ware ware="energycells" amount="40" />
+					<ware ware="silicon" amount="20" />
+				</primary>
+			</production>
+			<component ref="eq_arg_satellite_04_macro" amount="1" />
+			<use threshold="0" />
+		</ware>
+
 		<ware id="resourceprobe_02" name="{414154, 20701}" description="{414154, 20702}" transport="equipment" volume="1" tags="equipment resourceprobe">
 			<price min="25249" average="30175" max="35101" />
 			<production time="10" amount="1" method="default" name="{20206,101}">

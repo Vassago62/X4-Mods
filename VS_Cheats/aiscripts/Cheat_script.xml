@@ -5,7 +5,7 @@
 			<param name="create_grid" default="true" type="bool" text="Create Satellite Grid?" comment="create grid"/>
 			<param name="place_sat" default="3" type="number" text="{414153, 6}" comment="Which Satellite to use">
 				<input_param name="min" value="1"/>
-				<input_param name="max" value="3"/>
+				<input_param name="max" value="4"/>
 				<input_param name="step" value="1"/>
 			</param>
 			<param name="find_anomalies" default="false" type="bool" text="Find Anomalies" comment="Find Anomalies"/>
