@@ -156,6 +156,9 @@
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="aiscripts\SpawnShip_script.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="content.xml">
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
       <DeploymentContent>true</DeploymentContent>

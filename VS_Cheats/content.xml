@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content name="Cheats" id="vs_1000005" author="Vassago" version="6" date="2026-11-26" save="0" description="Cheats" enabled="1">
+<content name="Cheats" id="vs_1000005" author="Vassago" version="7" date="2026-12-04" save="0" description="Cheats" enabled="1">
   <dependency id="vs_1000000" optional="false"/>
   <dependency id="vs_1000003" optional="true"/>
   <text language="7" name="Cheats" description="Cheats"></text>

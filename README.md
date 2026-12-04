@@ -27,7 +27,7 @@ mod's `content.xml`.
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 19) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 17) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear (the two corvettes from version 16; the captured B and PE list ordinary gear in game, see "Gear for each ship class"), opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lets the Sapporo's engine, L shield, M shield and M turret slots take ordinary L gear, see "Gear for each ship class". Lets the Xenon H (`ship_xen_l_terraformer_01`) take ordinary L and M gear in its engine, shield and turret slots, see "Gear for each ship class". Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
-| Cheats (version 6) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. You start it as a ship's default behaviour. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
+| Cheats (version 7) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order and the Spawn Ship order. Each runs once and ends. You start them as a ship's default behaviour. The Cheat Script can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. Spawn Ship adds up to 10 player-owned ships next to the ship you fly. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
 
@@ -1126,10 +1126,10 @@ and then loaded with the test switched off, has not been tested.
 
 ## Cheats
 
-The Cheats mod does two things. It adds the Cheat Script order. It also sets
-the values and extras of 85 equipment mods, the mods you craft and fit to
-ships and weapons. The mod has 7 files. It needs Satellite Grid. Player
-Shipyard is optional.
+The Cheats mod does three things. It adds the Cheat Script order. It adds the
+Spawn Ship order. It also sets the values and extras of 85 equipment mods, the
+mods you craft and fit to ships and weapons. The mod has 8 files. It needs
+Satellite Grid. Player Shipyard is optional.
 
 ### Equipment mods
 
@@ -1245,6 +1245,68 @@ To start it, set it as the ship's default behaviour:
 - The module option also grants the five PLA Mk1 copies of the Xenon items,
   because they carry the "equipment" tag. Not yet confirmed in game.
 
+### Spawn Ship order
+
+- The order is in the Navigation category.
+- It runs once and ends. Like the Cheat Script order, it removes itself as the
+  ship's default behaviour when the run ends.
+- It spawns up to 10 ships in one run. The count slider goes from 1 to 10.
+- Spawning many large ships at once can slow the game. Save your game first.
+- Not tested in game. The steps below are taken from the script files.
+
+To start it:
+
+1. Select a ship that has a pilot and is not the ship you are flying.
+2. Open the Behaviour tab.
+3. Choose Set default behaviour. The game warns that this removes all existing
+   orders on the ship.
+4. Choose "[VASS] Spawn Ship". In the Ship list, pick the ship to spawn.
+5. Set the number of ships with the Number of ships slider. The default is 1.
+6. Choose Confirm.
+
+Where the ships appear:
+
+- Normally, the ships appear within about 5 km of the ship you fly.
+- If you are docked at a station, or walking on a station, the ships appear
+  within about 15 km of the station, outside its plot box.
+- If you are docked at a carrier, the ships appear within about 5 km of the
+  carrier.
+- In a local highway, you are inside a sector, so the ships appear near your
+  moving ship.
+- The distances and the placement above are not tested in game.
+- If you are in a spacesuit in space, nothing is spawned. The logbook shows a
+  message. Sit in your ship and set the order again.
+
+What you get:
+
+- Each ship belongs to you.
+- Each ship gets its gear at level 0.5, variation 0. The design calls this the
+  Medium preset level. The script does not compare it with the in-game preset.
+  Not yet tested.
+- The gear comes from the ship's maker race. The script checks the races in
+  this order: Terran (also used for Pioneer ships), Boron, Split, Xenon, Kha'ak,
+  Paranid, Teladi and Argon. The first race that matches is used. A ship with
+  no known race gets Argon gear.
+- The script asks for an AI pilot of your race. It does not set the crew, so
+  the game's default crew is used. The pilot and crew are not tested in game.
+
+Which ships are in the list:
+
+- The list has every ware tagged as a ship. This includes Xenon and Kha'ak
+  ships, and ships from other mods. The order of the list is not known.
+
+The logbook:
+
+- Each run writes one logbook entry, titled "Spawn Ship". After a successful
+  run it reads, for example, "Spawned 2 of 3 <ship name> near <station or ship
+  name>." The first ship is shown on the map.
+- If a run fails, the logbook says why:
+  - No ship was chosen.
+  - The chosen ware has no ship model that can be spawned.
+  - You are in a spacesuit, or not in a ship or station.
+  - Your ship is between sectors, for example in a super-highway.
+  - The ship could not be created.
+
 ### Existing saves
 
 - A ship that was running the old repeating order runs it once more after
@@ -1273,6 +1335,16 @@ These were checked against the game files and by script only:
 - Old saves, as described above.
 - That the order runs once and ends, and that its beacons, satellites and
   blueprints work as described.
+- Spawn Ship: that the chosen ship is spawned, and what the ship and the
+  logbook show after the run.
+- Spawn Ship: whether the spawned ships have an AI pilot, and how many crew they
+  have.
+- Spawn Ship: whether the gear matches the in-game Medium preset.
+- Spawn Ship: whether Xenon and Kha'ak ships are yours and take orders.
+- Spawn Ship: a seated, docked ship, and a player walking on a station, spawn
+  outside that station or carrier.
+- Spawn Ship: the contents and order of the ship list, and whether hidden or
+  limited ships appear.
 
 ## Install and build
 
@@ -2008,8 +2080,29 @@ that are not in the clone, so a build from a clone may report missing files.
   miss some anomalies.
 - Cheats: the two achievement stats rise by 20 when a save starts. Whether this
   happens once per save, and not on every load, is not yet confirmed.
+- Cheats: Spawn Ship does not spawn while you are in a spacesuit in space. Walking
+  on a station spawns near that station instead. Not yet confirmed in game.
+- Cheats: Spawn Ship does not set the crew. Each ship gets the game's default
+  crew. Whether that crew is full is not yet confirmed.
+- Cheats: Spawn Ship may not give Xenon and Kha'ak ships a pilot or crew. Their
+  macros may have no crew slots. Not yet confirmed in game.
+- Cheats: Spawn Ship gives Argon gear to a ship with no known maker race. A
+  ship from another mod with a race the script does not know also gets Argon
+  gear, and that gear may not fit. A mod race that needs a DLC that is not
+  installed may also log an error in the game. Not yet confirmed in game.
 
 ## Changelog
+
+### 2026-12-04: Cheats 7: Spawn Ship order (not tested in game)
+
+- Cheats is now version 7.
+- New: the Spawn Ship order, "[VASS] Spawn Ship". Set it as a ship's default
+  behaviour, pick a ship and a count, and choose Confirm. It spawns up to 10
+  player-owned ships next to the ship you fly. See "Spawn Ship order".
+- Save note: this is a new order. The Cheat Script order is unchanged, so old
+  saves and the Cheat Script order work as before. Ships from another mod need
+  that mod to load.
+- Not tested in game. See "Not yet tested in game" and "Known limitations".
 
 ### 2026-12-04: README: Xenon B and PE tested in game
 

@@ -5,6 +5,7 @@
     <Xml Include="libraries\icons.xml" />
     <Xml Include="t\0001.xml" />
     <Xml Include="aiscripts\Cheat_script.xml" />
+    <Xml Include="aiscripts\SpawnShip_script.xml" />
     <Xml Include="libraries\equipmentmods.xml" />
     <Xml Include="libraries\stats.xml" />
     <Xml Include="md\setup_cheats.xml" />

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aiscript name="spawnship_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="1">
+	<order id="SpawnShipCheat" name="{414153, 19}" description="{414153, 20}" category="navigation" infinite="true">
+		<params>
+			<param name="ware" type="ware" required="true" text="{414153, 21}" comment="Ship ware to spawn">
+				<input_param name="tags" value="tag.ship"/>
+			</param>
+			<param name="count" type="number" default="1" text="{414153, 22}" comment="Number of ships">
+				<input_param name="min" value="1"/>
+				<input_param name="max" value="10"/>
+				<input_param name="step" value="1"/>
+			</param>
+			<param name="debugchance" type="bool" default="0" advanced="true" text="{414153, 10086}" comment="Print debug output">
+				<input_param name="truevalue" value="100"/>
+			</param>
+		</params>
+		<requires>
+			<match shiptype="shiptype.lasertower" negate="true"/>
+		</requires>
+	</order>
+
+	<attention min="unknown">
+		<actions>
+
+			<set_value name="$ok" exact="true"/>
+			<set_value name="$msg" exact="''"/>
+			<set_value name="$created" exact="0"/>
+
+			<!-- Count: clamp to 1 to 10 (the slider limits it, but params from old or edited orders may be null) -->
+			<do_if value="not $count or $count lt 1">
+				<set_value name="$count" exact="1"/>
+			</do_if>
+			<do_if value="$count gt 10">
+				<set_value name="$count" exact="10"/>
+			</do_if>
+
+			<!-- Ware and macro check -->
+			<do_if value="not $ware">
+				<set_value name="$ok" exact="false"/>
+				<set_value name="$msg" exact="{414153, 25}"/>
+			</do_if>
+			<do_if value="$ok">
+				<set_value name="$macro" exact="$ware.objectmacro"/>
+				<do_if value="not $macro or not $macro.isclass.{[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]}">
+					<set_value name="$ok" exact="false"/>
+					<set_value name="$msg" exact="{414153, 26}.[$ware.name]"/>
+				</do_if>
+			</do_if>
+
+			<!-- Anchor: the ship the player flies, or the station or carrier it is docked at -->
+			<do_if value="$ok and player.spacesuit">
+				<set_value name="$ok" exact="false"/>
+				<set_value name="$msg" exact="{414153, 27}"/>
+			</do_if>
+			<do_if value="$ok">
+				<set_value name="$anchor" exact="player.occupiedship"/>
+				<do_if value="not $anchor">
+					<set_value name="$anchor" exact="player.container"/>
+				</do_if>
+				<do_if value="@$anchor.dock">
+					<set_value name="$anchor" exact="$anchor.dock.container"/>
+				</do_if>
+				<do_if value="not $anchor">
+					<set_value name="$ok" exact="false"/>
+					<set_value name="$msg" exact="{414153, 27}"/>
+				</do_if>
+				<do_elseif value="not $anchor.sector">
+					<set_value name="$ok" exact="false"/>
+					<set_value name="$msg" exact="{414153, 28}"/>
+				</do_elseif>
+			</do_if>
+
+			<!-- Spawn distance: 5 km around a ship, 15 km around a station (the player is docked or on a station) -->
+			<do_if value="$ok">
+				<do_if value="$anchor.isclass.station">
+					<set_value name="$maxdist" exact="15km"/>
+				</do_if>
+				<do_else>
+					<set_value name="$maxdist" exact="5km"/>
+				</do_else>
+			</do_if>
+
+			<!-- Loadout faction from the maker race of the macro; first match wins, Argon is the fallback -->
+			<do_if value="$ok">
+				<do_if value="$macro.makerraces.indexof.{race.terran}">
+					<set_value name="$lfaction" exact="faction.terran"/>
+				</do_if>
+				<do_elseif value="$macro.makerraces.indexof.{race.boron}">
+					<set_value name="$lfaction" exact="faction.boron"/>
+				</do_elseif>
+				<do_elseif value="$macro.makerraces.indexof.{race.split}">
+					<set_value name="$lfaction" exact="faction.split"/>
+				</do_elseif>
+				<do_elseif value="$macro.makerraces.indexof.{race.xenon}">
+					<set_value name="$lfaction" exact="faction.xenon"/>
+				</do_elseif>
+				<do_elseif value="$macro.makerraces.indexof.{race.khaak}">
+					<set_value name="$lfaction" exact="faction.khaak"/>
+				</do_elseif>
+				<do_elseif value="$macro.makerraces.indexof.{race.paranid}">
+					<set_value name="$lfaction" exact="faction.paranid"/>
+				</do_elseif>
+				<do_elseif value="$macro.makerraces.indexof.{race.teladi}">
+					<set_value name="$lfaction" exact="faction.teladi"/>
+				</do_elseif>
+				<do_elseif value="$macro.makerraces.indexof.{race.argon}">
+					<set_value name="$lfaction" exact="faction.argon"/>
+				</do_elseif>
+				<do_if value="not @$lfaction">
+					<set_value name="$lfaction" exact="faction.argon"/>
+				</do_if>
+				<debug_text text="'Spawn Ship: ware %1, macro %2, loadout faction %3, anchor %4, count %5, max distance %6'.[$ware.id, $macro.id, $lfaction.id, $anchor.knownname, $count, $maxdist]" chance="$debugchance"/>
+			</do_if>
+
+			<!-- Spawn -->
+			<do_if value="$ok">
+				<do_all exact="$count" counter="$i">
+					<create_ship name="$newship" macro="$macro" sector="$anchor.sector">
+						<owner exact="faction.player" overridenpc="true"/>
+						<pilot>
+							<select race="player.entity.race" tags="tag.aipilot"/>
+						</pilot>
+						<loadout>
+							<level exact="0.5" faction="$lfaction"/>
+							<variation exact="0"/>
+						</loadout>
+						<safepos object="$anchor" max="$maxdist" includeplotbox="true"/>
+					</create_ship>
+					<do_if value="@$newship">
+						<set_value name="$created" operation="add"/>
+						<do_if value="not @$firstship">
+							<set_value name="$firstship" exact="$newship"/>
+						</do_if>
+					</do_if>
+					<remove_value name="$newship"/>
+				</do_all>
+
+				<do_if value="$created gt 0">
+					<set_value name="$msg" exact="{414153, 24}.[$created, $count, $ware.name, $anchor.knownname]"/>
+				</do_if>
+				<do_else>
+					<set_value name="$msg" exact="{414153, 29}.[$ware.name]"/>
+				</do_else>
+			</do_if>
+
+			<!-- Result: one logbook entry for every outcome -->
+			<do_if value="@$firstship">
+				<write_to_logbook category="general" title="{414153, 23}" text="$msg" interaction="showonmap" object="$firstship"/>
+			</do_if>
+			<do_else>
+				<write_to_logbook category="general" title="{414153, 23}" text="$msg"/>
+			</do_else>
+			<debug_text text="'Spawn Ship: ' + $msg" chance="$debugchance"/>
+
+			<!--The order is infinite="true" only so the game lists it as a default behaviour (one-shot orders cannot be started in the normal UI). It still runs once: the block below removes it as the default order. Do not set infinite to false. Every path above ends here; do not add a return before this block.-->
+			<set_command command="command.wait"/>
+			<set_command_action commandaction="commandaction.standingby"/>
+			<set_order_syncpoint_reached order="this.assignedcontrolled.order"/>
+
+			<do_if value="this.assignedcontrolled.order and (this.assignedcontrolled.order == this.assignedcontrolled.defaultorder)">
+				<!-- defaultorder is no longer valid or was allowed to finish. should get a new default order. -->
+				<cancel_order order="this.assignedcontrolled.defaultorder"/>
+				<debug_text text="'defaultorder is no longer valid or was allowed to finish. getting a new default order.'" chance="$debugchance"/>
+			</do_if>
+
+		</actions>
+	</attention>
+</aiscript>
