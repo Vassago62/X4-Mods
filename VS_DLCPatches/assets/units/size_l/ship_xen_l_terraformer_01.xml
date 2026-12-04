@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="diff.xsd">
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_engine_01']/@tags">advanced engine large standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_engine_02']/@tags">advanced engine large standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_engine_03']/@tags">advanced engine large standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_engine_04']/@tags">advanced engine large standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_engine_05']/@tags">advanced engine large standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_engine_06']/@tags">advanced engine large standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_l_01']/@tags">advanced large shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_l_02']/@tags">advanced large shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_01']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_02']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_03']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_04']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_05']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_06']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_07']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_08']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_09']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_10']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_11']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_12']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_13']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_14']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_15']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_16']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_17']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_shield_m_18']/@tags">advanced hittable medium shield standard xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_l_01']/@tags">advanced combat large standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_l_02']/@tags">advanced combat large standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_01']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_02']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_03']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_04']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_05']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_06']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_07']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_08']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_09']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_10']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_11']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_12']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_13']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_14']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_15']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+	<replace sel="//component[@name='ship_xen_l_terraformer_01']/connections/connection[@name='con_turret_m_16']/@tags">advanced combat hittable medium missile standard turret xenon</replace>
+</diff>

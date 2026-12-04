@@ -176,6 +176,9 @@
     <Xml Include="assets\units\size_m\ship_xen_m_miner_solid_01.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>
+    <Xml Include="assets\units\size_l\ship_xen_l_terraformer_01.xml">
+      <DeploymentContent>true</DeploymentContent>
+    </Xml>
     <Xml Include="extensions\ego_dlc_boron\assets\props\storagemodules\macros\storage_bor_l_carrier_01_a_macro.xml">
       <DeploymentContent>true</DeploymentContent>
     </Xml>

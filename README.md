@@ -26,7 +26,7 @@ mod's `content.xml`.
 | Loot and Salvage (version 5) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 19) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
-| DLC Patches (version 16) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear (the two corvettes only from version 16, not proven), opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lets the Sapporo's engine, L shield, M shield and M turret slots take ordinary L gear, see "Gear for each ship class". Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
+| DLC Patches (version 17) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear (the two corvettes only from version 16, not proven), opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lets the Sapporo's engine, L shield, M shield and M turret slots take ordinary L gear, see "Gear for each ship class". Lets the Xenon H (`ship_xen_l_terraformer_01`) take ordinary L and M gear in its engine, shield and turret slots, see "Gear for each ship class". Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
 | Cheats (version 6) | `VS_Cheats` | `Cheats` | `vs_1000005` | Adds the Cheat Script order, which runs once and ends. You start it as a ship's default behaviour. It can run a satellite grid, add blueprints and adjust some achievement stats. Its starting blueprints option now also names the two M Mk6 shields. Sets fixed values and fixed extras on 85 equipment mods. See "Cheats". | `vs_1000000` | `vs_1000003` |
 
 Two notes on dependencies:
@@ -664,7 +664,7 @@ changes those can conflict with it.
 
 ## DLC Patches
 
-DLC Patches is version 16. It changes parts of the Split, Pirate, Terran, Boron
+DLC Patches is version 17. It changes parts of the Split, Pirate, Terran, Boron
 and Timelines DLCs, so those DLCs must be installed.
 
 The Envoy Pack (`ego_dlc_mini_02`) is optional. Its patches are expected to do
@@ -726,12 +726,14 @@ of the four newer Xenon S and M hulls. The heavy fighter works in game, and the
 Xenon B does not (user reports, 2026-12-02). The corvettes have a fixed default
 loadout, which the files suggest limits their gear list. Version 16 adds a tag
 for them, not proven to work. Version 15 also lets the
-Sapporo take ordinary L gear. See the bullets below.
+Sapporo take ordinary L gear. Version 17 also lets the Xenon H take ordinary L
+and M gear in its engine, shield and turret slots. See the bullets below.
 
 - Gear that now fits the ships of its size. Xenon and Khaak ships do not take it,
   except that the Xenon P fighter and the Xenon miner take the Astrid and Envoy
   shields (M), and the four newer Xenon S and M hulls take the ordinary gear
-  described in the Xenon bullets below. The corvettes depend on version 16, see
+  described in the Xenon bullets below. The Xenon H (version 17) takes ordinary
+  L and M gear, see its bullet. The corvettes depend on version 16, see
   there.
   - The Astrid yacht's engine, shield and turret (M). The turret fits the
     medium turret slots that are unhittable. Those are on M ships only, not on
@@ -777,7 +779,7 @@ Sapporo take ordinary L gear. See the bullets below.
   Player Shipyard M01 shields (Mk1 to Mk6) and the Astrid shield. In all, 25
   more shields fit, by a file simulation. Before, the slots took only the Xenon
   and Khaak medium shields. The other Xenon ships, except the four of
-  version 12, and the Khaak ships do not
+  version 12 and the H of version 17, and the Khaak ships do not
   change. The P fighter and the miner have a fixed default loadout, so the new
   shields are expected not to be listed on them. The version 10 change is then
   not expected to do anything for them. The game files also mark them as not
@@ -832,6 +834,24 @@ Sapporo take ordinary L gear. See the bullets below.
   - Fitting does not grant blueprints. The gear is obtained as before.
   - Not tested in game. This includes whether the game accepts slots that are
     marked both `advanced` and `standard`.
+- The Xenon H (`ship_xen_l_terraformer_01`), from version 17 of DLC Patches. Its six engine
+  slots, two L shield slots, 18 M shield slots, two L turret slots and 16 M turret slots
+  also take ordinary gear of their size. Xenon gear still fits, because the `xenon` tag stays.
+  By the fit rule, with all DLCs and Player Shipyard loaded, the number of items that fit
+  goes from 1 to 16 for engines, from 2 to 27 for L shields, from 1 to 27 for M shields,
+  from 1 to 22 for L turrets and from 1 to 49 for M turrets. These counts include a few
+  Xenon items that have no player blueprint, and two Kha'ak items (one M shield and one
+  M turret) that match by tag. The equipment screen is expected to hide the Kha'ak items,
+  so a player may see fewer items than the counts show.
+  - Still not fitted: unhittable M gear, mining turrets, L missile turrets, S and XL gear,
+    and the Kha'ak L shield and L turret. The H has no weapon slot, so its weapons do not change.
+  - Missile turrets fit the M turret slots. Each one has its own ammo storage. A dumbfire
+    turret, for example, holds 30. The hull adds no missile storage. How much ammo the ship
+    can carry this way is not tested.
+  - Fitting does not grant blueprints. The gear is obtained as before.
+  - NPC and story Xenon H ships, including the Timelines scenario ships, may also spawn with
+    ordinary gear. This is accepted.
+  - Not tested in game. This includes whether the models sit correctly on the hull.
 - Slots that were mandatory stay mandatory. Other gear can be fitted in them,
   but a mandatory slot cannot be left empty.
 - The yacht and the four racers have the ware tag `allowloadoutoverride`.
@@ -950,8 +970,8 @@ This part makes the Ventures ships and equipment usable. It needs the Ventures e
 
 Two yacht patch files are in the repository and listed in the project. The
 build does not install them. The yacht engine and yacht shield patches are
-installed; see "What it changes". The DLC Patches project lists 135 items, and
-the build installs 133 of them. Each held-back file has a reason:
+installed; see "What it changes". The DLC Patches project lists 136 items, and
+the build installs 134 of them. Each held-back file has a reason:
 
 - `ship_gen_m_yacht_01_a_macro.xml`: removes the yacht's default loadout. The
   Pirate story creates yachts without a loadout of their own, so they rely on the
@@ -1550,7 +1570,10 @@ that are not in the clone, so a build from a clone may report missing files.
   shields fit the Xenon P fighter and the Xenon miner. From version 12, the S
   and M shields and engines also fit the four newer Xenon S and M hulls (see
   "Gear for each ship class"). Corvettes: see DLC Patches version 16, not proven. The six `shield_pla_m_standard_02` shields (Mk1 to Mk6) stay
-  L-ship medium shields.
+  L-ship medium shields. From version 17 of DLC Patches, the Xenon H
+  (`ship_xen_l_terraformer_01`) also takes the six `shield_pla_m_standard_02` shields (M),
+  the six L shields (`shield_pla_l_standard_01`, Mk1 to Mk6) and the Mk2 and Mk3 L engines
+  (`engine_pla_l_allround_01`). Not tested in game.
 - The 11 ships use the Terran ships' flight values for acceleration factors,
   jerk and steering. Their mass and drag are changed too. Mass and forward and
   reverse drag are about 9% lower. Inertia and the other drags are about 17%
@@ -1807,6 +1830,16 @@ that are not in the clone, so a build from a clone may report missing files.
   by tag. The equipment screen is expected to hide them, but generated NPC
   loadouts may not. Expected from the files, not tested. NPC generated loadouts
   may also choose the new gear. This is not yet checked.
+- DLC Patches version 17: the Xenon H (`ship_xen_l_terraformer_01`) takes ordinary L and M
+  gear in its engine, shield and turret slots. This is inferred from the files and a fit
+  simulation, and is not yet tested in game. Check on a captured H or a new one: that the
+  gear lists show the ordinary items and still show the Xenon items, that fitted items sit on
+  the hull and fire correctly, that the missile turrets have ammo and fire, and
+  that the Kha'ak items are hidden. Save and reload: the fitted gear stays. Check that no log
+  error names `ship_xen_l_terraformer_01`. NPC and story Xenon H ships may spawn with ordinary
+  gear. This is accepted but not checked. Generated NPC loadouts may also use the
+  matching Kha'ak items. It is not tested whether the game accepts `advanced`,
+  `standard` and `xenon` on one slot.
 - Player Shipyard: the medium laser turret's Argon model is not yet checked in
   game. In an existing save, the large-ship version is expected to show the Argon
   model after the update. Its ware id does not change. Its name changed in version 14, see the changelog. Not yet tested.
@@ -1963,6 +1996,25 @@ that are not in the clone, so a build from a clone may report missing files.
   happens once per save, and not on every load, is not yet confirmed.
 
 ## Changelog
+
+### 2026-12-04: DLC Patches 17: Xenon H takes ordinary gear (not tested in game)
+
+- DLC Patches is now version 17.
+- Changed: the 44 gear slots of the Xenon H (`ship_xen_l_terraformer_01`) also take gear
+  tagged `advanced` and `standard`. The slots keep the `xenon` tag, so Xenon gear still
+  fits. No ware, stat or model changes.
+- Why: the Xenon H can be captured, but it took only Xenon gear. Most ordinary large gear
+  is tagged `standard`. The tags follow the Sapporo change in version 15.
+- New: ordinary engines, L and M shields, and L and M turrets fit the H, as listed under
+  "Gear for each ship class". Missile turrets fit its M turret slots. Each missile turret
+  has its own ammo storage. The hull adds none.
+- Not changed: the blueprints, the H's weapons (it has no weapon slot), and the other
+  Xenon ships.
+- Save note (expected from the files, not confirmed): the slot tags are read when the game
+  loads. A captured H should then show the new lists, and gear already fitted is kept.
+  NPC and story Xenon H ships, including the Timelines scenario ships, may also spawn with
+  ordinary gear. This is accepted.
+- Not yet playtested. See "Known limitations".
 
 ### 2026-12-02: DLC Patches 16: Xenon B and PE take ordinary gear (not tested in game)
 
