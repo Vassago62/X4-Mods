@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <aiscript name="order.resupply" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="2">
 	<!--
-	Satellite Grid restock (task 007).
+	Satellite Grid restock.
 	Finds a known, non-hostile station that can build the deployable and has the resources for at least one,
 	clamps the amount to what that station can build (up to the free storage) and to what the player can afford,
 	and places an immediate build.

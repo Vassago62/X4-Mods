@@ -22,7 +22,7 @@ mod's `content.xml`.
 
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
-| Satellite Grid (version 6) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
+| Satellite Grid (version 7) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). Version 7 adds an automatic grid radius (on by default), a cap on satellites per restock, and a "Continue to next sector" option that moves the ship on when its sector has a complete grid (see "Satellite Grid order options" and "Satellite Grid next sector"). You can change the sector while the order runs. After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
 | Loot and Salvage (version 5) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 20) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
@@ -41,6 +41,90 @@ Two notes on dependencies:
   Player Shipyard installed, they can be built from raw materials with its
   "Player" build method. The probe does not wear out.
 
+## Satellite Grid order options
+
+These options are set when you give the grid order. Only the sector can be
+changed while the order runs. This has not yet been tested in game.
+
+1. Automatic grid radius (on by default). The grid radius follows the sector.
+   The base size is half the sector core diameter plus 50 km. If a station or
+   gate of the sector lies further out, the grid reaches 70 km past it. The
+   grid is never smaller than 300 km. The map circle shows the base size, or
+   300 km if that is larger. It does not show the extension to a far station or
+   gate.
+2. Grid radius (if not automatic). Used only when the automatic radius is off.
+   Then the grid uses exactly this radius. The range is 200 km to 2000 km, in
+   steps of 50 km. The default is 300 km.
+3. Most satellites per restock (0 = no limit). Limits how many satellites one
+   restock orders. The range is 0 to 100, in steps of 5. 0 means no limit. The
+   free storage and what you can afford still apply.
+4. Continue to next sector (off by default). Lets the ship move on when its
+   sector has a complete grid. See "Satellite Grid next sector".
+
+An order saved with version 6 gets these options with their default values.
+An old order that used a 300 km radius turns the automatic radius on. An old
+order with any other radius keeps that radius, with the automatic radius off.
+
+## Satellite Grid next sector
+
+When "Continue to next sector" is on, the ship moves on once its sector has a
+complete grid. A grid is complete when every slot holds a satellite of the
+order's type. The option is off by default.
+
+How the ship picks the next sector:
+
+1. It checks the sectors you know, nearest first by gate distance. The search
+   covers sectors up to 100 gate jumps away.
+2. It skips a sector when:
+   - you do not know it;
+   - the ship's travel or activity blacklist covers it. The ship uses the
+     blacklist group the game picks for it;
+   - it is the current sector;
+   - it is on the list of unfinished sectors (see below);
+   - a move to it failed earlier in this run.
+   Hostile sectors are not skipped unless a blacklist covers them.
+3. It takes the first sector that still has empty slots.
+4. The ship moves there. The route uses the strict blacklist setting. The game
+   can still override a blacklist in some cases, for example when no other path
+   exists.
+5. When the ship moves on, the logbook shows: "<ship> has finished in <old
+   sector> and moves on to <new sector>."
+6. If no sector is left, the logbook shows once: "<ship> found no other known
+   sector without a complete grid. It checks again later." The ship then waits
+   1 to 2 hours and checks again. It shows the message again only after it has
+   worked in a sector again.
+
+Unreachable slots:
+
+- If a slot cannot be reached, the ship skips it for this pass and places the
+  rest. A sector with a skipped slot still counts as incomplete.
+- If five slot moves fail in a row, the pass stops.
+- A sector with a skipped slot goes on a list of unfinished sectors. The ship
+  does not pick that sector as the next sector. It works there again only when
+  you send it there.
+- If the only sectors left are on that list, the ship stays where it is. It
+  checks again every 1 to 2 hours and shows the "no sector left" message once.
+
+Failed moves:
+
+- If the ship cannot move to the chosen sector, it goes back to its old sector,
+  and the order and the name tag go back too. It leaves the failed sector out
+  until the ship moves on, goes idle, or the order is cancelled. It waits 15 to
+  25 seconds, then tries the next candidate.
+- The failure is written only to the debug log. The debug log is written only
+  when "Print debug output" is ticked in the order.
+
+Your own choice wins:
+
+- If you set another sector while the ship works or moves on, the ship starts
+  a new pass in your sector. It does not move on from your sector.
+
+Clearing the lists:
+
+- The list of sectors with failed moves is cleared when the ship moves on, when
+  it goes idle, and when the order is cancelled.
+- The list of unfinished sectors is cleared when the order is cancelled.
+
 ## Satellite Grid restock
 
 A satellite grid uses up satellites as it deploys them. When the ship has none
@@ -50,8 +134,9 @@ left, it restocks itself. This has not yet been tested in game.
    be hostile, must be able to build the satellites, and must have the
    resources for at least one.
 2. It orders as many satellites as that station can build. The amount is
-   limited to the free storage on the ship and to what you can afford. The
-   logbook shows the amount and the price.
+   limited to the free storage on the ship, to what you can afford and, if you
+   set one, to "Most satellites per restock". The logbook shows the amount and
+   the price.
 3. The order is an Equip order. The ship flies to the station, docks, and waits
    for the satellites to be built. Then the grid order starts again and
    carries on.
@@ -1635,11 +1720,31 @@ that are not in the clone, so a build from a clone may report missing files.
 - Satellite Grid: the 400 km radar of the mk4 is not tested in the engine.
   Radar range past the edge of a sector may go unused. Not yet confirmed in
   game.
-- Satellite Grid: with the default 300 km radius setting, the grid range is the
-  sector core size plus 50 km, or 300 km if that is larger. If a station or
-  gate is further out than the core size plus 50 km, the range is its distance
-  plus 70 km, and never less than 300 km. A mk4 grid places only the centre
-  satellite when the range is under about 346 km. Above that, it adds rings. Not tested in game.
+- Satellite Grid: with the automatic radius on, the range is half the sector core
+  diameter plus 50 km. If a station or gate is further out than that, the range
+  is its distance plus 70 km. The range is never less than 300 km. The map circle
+  does not show the extension to a far station or gate. A mk4 grid places only the
+  centre satellite when the range is under about 346 km. Above that, it adds rings.
+  Not tested in game.
+- Satellite Grid 7: Cheat Script grids also use the automatic radius rule. The
+  Cheat Script does not set the new option, so the automatic radius applies. Accepted.
+- Satellite Grid 7: with "Continue to next sector" on and the cap at 0, the ship
+  can restock in several sectors, and each restock spends your credits. Set a cap
+  to limit this.
+- Satellite Grid 7: the next sector search counts the empty slots of each candidate
+  sector in turn. With many known sectors this may take time. Not measured in game.
+- Satellite Grid 7: the next sector choice can be a hostile sector that no blacklist
+  covers.
+- Satellite Grid 7: the list of unfinished sectors is cleared when the order is
+  cancelled. It may also be cleared when a restock interrupts the order. Not
+  confirmed in game.
+- Satellite Grid 7: after a failed move, the old sector is set back on the order
+  without a check that the change took effect. The map circle and the name tag may
+  show the wrong sector for a short time. Not yet confirmed in game.
+- Satellite Grid 7: no downgrade to version 6 for a running order. Do not run an
+  order made with version 7 on version 6.
+- Satellite Grid 7: all new options and the next sector flow are not yet tested in
+  game.
 - Satellite Grid: the mk4 blueprint comes the same way as the mk3 blueprint,
   through the Cheat Script blueprint option. Not tested in game. A faction
   representative sale is not confirmed.
@@ -1647,7 +1752,7 @@ that are not in the clone, so a build from a clone may report missing files.
   and mk4 satellites in one sector are not counted together.
 - Satellite Grid: the encyclopedia shows the mk3 icon for both the mk3 and the
   mk4 satellite.
-- Satellite Grid versions 5 and 6 are checked outside the game only. They are
+- Satellite Grid versions 5, 6 and 7 are checked outside the game only. They are
   not yet playtested. To check in game:
   - The order icons, the Player Shipyard module icons and the DLC Patches
     turret icon still show.
@@ -2137,6 +2242,32 @@ that are not in the clone, so a build from a clone may report missing files.
   installed may also log an error in the game. Not yet confirmed in game.
 
 ## Changelog
+
+### 2026-12-05: Satellite Grid 7: next sector, restock cap and automatic radius (not tested in game)
+
+- Satellite Grid is now version 7. No other mod changes.
+- New: "Automatic grid radius" (on by default). The grid follows the size of the
+  sector core. See "Satellite Grid order options".
+- New: "Grid radius (if not automatic)". This radius is used exactly when the
+  automatic radius is off.
+- Fixed: the old automatic rule used the core diameter as if it were the radius.
+- Fixed: satellites could be placed past the radius. Each slot is now worked out
+  from its own ring and step. A slot past the radius (plus 1 km) is skipped.
+  Not yet confirmed in game.
+- New: "Most satellites per restock". The range is 0 to 100, in steps of 5. 0 means
+  no limit.
+- New: "Continue to next sector" (off by default). When the sector has a complete
+  grid, the ship moves to the nearest known sector without one. It writes a
+  logbook line for each move, and one line when no sector is left. See
+  "Satellite Grid next sector".
+- New: you can change the sector while the order runs. The ship then starts a new
+  pass in that sector.
+- Changed: a slot that cannot be reached is skipped, and the rest are placed. The
+  pass stops after five failed moves in a row.
+- Upgrade: an order saved with version 6 gets the new options with their default
+  values. An old order that used a 300 km radius turns the automatic radius on.
+  There is no way back to version 6 for a running order.
+- Not playtested. See "Known limitations".
 
 ### 2026-12-04: README: Xenon H tested in game
 

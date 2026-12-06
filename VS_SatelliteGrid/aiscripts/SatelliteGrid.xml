@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
-<aiscript name="deploysatellitegrid" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="2">
+<aiscript name="deploysatellitegrid" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="3">
 	<order id="DeploySatelliteGrid" name="{414154, 12}" description="{414154, 12}" category="navigation" infinite="true">
 		<params>
 			<param name="destination" type="position" text="{414154, 10006}" comment="Area to deploy Sat Grid. Position">
 				<input_param name="class" value="class.sector"/>
+				<editable/>
 			</param>
 			<param name="fs_usecore" default="true" type="bool" text="{414154, 5}" comment="Use sector core centre for centre of grid"/>
 			<param name="fs_usesat" default="3" type="number" text="{414154, 6}" comment="Which Satellite to use">
@@ -11,10 +12,22 @@
 				<input_param name="max" value="4"/>
 				<input_param name="step" value="1"/>
 			</param>
+			<param name="auto_radius" type="bool" default="true" text="{414154, 18}" comment="Work out the grid radius from the sector">
+				<patch value="$grid_radius == 300km" sinceversion="3"/>
+			</param>
 			<param name="grid_radius" type="length" default="300km" text="{414154, 11}" comment="Radius of grid">
 				<input_param name="min" value="200km"/>
 				<input_param name="max" value="2000km"/>
 				<input_param name="step" value="50km"/>
+			</param>
+			<param name="max_restock" type="number" default="0" text="{414154, 20}" comment="Most satellites ordered per restock (0 = no limit)">
+				<input_param name="min" value="0"/>
+				<input_param name="max" value="100"/>
+				<input_param name="step" value="5"/>
+				<patch value="0" sinceversion="3"/>
+			</param>
+			<param name="next_sector" type="bool" default="false" text="{414154, 8}" comment="Continue to the nearest known sector without a complete grid">
+				<patch value="false" sinceversion="3"/>
 			</param>
 			<param name="add_order_tag" text="{414154, 105}" comment="Add Order tag?" type="bool" default="true"/>
 			<param name="debugchance" type="bool" default="0" advanced="true" text="{414154, 10086}" comment="Print debug output">
@@ -24,7 +37,7 @@
 		<requires>
 			<match shiptype="shiptype.lasertower" negate="true"/>
 		</requires>
-		<location object="$destination.{1}" position="$destination.{1}.coreposition" radius="$grid_radius" condition="@$destination.{1}.isclass.sector"/>
+		<location object="$destination.{1}" position="if $fs_usecore then $destination.{1}.coreposition else position.[0,0,0]" radius="if $auto_radius then [$destination.{1}.coresize / 2 + 50km, 300km].max else $grid_radius" condition="@$destination.{1}.isclass.sector"/>
 	</order>
 
 	<interrupts>
@@ -35,6 +48,22 @@
 		<handler ref="TargetInvalidHandler"/>
 		<handler ref="FoundAbandonedHandler"/>
 		<handler ref="FoundLockboxHandler"/>
+		<!-- the player edits a parameter of the running order: restart in the new sector. The script's own destination edit (next sector, or the revert) stores the sector in $sg_selfedit and is ignored here -->
+		<handler comment="Order params are edited">
+			<conditions>
+				<event_object_order_param_edited object="this.ship"/>
+			</conditions>
+			<actions>
+				<!-- event.param2 = param name, event.param3 = new value -->
+				<do_if value="@$sg_selfedit and @event.param2 == 'destination' and @event.param3.{1} == $sg_selfedit">
+					<remove_value name="$sg_selfedit"/>
+				</do_if>
+				<do_else>
+					<remove_value name="$sg_selfedit"/>
+					<abort_called_scripts resume="start"/>
+				</do_else>
+			</actions>
+		</handler>
 		<handler ref="TideHandler"/>
 	</interrupts>
 	<init>
@@ -64,7 +93,7 @@
 			<do_if value="not this.$OldName?">
 				<set_value name="this.$OldName" exact="this.ship.knownname"/>
 			</do_if>
-			<set_object_name object="this.ship" name="'zs -' + this.ship.knownname + '\033#FFA2560B# [' + $targetsector.knownname + ']\033X'"/>
+			<set_object_name object="this.ship" name="'zs -' + this.$OldName + '\033#FFA2560B# [' + $targetsector.knownname + ']\033X'"/>
 		</do_if>
 		
 		<set_value name="$inittime" exact="player.age"/>
@@ -76,19 +105,197 @@
 <attention min="unknown">
 	<actions>
 		<label name="start"/>
-		
-		<run_script name="'deploysatellitegrid_script'">
-			<param name = "destination" value="$destination"/>
+
+		<!-- the destination can change while the order runs (next sector, or the player edits it): work out the sector again -->
+		<do_if value="$destination.{1}.isclass.sector">
+			<set_value name="$targetsector" exact="$destination.{1}"/>
+		</do_if>
+		<do_elseif value="$destination.{1}.isclass.zone and $destination.{1}.sector">
+			<set_value name="$targetsector" exact="$destination.{1}.sector"/>
+		</do_elseif>
+		<do_else>
+			<debug_text text="'%1s: %2s Destination is not in a valid sector, keeping %3. Destination Space: %4 (%5)'.[player.age, this.ship.knownname, @$targetsector.knownname, @$destination.{1}.knownname, @$destination.{1}]" filter="error" chance="$debugchance"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%1s: %2s Destination is not in a valid sector, keeping %3. Destination Space: %4 (%5)'.[player.age, this.ship.knownname, @$targetsector.knownname, @$destination.{1}.knownname, @$destination.{1}]" output="false" append="true" chance="$debugchance"/>
+		</do_else>
+		<do_if value="$add_order_tag and this.$OldName?">
+			<set_object_name object="this.ship" name="'zs -' + this.$OldName + '\033#FFA2560B# [' + $targetsector.knownname + ']\033X'"/>
+		</do_if>
+
+		<run_script name="'deploysatellitegrid_script'" result="$sg_skipped">
+			<param name = "destination" value="[$targetsector, $targetsector.coreposition]"/>
 			<param name="fs_usecore" value="$fs_usecore"/>
 			<param name="fs_usesat" value="$fs_usesat"/>
+			<param name="auto_radius" value="$auto_radius"/>
 			<param name="grid_radius" value="$grid_radius"/>
+			<param name="max_restock" value="$max_restock"/>
 			<param name="debugchance" value="$debugchance"/>
 		</run_script>
-		
+
+		<!-- sectors whose last pass had to skip slots (this.$vs_sg_retry) are moved on from and never picked as the next sector; the ship only works there again when the player sends it there -->
+		<do_if value="not this.$vs_sg_retry?">
+			<create_list name="this.$vs_sg_retry"/>
+		</do_if>
+		<do_if value="@$sg_skipped gt 0">
+			<do_if value="not this.$vs_sg_retry.indexof.{$targetsector}">
+				<append_to_list name="this.$vs_sg_retry" exact="$targetsector"/>
+			</do_if>
+		</do_if>
+		<do_elseif value="this.$vs_sg_retry.indexof.{$targetsector}">
+			<remove_from_list name="this.$vs_sg_retry" exact="$targetsector"/>
+		</do_elseif>
+		<remove_value name="$sg_skipped"/>
+
+		<!-- the player picked another sector while the pass ran: work there, never move on from the old one -->
+		<do_if value="$destination.{1}.isclass.sector and $destination.{1} != $targetsector">
+			<resume label="start"/>
+		</do_if>
+
 		<!-- syncpoint reached after the first grid pass; required for infinite orders (the sub-script also marks it) -->
 		<do_if value="@this.ship.order.isinfinite">
 			<set_order_syncpoint_reached order="this.ship.order"/>
 		</do_if>
+
+		<!-- NEXT SECTOR: only when this sector holds a complete grid -->
+		<do_if value="not $next_sector">
+			<resume label="idle"/>
+		</do_if>
+
+		<run_script name="'deploysatellitegrid_script'" result="$sg_missing">
+			<param name="destination" value="[$targetsector, $targetsector.coreposition]"/>
+			<param name="fs_usecore" value="$fs_usecore"/>
+			<param name="fs_usesat" value="$fs_usesat"/>
+			<param name="auto_radius" value="$auto_radius"/>
+			<param name="grid_radius" value="$grid_radius"/>
+			<param name="count_only" value="true"/>
+			<param name="debugchance" value="$debugchance"/>
+		</run_script>
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s missing satellites in %s: %s'.[player.age, this.ship.knownname, $targetsector.knownname, $sg_missing]" output="false" append="true" chance="$debugchance"/>
+		<do_if value="not (@$sg_missing == 0) and not this.$vs_sg_retry.indexof.{$targetsector}">
+			<!-- grid not complete (or the count failed): try this sector again on the next pass -->
+			<do_if value="@$sg_missing gt 0">
+				<!-- the ship really works here again: the "nothing left" message may be shown again later -->
+				<remove_value name="this.$vs_sg_idle"/>
+			</do_if>
+			<resume label="idle"/>
+		</do_if>
+
+		<!-- candidates: vanilla sector search, sorted by gate distance. The lib only applies blacklists to ships with their own blacklist, so every candidate is checked again below -->
+		<include_interrupt_actions ref="GetBlacklistgroup"/>
+		<run_script name="'lib.find.sectors.inrange'" result="$sg_table">
+			<param name="refobject" value="this.assignedcontrolled"/>
+			<param name="maxgatedistance" value="100"/>
+			<param name="returndistancetable" value="true"/>
+			<param name="blacklistgroup" value="$blacklistgroup"/>
+			<param name="debugchance" value="$debugchance"/>
+		</run_script>
+		<set_value name="$sg_list" exact="$sg_table.keys.list"/>
+		<sort_list list="$sg_list" sortbyvalue="$sg_table.{loop.element}"/>
+		<!-- sectors whose move failed (this.$vs_sg_skip) survive a restart at start, so a late param-edited event cannot make the ship pick them again at once -->
+		<do_if value="not this.$vs_sg_skip?">
+			<create_list name="this.$vs_sg_skip"/>
+		</do_if>
+
+		<label name="pick_next"/>
+		<set_value name="$sg_next" exact="null"/>
+		<do_for_each name="$sg_sector" in="$sg_list">
+			<do_if value="$sg_sector != $targetsector and not this.$vs_sg_skip.indexof.{$sg_sector} and not this.$vs_sg_retry.indexof.{$sg_sector} and $sg_sector.isknown and not $sg_sector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{this.assignedcontrolled} and not $sg_sector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{this.assignedcontrolled}">
+				<run_script name="'deploysatellitegrid_script'" result="$sg_candmissing">
+					<param name="destination" value="[$sg_sector, $sg_sector.coreposition]"/>
+					<param name="fs_usecore" value="$fs_usecore"/>
+					<param name="fs_usesat" value="$fs_usesat"/>
+					<param name="auto_radius" value="$auto_radius"/>
+					<param name="grid_radius" value="$grid_radius"/>
+					<param name="count_only" value="true"/>
+					<param name="debugchance" value="$debugchance"/>
+				</run_script>
+				<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s candidate %s missing: %s'.[player.age, this.ship.knownname, $sg_sector.knownname, @$sg_candmissing]" output="false" append="true" chance="$debugchance"/>
+				<do_if value="@$sg_candmissing gt 0">
+					<set_value name="$sg_next" exact="$sg_sector"/>
+					<break/>
+				</do_if>
+			</do_if>
+		</do_for_each>
+		<remove_value name="$sg_sector"/>
+		<remove_value name="$sg_candmissing"/>
+
+		<do_if value="not $sg_next">
+			<!-- nothing left to do: say so once, then keep re-checking -->
+			<do_if value="not this.$vs_sg_idle?">
+				<set_value name="this.$vs_sg_idle"/>
+				<write_to_logbook category="general" title="{414154, 1}" text="{414154, 207}.[this.ship.name]" object="this.ship" interaction="showonmap"/>
+			</do_if>
+			<resume label="idle"/>
+		</do_if>
+
+		<!-- move on: the destination is edited like the player would, so the map circle follows -->
+		<do_if value="not (this.assignedcontrolled.order.state == orderstate.critical and this.assignedcontrolled.order.isparameditable.destination)">
+			<!-- editing now would reset the order: stay and look again on the next pass -->
+			<debug_text text="'%s: %s the destination cannot be edited now, not moving on'.[player.age, this.ship.knownname]" filter="error" chance="$debugchance"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s the destination cannot be edited now, not moving on'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+			<resume label="idle"/>
+		</do_if>
+		<set_value name="$sg_prev" exact="$targetsector"/>
+		<set_value name="$sg_selfedit" exact="$sg_next"/>
+		<edit_order_param order="this.assignedcontrolled.order" param="'destination'" value="[$sg_next, $sg_next.coreposition]"/>
+		<do_if value="not (@this.assignedcontrolled.order.$destination.{1} == $sg_next)">
+			<debug_text text="'%s: %s could not change the destination to %s'.[player.age, this.ship.knownname, $sg_next.knownname]" filter="error" chance="$debugchance"/>
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s could not change the destination to %s'.[player.age, this.ship.knownname, $sg_next.knownname]" output="false" append="true" chance="$debugchance"/>
+			<!-- the edit did not take effect, so no param-edited event follows: do not leave the flag behind -->
+			<remove_value name="$sg_selfedit"/>
+			<resume label="idle"/>
+		</do_if>
+		<set_value name="$destination" exact="[$sg_next, $sg_next.coreposition]"/>
+		<do_if value="$add_order_tag and this.$OldName?">
+			<set_object_name object="this.ship" name="'zs -' + this.$OldName + '\033#FFA2560B# [' + $sg_next.knownname + ']\033X'"/>
+		</do_if>
+		<set_command command="command.movetozone" param="$sg_next"/>
+		<run_script name="'move.generic'" result="$sg_moved">
+			<param name="destination" value="$sg_next"/>
+			<param name="position" value="if $fs_usecore then $sg_next.coreposition else position.[0,0,0]"/>
+			<param name="strictblacklist" value="true"/>
+			<param name="debugchance" value="$debugchance"/>
+		</run_script>
+
+		<do_if value="@$sg_moved">
+			<write_to_logbook category="general" title="{414154, 1}" text="{414154, 206}.[this.ship.name, $sg_prev.knownname, $sg_next.knownname]" object="this.ship" interaction="showonmap"/>
+			<remove_value name="this.$vs_sg_idle"/>
+			<remove_value name="$sg_moved"/>
+			<remove_value name="$sg_prev"/>
+			<remove_value name="$sg_next"/>
+			<remove_value name="this.$vs_sg_skip"/>
+			<remove_value name="$sg_list"/>
+			<remove_value name="$sg_table"/>
+			<remove_value name="$sg_missing"/>
+			<remove_value name="$blacklistgroup"/>
+			<remove_value name="$loctarget"/>
+			<resume label="start"/>
+		</do_if>
+
+		<!-- the move failed: go back to the old sector, leave this one out and look for the next one -->
+		<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s could not move to %s, trying the next sector'.[player.age, this.ship.knownname, $sg_next.knownname]" output="false" append="true" chance="$debugchance"/>
+		<set_value name="$sg_selfedit" exact="$sg_prev"/>
+		<edit_order_param order="this.assignedcontrolled.order" param="'destination'" value="[$sg_prev, $sg_prev.coreposition]"/>
+		<set_value name="$destination" exact="[$sg_prev, $sg_prev.coreposition]"/>
+		<do_if value="$add_order_tag and this.$OldName?">
+			<set_object_name object="this.ship" name="'zs -' + this.$OldName + '\033#FFA2560B# [' + $sg_prev.knownname + ']\033X'"/>
+		</do_if>
+		<append_to_list name="this.$vs_sg_skip" exact="$sg_next"/>
+		<remove_value name="$sg_moved"/>
+		<!-- short pause, so failing moves cannot loop without delay -->
+		<wait min="15s" max="25s"/>
+		<resume label="pick_next"/>
+
+		<label name="idle"/>
+		<!-- nothing moved: clean up and wait -->
+		<remove_value name="$sg_missing"/>
+		<remove_value name="$sg_moved"/>
+		<remove_value name="$sg_prev"/>
+		<remove_value name="$sg_next"/>
+		<remove_value name="this.$vs_sg_skip"/>
+		<remove_value name="$sg_list"/>
+		<remove_value name="$sg_table"/>
+		<remove_value name="$blacklistgroup"/>
+		<remove_value name="$loctarget"/>
 
 		<!-- Player notification -->
 		<set_value name="$speakline" exact="10304" comment="Awaiting orders."/>
@@ -108,6 +315,9 @@
 </attention>
 <on_abort>
 	<debug_to_file directory="'satellite_grid'" name="'debug'" text="'%s: %s Satellite Grid script aborted'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+	<remove_value name="this.$vs_sg_idle"/>
+	<remove_value name="this.$vs_sg_retry"/>
+	<remove_value name="this.$vs_sg_skip"/>
 	<do_if value="$add_order_tag and this.$OldName?">
 		<set_object_name object="this.ship" name="this.$OldName"/>
 		<remove_value name="this.$OldName"/>
