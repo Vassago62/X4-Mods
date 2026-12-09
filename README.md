@@ -23,7 +23,7 @@ mod's `content.xml`.
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
 | Satellite Grid (version 8) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself, unless you turn "Auto restock" off (see "Satellite Grid restock"). Version 7 adds an automatic grid radius (on by default), a cap on satellites per restock, and a "Continue to next sector" option that moves the ship on when its sector has a complete grid (see "Satellite Grid order options" and "Satellite Grid next sector"). You can change the sector while the order runs. After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. Version 8 adds the "Auto restock" switch (on by default). With it off, the ship never buys satellites. See "Satellite Grid restock". | none | none |
-| Loot and Salvage (version 5) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
+| Loot and Salvage (version 6) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. The explorer's marine restock can be limited to chosen races. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 20) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
 | DLC Patches (version 18) | `VS_DLCPatches` | `DLCPatches` | `vs_1000004` | Patches content from the Split, Pirate, Terran, Boron and Timelines DLCs, and, when the Ventures extension is loaded, the Ventures ships and equipment. Adds liquid and solid cargo to 56 DLC ship hulls, and standard equipment slots on the Erlking. Opens some engines, shields and turrets to the ships of their size, lets the Xenon P fighter and the Xenon miner take the advanced medium shields, lets four newer Xenon S and M ships take ordinary S and M gear (the two corvettes from version 16; the captured B and PE list ordinary gear in game, see "Gear for each ship class"), opens the Terran S and M beam and gatling weapons (Mk1 and Mk2) to the S and M ships that take the Terran lasers, opens the Gamma HEPT plasma gun to the S ships that take them, and gives normal gear to the yacht, the Envoy, the Cypher and the four racers. Lets the Sapporo's engine, L shield, M shield and M turret slots take ordinary L gear, see "Gear for each ship class". Lets the Xenon H (`ship_xen_l_terraformer_01`) take ordinary L and M gear in its engine, shield and turret slots (the H lists ordinary gear in game), see "Gear for each ship class". Lifts the build limit of the five capped Timelines ships (Dart, Xperimental Shuttle, Elite Sport, Theseus Sport and Kestrel Sport), keeps all eight Timelines ships eligible for a Custom Game Start, and makes four Ventures ships buildable when Ventures is loaded. The nine Ventures wares are owned by the player only. The Timelines ships have no owner. Their blueprints come only through normal Timelines play, except the Mk1 racing engine, which DLC Patches grants once the Dart blueprint is owned. Adds production methods and icons, and grants blueprints. See "DLC Patches". | `ego_dlc_split`, `ego_dlc_terran`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `ego_dlc_mini_02`, `vs_1000000` |
@@ -676,7 +676,7 @@ The number of marines is the smallest of these:
 
 - the free space for crew on the ship,
 - "Max marines" (default 10, from 1 to 50),
-- the free crew at the station,
+- the free crew at the station (of the accepted races, when some races are off),
 - what "Max price per restock" allows,
 - your money.
 
@@ -685,6 +685,29 @@ marine, at a normal price factor. A station with more free crew gives a lower
 estimate. A station's build price factor scales the estimate. The estimate does
 not use menu discounts. Set "Max price per restock" to 0 to never buy from other
 factions. Own stations are still used.
+
+##### Accepted races
+
+The order has six advanced options, one for each race: "Accept Argon marines?",
+"Accept Boron marines?", "Accept Paranid marines?", "Accept Split marines?",
+"Accept Teladi marines?" and "Accept Terran marines?". All six are on by
+default.
+
+- All six on, or all six off: the explorer buys marines of any race, as before.
+- Some on and some off: the explorer buys only marines of the races that are
+  on. This applies to your own stations too.
+- A station with no crew of an accepted race is skipped. Race-free crew, and
+  crew of a race you turned off, do not count.
+- The order fills from the accepted race with the most crew at that station.
+  When that race runs out, it takes the next race.
+- The amount and the price count the crew of the accepted races only.
+- The game may refuse an order that has more than one race. Then the explorer
+  retries once at the same station, with the single race that has the most crew.
+  The retry buys at most what that race has. Its price uses the average price of
+  the accepted races, so it is never higher than the first price. If the retry
+  is refused too, the usual rules for a refused order apply.
+- The script does not check the races of the marines that the game delivers.
+  See "Known limitations".
 
 The explorer orders the marines as a build at that station. The ship's Equip
 order then runs. The ship flies to the station, docks and waits while the
@@ -723,6 +746,11 @@ The restock uses these messages. They need "Show Messages?" to be on.
   your money. The explorer waits and tries again.
 - 118: money was taken, but no marines arrived. Restock is stopped for this
   order.
+- 125: no station has marines of the accepted races. It shows in place of 112
+  when some races are off, and only then. It shows once, like 112. The explorer
+  waits and tries again. It can also show when no station can be used for
+  another reason: no reachable station, all stations skipped, or "Max price per
+  restock" set to 0 with no own station that has crew of the accepted races.
 
 Messages 111 to 113 show once until marines are on board. Message 118 shows
 once per order. Message 108 does not show straight after 118.
@@ -730,6 +758,10 @@ once per order. Message 108 does not show straight after 118.
 With "Print debug output" on, the restock writes each step to the "Abandoned
 Ship Explorer" log. The log shows the marines and the money before and after
 each restock.
+
+When some races are off, the log also shows the accepted races, the crew of each
+accepted race at each station, the races the explorer orders, and the races of
+the marines on board after each restock.
 
 ### Drops
 
@@ -787,6 +819,8 @@ The name of the file and the lines may change before the fix is confirmed.
 - Running orders keep working. The order ids, names and settings did not
   change.
 - Both orders have an upgrade step for saves made before this version.
+- Orders saved before Loot and Salvage 6 accept every race after the update.
+  Their six race options are on.
 - A save made during a marine claim may resume at a different step. This is not
   yet tested in game. Expected from the code:
   - A save made after the ship has become yours does not claim it again.
@@ -1728,7 +1762,19 @@ that are not in the clone, so a build from a clone may report missing files.
   story step from version 2. It may run in a flow it was not written for.
 - Loot and Salvage: where the debug files are written in the game is not yet
   confirmed.
-- Loot and Salvage versions 3, 4 and 5 have not been playtested yet.
+- Loot and Salvage versions 3, 4, 5 and 6 have not been playtested yet.
+- Loot and Salvage 6: the races of the marines are not checked after delivery.
+  The script pays for the order, and only the debug output shows the races on
+  board. If the game only prefers the chosen races, you can get other races, and
+  you pay for them, within "Max price per restock". Not yet confirmed in game.
+- Loot and Salvage 6: an order with more than one accepted race is not yet
+  confirmed in game. The game may refuse it, and the explorer then retries once
+  with one race. The game may also accept it and not limit the races. Not yet
+  tested.
+- Loot and Salvage 6: the fill order (most crew first) depends on the game
+  sorting the races by their crew. Not yet confirmed in game.
+- Loot and Salvage 6: message 125 can show when the races are not the cause, for
+  example when no station can be used at all. See "Accepted races".
 - Loot and Salvage version 5: the captain is sometimes not recognised after a
   claim, and a boarding pod is sometimes left behind. The cause of this is not
   proven. The fix in version 5 is not yet tested in game, and it may not solve
@@ -2315,6 +2361,21 @@ that are not in the clone, so a build from a clone may report missing files.
   installed may also log an error in the game. Not yet confirmed in game.
 
 ## Changelog
+
+### 2026-12-09: Loot and Salvage 6: Abandoned Ship Explorer accepted marine races (not tested in game)
+
+- Loot and Salvage is now version 6. The Abandoned Ship Explorer is version 3.
+- New: six advanced options, "Accept Argon marines?", "Accept Boron marines?",
+  "Accept Paranid marines?", "Accept Split marines?", "Accept Teladi marines?"
+  and "Accept Terran marines?". All are on by default. With some of them off,
+  restock buys marines only from the races that are on. All on or all off buys
+  any race, as before. See "Accepted races".
+- New message 125: no station has marines of the accepted races. It shows in
+  place of 112 when some races are off.
+- New debug lines show the accepted races, the crew of each race at each
+  station, and the races on board after each restock.
+- Upgrade: an order saved before version 6 accepts every race.
+- Not tested in game. See "Known limitations".
 
 ### 2026-12-09: Satellite Grid 8: Auto restock switch (not tested in game)
 

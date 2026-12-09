@@ -26,6 +26,13 @@
 		<t id="116">Max marines</t>
 		<t id="117">Max price per restock</t>
 		<t id="118">%1 paid for marines at %2 but none arrived. Marine restock is stopped for this order.</t>
+		<t id="119">Accept Argon marines?</t>
+		<t id="120">Accept Boron marines?</t>
+		<t id="121">Accept Paranid marines?</t>
+		<t id="122">Accept Split marines?</t>
+		<t id="123">Accept Teladi marines?</t>
+		<t id="124">Accept Terran marines?</t>
+		<t id="125">%1 found no station with marines of the accepted races. It waits at its anchor and tries again.</t>
 		<t id="197">\033#B600CCCC#</t>
 		<t id="198">\033#FF00CC66#</t>
 		<t id="199">\033X</t>
