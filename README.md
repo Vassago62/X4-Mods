@@ -22,7 +22,7 @@ mod's `content.xml`.
 
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
-| Satellite Grid (version 7) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself (see "Satellite Grid restock"). Version 7 adds an automatic grid radius (on by default), a cap on satellites per restock, and a "Continue to next sector" option that moves the ship on when its sector has a complete grid (see "Satellite Grid order options" and "Satellite Grid next sector"). You can change the sector while the order runs. After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. | none | none |
+| Satellite Grid (version 8) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself, unless you turn "Auto restock" off (see "Satellite Grid restock"). Version 7 adds an automatic grid radius (on by default), a cap on satellites per restock, and a "Continue to next sector" option that moves the ship on when its sector has a complete grid (see "Satellite Grid order options" and "Satellite Grid next sector"). You can change the sector while the order runs. After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. Version 8 adds the "Auto restock" switch (on by default). With it off, the ship never buys satellites. See "Satellite Grid restock". | none | none |
 | Loot and Salvage (version 5) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 20) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
@@ -43,8 +43,9 @@ Two notes on dependencies:
 
 ## Satellite Grid order options
 
-These options are set when you give the grid order. Only the sector can be
-changed while the order runs. This has not yet been tested in game.
+These options are set when you give the grid order. Only the sector and
+"Auto restock" can be changed while the order runs. This has not yet been
+tested in game.
 
 1. Automatic grid radius (on by default). The grid radius follows the sector.
    The base size is half the sector core diameter plus 50 km. If a station or
@@ -55,15 +56,22 @@ changed while the order runs. This has not yet been tested in game.
 2. Grid radius (if not automatic). Used only when the automatic radius is off.
    Then the grid uses exactly this radius. The range is 200 km to 2000 km, in
    steps of 50 km. The default is 300 km.
-3. Most satellites per restock (0 = no limit). Limits how many satellites one
+3. Auto restock (on by default). When the ship runs out of satellites, it
+   buys more at a station. Turn it off and the ship stops instead: it does not
+   buy, it stays in its sector, and it waits for you to restock it. See
+   "Satellite Grid restock". You can change this while the order runs.
+4. Most satellites per restock (0 = no limit). Limits how many satellites one
    restock orders. The range is 0 to 100, in steps of 5. 0 means no limit. The
-   free storage and what you can afford still apply.
-4. Continue to next sector (off by default). Lets the ship move on when its
+   free storage and what you can afford still apply. This limit applies only
+   when Auto restock is on.
+5. Continue to next sector (off by default). Lets the ship move on when its
    sector has a complete grid. See "Satellite Grid next sector".
 
 An order saved with version 6 gets these options with their default values.
 An old order that used a 300 km radius turns the automatic radius on. An old
 order with any other radius keeps that radius, with the automatic radius off.
+An order saved with version 7 or older gets Auto restock on, so it keeps
+restocking as before.
 
 ## Satellite Grid next sector
 
@@ -109,7 +117,7 @@ Failed moves:
 
 - If the ship cannot move to the chosen sector, it goes back to its old sector,
   and the order and the name tag go back too. It leaves the failed sector out
-  until the ship moves on, goes idle, or the order is cancelled. It waits 15 to
+  until the ship moves on, goes idle, or a new grid order starts. It waits 15 to
   25 seconds, then tries the next candidate.
 - The failure is written only to the debug log. The debug log is written only
   when "Print debug output" is ticked in the order.
@@ -122,8 +130,11 @@ Your own choice wins:
 Clearing the lists:
 
 - The list of sectors with failed moves is cleared when the ship moves on, when
-  it goes idle, and when the order is cancelled.
-- The list of unfinished sectors is cleared when the order is cancelled.
+  it goes idle, and when a new grid order starts.
+- The list of unfinished sectors is cleared when a new grid order starts.
+- Cancelling the order does not clear these lists. They stay on the ship until
+  the next grid order starts. While no grid order runs, they have no effect.
+  See "Messages and lists" under "Satellite Grid restock".
 
 ## Satellite Grid restock
 
@@ -143,7 +154,9 @@ left, it restocks itself. This has not yet been tested in game.
 4. If the station does not deliver, the ship tries the next nearest station.
    It tries up to 5 stations. If all of them fail, it waits 30 minutes and
    starts the search again.
-5. The game shows each restock problem once, not on every retry.
+5. The game shows each restock problem once, not on every retry. The
+   messages come back only after the ship has been back in stock and runs out
+   again.
 
 Other restock cases:
 
@@ -152,6 +165,48 @@ Other restock cases:
 - If the ship has no free storage for satellites, it waits 30 minutes.
 - Stations you own are not charged. Whether the price is charged as shown is
   not yet confirmed in game.
+
+### Auto restock off
+
+"Auto restock" is on by default. With it off, the ship never buys satellites.
+The steps above do not apply. This has not yet been tested in game.
+
+1. When the ship runs out of satellites, it stops that pass and buys nothing.
+   It shows message 208 once. The message is a help message and a logbook
+   entry. It reads: "<ship> is out of <satellite> in <sector>. Auto restock is
+   off, so it waits for you to restock it and checks again later."
+2. The ship stays in its sector. It waits 1 to 2 hours, then checks again.
+3. If you give it satellites by hand, the ship places them at the next check.
+   That can take up to 2 hours. Changing a setting in the order also restarts
+   the pass at once.
+4. The ship does not move to another sector while it is empty. This holds
+   with "Continue to next sector" on, including after a pass that skipped
+   unreachable slots.
+5. "Most satellites per restock" has no effect while Auto restock is off.
+6. If you turn the switch off during a restock, that restock finishes and is
+   paid for. The ship places the satellites it gets, then stops as above.
+7. If you turn the switch on again while the ship is empty, the restock starts
+   at once.
+
+Known behaviour: with Auto restock off and an empty ship in a sector that
+already has a complete grid, message 208 still shows at the next check. No
+satellite is bought. This is accepted.
+
+A grid started by the Cheat Script keeps the default setting (on). The switch
+has no effect on it.
+
+### Messages and lists
+
+The once-only messages (201 to 204 and 208) and the sector lists belong to the
+grid order.
+
+- They are kept when the ship restocks, when a restock interrupts the order,
+  and when you change a setting or the sector.
+- They are reset when you give a new grid order.
+- Cancelling does not reset them. They stay on the ship until the next grid
+  order starts, and then they are dropped. If you cancel and give a new order,
+  the messages can show again at that point.
+- A save made before version 8 keeps its lists until the next new grid order.
 
 ## Nanite research and production modules
 
@@ -1730,19 +1785,37 @@ that are not in the clone, so a build from a clone may report missing files.
   Cheat Script does not set the new option, so the automatic radius applies. Accepted.
 - Satellite Grid 7: with "Continue to next sector" on and the cap at 0, the ship
   can restock in several sectors, and each restock spends your credits. Set a cap
-  to limit this.
+  to limit this, or turn Auto restock off.
 - Satellite Grid 7: the next sector search counts the empty slots of each candidate
   sector in turn. With many known sectors this may take time. Not measured in game.
 - Satellite Grid 7: the next sector choice can be a hostile sector that no blacklist
   covers.
-- Satellite Grid 7: the list of unfinished sectors is cleared when the order is
-  cancelled. It may also be cleared when a restock interrupts the order. Not
-  confirmed in game.
+- Satellite Grid 7: the list of unfinished sectors was cleared when the order was
+  cancelled, and when a restock interrupted the order. Version 8 changes both. See
+  the Satellite Grid 8 items below.
 - Satellite Grid 7: after a failed move, the old sector is set back on the order
   without a check that the change took effect. The map circle and the name tag may
   show the wrong sector for a short time. Not yet confirmed in game.
 - Satellite Grid 7: no downgrade to version 6 for a running order. Do not run an
   order made with version 7 on version 6.
+- Satellite Grid 8: the Auto restock switch is not yet tested in game. Its
+  behaviour is in "Satellite Grid restock".
+- Satellite Grid 8: with Auto restock off, a hand restock is picked up at the
+  next check, up to 2 hours later. Changing a setting in the order picks it up
+  at once.
+- Satellite Grid 8: with Auto restock off and an empty ship in a sector that is
+  already complete, message 208 still shows. Accepted; no satellite is bought.
+- Satellite Grid 8: turning Auto restock off during a restock does not cancel
+  that restock. The satellites are bought and placed first.
+- Satellite Grid 8: each change of a setting or the sector restarts the pass and
+  repeats the "started exploring" logbook line. Accepted.
+- Satellite Grid 8: the lists and once-only messages are dropped when the next
+  grid order starts, not when the order is cancelled. A cancelled order keeps
+  them until then. They are kept across restocks. Not yet confirmed in game.
+- Satellite Grid 8: a grid started by the Cheat Script keeps the default setting
+  (on). The switch has no effect on it.
+- Satellite Grid 8: no downgrade to version 7 for a running order. Do not run an
+  order made with version 8 on version 7.
 - Satellite Grid 7: all new options and the next sector flow are not yet tested in
   game.
 - Satellite Grid: the mk4 blueprint comes the same way as the mk3 blueprint,
@@ -1752,7 +1825,7 @@ that are not in the clone, so a build from a clone may report missing files.
   and mk4 satellites in one sector are not counted together.
 - Satellite Grid: the encyclopedia shows the mk3 icon for both the mk3 and the
   mk4 satellite.
-- Satellite Grid versions 5, 6 and 7 are checked outside the game only. They are
+- Satellite Grid versions 5, 6, 7 and 8 are checked outside the game only. They are
   not yet playtested. To check in game:
   - The order icons, the Player Shipyard module icons and the DLC Patches
     turret icon still show.
@@ -2242,6 +2315,26 @@ that are not in the clone, so a build from a clone may report missing files.
   installed may also log an error in the game. Not yet confirmed in game.
 
 ## Changelog
+
+### 2026-12-09: Satellite Grid 8: Auto restock switch (not tested in game)
+
+- Satellite Grid is now version 8. No other mod changes.
+- New: "Auto restock" in the grid order (on by default). With it off, the ship
+  never buys satellites. When it runs out, it shows one message (help and
+  logbook), stays in its sector, and checks again every 1 to 2 hours. See
+  "Satellite Grid restock".
+- Changed: with Auto restock off, the ship does not move to another sector
+  while it is empty, even with "Continue to next sector" on.
+- Changed: "Most satellites per restock" applies only when Auto restock is on.
+- Changed: cancelling an order no longer clears the sector lists. They are
+  cleared when the next grid order starts.
+- Fixed: a new grid order shows its once-only messages again. They were not
+  reset when an order was cancelled.
+- Fixed: the sector lists and once-only messages are no longer cleared when a
+  restock interrupts the order.
+- Upgrade: an order saved with version 7 gets Auto restock on and keeps
+  restocking as before. There is no way back to version 7 for a running order.
+- Not tested in game. See "Known limitations".
 
 ### 2026-12-05: Satellite Grid 7: next sector, restock cap and automatic radius (not tested in game)
 

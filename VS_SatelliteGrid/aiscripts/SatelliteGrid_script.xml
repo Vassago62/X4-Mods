@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
-<aiscript name="deploysatellitegrid_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="3">
+<aiscript name="deploysatellitegrid_script" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="4">
 	<order id="DeploySatelliteGridScript" name="{414154, 12}" description="{414154, 12}" category="internal" infinite="false">
 		<params>
 			<param name="destination" type="position" text="{414154, 10006}" comment="Area to deploy Sat Grid. Position">
@@ -18,6 +18,9 @@
 				<input_param name="min" value="200km"/>
 				<input_param name="max" value="2000km"/>
 				<input_param name="step" value="50km"/>
+			</param>
+			<param name="auto_restock" type="bool" default="true" text="{414154, 21}" comment="Restock satellites when out of stock">
+				<patch value="true" sinceversion="4"/>
 			</param>
 			<param name="max_restock" type="number" default="0" text="{414154, 20}" comment="Most satellites ordered per restock (0 = no limit)">
 				<input_param name="min" value="0"/>
@@ -88,6 +91,11 @@
 		</do_if>
 		<do_if value="not $count_only?">
 			<set_value name="$count_only" exact="false"/>
+		</do_if>
+	</patch>
+	<patch sinceversion="4">
+		<do_if value="not $auto_restock?">
+			<set_value name="$auto_restock" exact="true"/>
 		</do_if>
 	</patch>
 
@@ -253,6 +261,24 @@
 				<remove_value name="this.$vs_sg_notified"/>
 			</do_if>
 			<do_else>
+				<!-- AUTO RESTOCK OFF: no purchase. Tell the player once per episode, stop this pass; the order idles and checks again -->
+				<do_if value="not $auto_restock">
+					<do_if value="not this.$vs_sg_notified?">
+						<create_list name="this.$vs_sg_notified"/>
+					</do_if>
+					<do_if value="not this.$vs_sg_notified.indexof.{'NoRestock'}">
+						<append_to_list name="this.$vs_sg_notified" exact="'NoRestock'"/>
+						<show_help custom="{414154, 208}.[this.ship.name, $targetsector.knownname, $deployable_macro.name]"/>
+						<write_to_logbook category="general" title="{414154, 1}" text="{414154, 208}.[this.ship.name, $targetsector.knownname, $deployable_macro.name]" object="this.ship" interaction="showonmap"/>
+					</do_if>
+					<remove_value name="this.$vs_sg_pending"/>
+					<remove_value name="this.$vs_sg_blacklist"/>
+					<remove_value name="this.$vs_sg_attempts"/>
+					<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s out of stock, auto restock off: stopping this pass'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+					<set_value name="$abort"/>
+					<set_value name="$outofstock" exact="true"/>
+					<resume label="finish"/>
+				</do_if>
 				<!-- each message is shown once per restock episode (this.$vs_sg_notified survives the order restarts) -->
 				<do_if value="not this.$vs_sg_notified?">
 					<create_list name="this.$vs_sg_notified"/>
@@ -530,8 +556,12 @@
 
 			<label name="cleanup"/>
 
-			<!-- number of slots skipped in this pass, returned to the order -->
+			<!-- number of slots skipped in this pass, returned to the order; -1 = stopped out of stock with auto restock off (the order then stays and waits) -->
 			<set_value name="$skippedresult" exact="@$skipped"/>
+			<do_if value="@$outofstock">
+				<set_value name="$skippedresult" exact="-1"/>
+			</do_if>
+			<remove_value name="$outofstock"/>
 
 			<!-- CLEANUP -->
 			<remove_value name ="$abort"/>

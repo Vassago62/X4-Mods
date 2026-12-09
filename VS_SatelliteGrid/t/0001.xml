@@ -21,6 +21,7 @@
 		<t id="18">Automatic grid radius</t>
 		<t id="19">\033#FFed5f55#[VASS]\033X Cleanup Script</t>
 		<t id="20">Most satellites per restock (0 = no limit)</t>
+		<t id="21">Auto restock</t>
 		<t id="101">Unable to reach destination</t>
 		<t id="105">Add Order tag?</t>
 		<t id="201">%1 is out of deployables in %2 and will restock at the nearest station that can build them.</t>
@@ -30,6 +31,7 @@
 		<t id="205">%1 ordered %2 %3 at %4 for %5 Cr.</t>
 		<t id="206">%1 has finished in %2 and moves on to %3.</t>
 		<t id="207">%1 found no other known sector without a complete grid. It checks again later.</t>
+		<t id="208">%1 is out of %3 in %2. Auto restock is off, so it waits for you to restock it and checks again later.</t>
 		<t id="10006">Sector to work in.</t>
 		<t id="10085">Position. Position to start from</t>
 		<t id="10086">Print debug output</t>

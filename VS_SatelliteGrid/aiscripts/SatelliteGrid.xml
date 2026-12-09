@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="iso-8859-1" ?>
-<aiscript name="deploysatellitegrid" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="3">
+<aiscript name="deploysatellitegrid" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd" version="4">
 	<order id="DeploySatelliteGrid" name="{414154, 12}" description="{414154, 12}" category="navigation" infinite="true">
 		<params>
 			<param name="destination" type="position" text="{414154, 10006}" comment="Area to deploy Sat Grid. Position">
@@ -19,6 +19,10 @@
 				<input_param name="min" value="200km"/>
 				<input_param name="max" value="2000km"/>
 				<input_param name="step" value="50km"/>
+			</param>
+			<param name="auto_restock" type="bool" default="true" text="{414154, 21}" comment="Restock satellites when out of stock">
+				<editable/>
+				<patch value="true" sinceversion="4"/>
 			</param>
 			<param name="max_restock" type="number" default="0" text="{414154, 20}" comment="Most satellites ordered per restock (0 = no limit)">
 				<input_param name="min" value="0"/>
@@ -106,6 +110,16 @@
 	<actions>
 		<label name="start"/>
 
+		<!-- per-order state (once-only restock messages, retry/idle/skip sector lists) is tied to the order: a new or re-issued order drops it, an order resumed after an Equip restock keeps it. An order stored by an older version is absent: treated as the same order, nothing is wiped -->
+		<do_if value="this.$vs_sg_order? and this.$vs_sg_order != this.ship.order">
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s state from an earlier order dropped'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
+			<remove_value name="this.$vs_sg_notified"/>
+			<remove_value name="this.$vs_sg_retry"/>
+			<remove_value name="this.$vs_sg_idle"/>
+			<remove_value name="this.$vs_sg_skip"/>
+		</do_if>
+		<set_value name="this.$vs_sg_order" exact="this.ship.order"/>
+
 		<!-- the destination can change while the order runs (next sector, or the player edits it): work out the sector again -->
 		<do_if value="$destination.{1}.isclass.sector">
 			<set_value name="$targetsector" exact="$destination.{1}"/>
@@ -127,6 +141,7 @@
 			<param name="fs_usesat" value="$fs_usesat"/>
 			<param name="auto_radius" value="$auto_radius"/>
 			<param name="grid_radius" value="$grid_radius"/>
+			<param name="auto_restock" value="$auto_restock"/>
 			<param name="max_restock" value="$max_restock"/>
 			<param name="debugchance" value="$debugchance"/>
 		</run_script>
@@ -135,11 +150,16 @@
 		<do_if value="not this.$vs_sg_retry?">
 			<create_list name="this.$vs_sg_retry"/>
 		</do_if>
-		<do_if value="@$sg_skipped gt 0">
+		<!-- -1: the pass stopped out of stock with Auto restock off. That says nothing about skipped slots, so the retry list stays as it was -->
+		<set_value name="$sg_nostock" exact="@$sg_skipped lt 0"/>
+		<do_if value="$sg_nostock">
+			<debug_to_file directory="$debug_path" name="'debug'" text="'%s: %s out of stock, auto restock off: staying in %s'.[player.age, this.ship.knownname, $targetsector.knownname]" output="false" append="true" chance="$debugchance"/>
+		</do_if>
+		<do_elseif value="@$sg_skipped gt 0">
 			<do_if value="not this.$vs_sg_retry.indexof.{$targetsector}">
 				<append_to_list name="this.$vs_sg_retry" exact="$targetsector"/>
 			</do_if>
-		</do_if>
+		</do_elseif>
 		<do_elseif value="this.$vs_sg_retry.indexof.{$targetsector}">
 			<remove_from_list name="this.$vs_sg_retry" exact="$targetsector"/>
 		</do_elseif>
@@ -154,6 +174,13 @@
 		<do_if value="@this.ship.order.isinfinite">
 			<set_order_syncpoint_reached order="this.ship.order"/>
 		</do_if>
+
+		<!-- out of stock with Auto restock off: stay in this sector and wait for a hand restock, never move on -->
+		<do_if value="$sg_nostock">
+			<remove_value name="$sg_nostock"/>
+			<resume label="idle"/>
+		</do_if>
+		<remove_value name="$sg_nostock"/>
 
 		<!-- NEXT SECTOR: only when this sector holds a complete grid -->
 		<do_if value="not $next_sector">
@@ -315,9 +342,7 @@
 </attention>
 <on_abort>
 	<debug_to_file directory="'satellite_grid'" name="'debug'" text="'%s: %s Satellite Grid script aborted'.[player.age, this.ship.knownname]" output="false" append="true" chance="$debugchance"/>
-	<remove_value name="this.$vs_sg_idle"/>
-	<remove_value name="this.$vs_sg_retry"/>
-	<remove_value name="this.$vs_sg_skip"/>
+	<!-- on_abort also runs on every Equip restock interruption: only the name tag is restored here; per-order lists are dropped at start for a new order -->
 	<do_if value="$add_order_tag and this.$OldName?">
 		<set_object_name object="this.ship" name="this.$OldName"/>
 		<remove_value name="this.$OldName"/>
