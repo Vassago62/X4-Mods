@@ -32,6 +32,7 @@
 		<t id="206">%1 has finished in %2 and moves on to %3.</t>
 		<t id="207">%1 found no other known sector without a complete grid. It checks again later.</t>
 		<t id="208">%1 is out of %3 in %2. Auto restock is off, so it waits for you to restock it and checks again later.</t>
+		<t id="209">%1 could not change its order to %2. It stays in %3 and checks again later.</t>
 		<t id="10006">Sector to work in.</t>
 		<t id="10085">Position. Position to start from</t>
 		<t id="10086">Print debug output</t>

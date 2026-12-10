@@ -22,7 +22,7 @@ mod's `content.xml`.
 
 | Mod | Source folder | Installed folder | Content id | What it does | Required | Optional |
 |---|---|---|---|---|---|---|
-| Satellite Grid (version 8) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself, unless you turn "Auto restock" off (see "Satellite Grid restock"). Version 7 adds an automatic grid radius (on by default), a cap on satellites per restock, and a "Continue to next sector" option that moves the ship on when its sector has a complete grid (see "Satellite Grid order options" and "Satellite Grid next sector"). You can change the sector while the order runs. After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. Version 8 adds the "Auto restock" switch (on by default). With it off, the ship never buys satellites. See "Satellite Grid restock". | none | none |
+| Satellite Grid (version 9) | `VS_SatelliteGrid` | `SatelliteGrid` | `vs_1000000` | Adds a grid order. The ship deploys satellites around the centre of a sector, out to a set radius. Adds the Super Advanced Satellite (mk3), the Ultra Advanced Satellite (mk4, 400 km radar) and the Advanced Resource Probe. The ship restocks its satellites itself, unless you turn "Auto restock" off (see "Satellite Grid restock"). Version 7 adds an automatic grid radius (on by default), a cap on satellites per restock, and a "Continue to next sector" option that moves the ship on when its sector has a complete grid (see "Satellite Grid order options" and "Satellite Grid next sector"). You can change the sector while the order runs. After each pass the ship waits 1 to 2 hours, then checks the grid again: it skips satellites still in place and replaces lost ones. This repeats until you cancel the order. Version 8 adds the "Auto restock" switch (on by default). With it off, the ship never buys satellites. See "Satellite Grid restock". Version 9 fixes "Continue to next sector" for default-behaviour orders, which did not move on in versions 7 and 8 (not yet tested in game). It also shows the "Print debug output" option in grid orders. See "Satellite Grid next sector". | none | none |
 | Loot and Salvage (version 6) | `VS_LootAndSalvage` | `LootAndSalvage` | `vs_1000001` | Adds the Lockbox Collector and Abandoned Ship Explorer orders. Changes how fast crews bail out of ships that NPCs and you attack, so ships are easier to capture. Your marines claim ships without flying to them. The claim takes a few seconds. Adds a clean-up script for abandoned ships, mod part and crystal drops, and a salvage counter. The explorer's marine restock can be limited to chosen races. | none | none |
 | Fleet Tools | `VS_FleetTools` | `FleetTools` | `vs_1000002` | Adds an Expert auto-trade order and an assist order. Sets how far auto-trade orders reach, from pilot and manager skill. Adds scripts for trade and mining fleets, which name the fleets. Adds more wares to the universal cargo basket, and lets listed container storage carry liquid and solid wares. | none | none |
 | Player Shipyard (version 20) | `VS_PlayerShipyard` | `PlayerShipyard` | `vs_1000003` | Adds 11 player-race ships (S, M and L). They use the Terran DLC ship models. Also adds engines, shields, turrets, weapons, M and L station build modules and an XL ship build module. The PLA weapons and turrets have their own PLA names and are listed under the player maker in the equipment screen. On a new game, grants the blueprints for ships, modules, thrusters, turrets and weapons. The custom engines and shields are owned by the player only, so Terran and Pioneer representatives are not expected to sell them. Adds Mk1 to Mk3 shields (S and M) and the Mk1 L shield. Their blueprints are granted, not bought, on a new game and on every load, including old saves. Adds five PLA Mk1 copies of researchable Xenon items: two engines, a small gatling weapon, a medium beam and a medium gatling turret for M ships. Their blueprints are granted with the Xenon research, not on a new game. Adds nanite research, faster Mk2 to Mk4 production modules and raw production modules for the production modules of the base game and the Boron, Split and Terran DLCs. The Nanite-tier engines and shields need that research before they can be built or fitted. Their equipment blueprints arrive with that research, in older saves too. Adds a Mk6 M shield, in both M versions, which needs Nanite Production III. Adds Mk2 versions of 29 combat ships (16 L, 12 XL and 1 M), unlocked by Nanite Production I, II and III. New games only, except the Mk2 ships, the XL ship build module, the S and M Mk1 to Mk3 shields and the L Mk1 shield, the five PLA Mk1 copies and the nanite blueprints, which also work in saves made before this version. | `ego_dlc_terran`, `ego_dlc_split`, `ego_dlc_pirate`, `ego_dlc_boron`, `ego_dlc_timelines` | `ego_dlc_ventures`, `vs_1000000`, `vs_1000004` |
@@ -78,6 +78,19 @@ When "Continue to next sector" is on, the ship moves on once its sector has a
 complete grid. A grid is complete when every slot holds a satellite of the
 order's type. The option is off by default.
 
+Version 9 makes this work for orders that are a default behaviour. In versions
+7 and 8, a default-behaviour order with a complete grid did not move on, and
+no message showed. Version 9 also covers queued orders. Neither has been tested
+in game yet (see "Known limitations").
+
+To use it:
+
+1. Give the ship a Satellite Grid order, as its default behaviour or as a
+   queued order.
+2. Turn on "Continue to next sector" in the order's settings.
+3. Wait until the grid is complete. The ship then looks for the next sector,
+   as described below.
+
 How the ship picks the next sector:
 
 1. It checks the sectors you know, nearest first by gate distance. The search
@@ -91,12 +104,19 @@ How the ship picks the next sector:
    - a move to it failed earlier in this run.
    Hostile sectors are not skipped unless a blacklist covers them.
 3. It takes the first sector that still has empty slots.
-4. The ship moves there. The route uses the strict blacklist setting. The game
-   can still override a blacklist in some cases, for example when no other path
-   exists.
-5. When the ship moves on, the logbook shows: "<ship> has finished in <old
-   sector> and moves on to <new sector>."
-6. If no sector is left, the logbook shows once: "<ship> found no other known
+4. The ship moves there. The order's sector changes to the new sector, the
+   map circle and the name tag follow, and the order restarts there. The
+   flight uses the strict blacklist setting. The game can still override a
+   blacklist in some cases, for example when no other path exists.
+5. When the ship arrives, the logbook shows: "<ship> has finished in <old
+   sector> and moves on to <new sector>." Then the "started exploring" and
+   "finished exploring" lines show again for the new sector. This is expected.
+6. If the game refuses the change, the ship stays in its sector. The logbook
+   and the screen show once per order: "<ship> could not change its order to
+   <new sector>. It stays in <old sector> and checks again later." The ship
+   then waits 1 to 2 hours and checks again. A second refusal in the same order
+   shows nothing.
+7. If no sector is left, the logbook shows once: "<ship> found no other known
    sector without a complete grid. It checks again later." The ship then waits
    1 to 2 hours and checks again. It shows the message again only after it has
    worked in a sector again.
@@ -118,18 +138,24 @@ Failed moves:
   and the order and the name tag go back too. It leaves the failed sector out
   until the ship moves on, goes idle, or a new grid order starts. It waits 15 to
   25 seconds, then tries the next candidate.
+- The ship makes at most five failed moves per check cycle. After the fifth, it
+  goes idle and waits 1 to 2 hours before it checks again.
 - The failure is written only to the debug log. The debug log is written only
-  when "Print debug output" is ticked in the order. That option is not reachable in the release game (see "Known limitations").
+  when "Print debug output" is ticked in the order. That option is visible in
+  grid orders from version 9 (see "Known limitations").
 
 Your own choice wins:
 
 - If you set another sector while the ship works or moves on, the ship starts
-  a new pass in your sector. It does not move on from your sector.
+  a new pass in your sector. It does not move on from your sector. The logbook
+  shows no 206 for that sector.
 
 Clearing the lists:
 
 - The list of sectors with failed moves is cleared when the ship moves on, when
   it goes idle, and when a new grid order starts.
+- The lists left by version 7, which did not tie them to an order, are cleared
+  the first time a version 9 grid pass starts on the ship.
 - The list of unfinished sectors is cleared when a new grid order starts.
 - Cancelling the order does not clear these lists. They stay on the ship until
   the next grid order starts. While no grid order runs, they have no effect.
@@ -196,8 +222,8 @@ has no effect on it.
 
 ### Messages and lists
 
-The once-only messages (201 to 204 and 208) and the sector lists belong to the
-grid order.
+The once-only messages (201 to 204, 208 and 209) and the sector lists belong to
+the grid order.
 
 - They are kept when the ship restocks, when a restock interrupts the order,
   and when you change a setting or the sector.
@@ -1713,7 +1739,7 @@ that are not in the clone, so a build from a clone may report missing files.
 
 ## Known limitations
 
-- Debug output: the "Print debug output" option is marked advanced in every order that has it (Satellite Grid, the Loot and Salvage Abandoned Ship Explorer and Lockbox Collector, Cheats, and the Fleet Tools trade order). Advanced settings are hidden in the release game, so these options cannot be reached there. The debug lines that this README describes cannot be produced in the release game. A fix is planned in a later task.
+- Debug output: the "Print debug output" option is marked advanced in every order that has it except Satellite Grid, where it is visible from version 9 on. The other orders (the Loot and Salvage Abandoned Ship Explorer and Lockbox Collector, Cheats, and the Fleet Tools trade order) still mark it advanced. Advanced settings are hidden in the release game, so those options cannot be reached there. The debug lines that this README describes for those orders cannot be produced in the release game. A fix is planned in a later task.
 - Not tested in the game. Behaviour, load order and optional dependencies are
   not yet confirmed.
 - Satellite Grid restock: if the station runs out of resources while the ship
@@ -1842,9 +1868,32 @@ that are not in the clone, so a build from a clone may report missing files.
   the Satellite Grid 8 items below.
 - Satellite Grid 7: after a failed move, the old sector is set back on the order
   without a check that the change took effect. The map circle and the name tag may
-  show the wrong sector for a short time. Not yet confirmed in game.
+  show the wrong sector for a short time. Not yet confirmed in game. Version 9
+  checks the change and handles a refusal (see the Satellite Grid 9 items below).
 - Satellite Grid 7: no downgrade to version 6 for a running order. Do not run an
   order made with version 7 on version 6.
+- Satellite Grid 9: not tested in game. The next sector move for default-behaviour
+  and queued orders is checked only by reading the script and by offline checks
+  (schema and build). Playtest first.
+- Satellite Grid 9: the move relies on the game keeping the same order object
+  after the restart that a destination edit causes. If it does not, the
+  arrival gets no 206 and no strict blacklist, the order's lists are cleared,
+  and the debug line "own-edit marker dropped" shows it. The ship should still
+  reach the sector through the normal grid pass. Not confirmed.
+- Satellite Grid 9: a refused change shows message 209 once per order. A second
+  refusal in the same order is silent until the order is given again.
+- Satellite Grid 9: at most five failed moves per check cycle, 15 to 25 seconds
+  apart. Accepted.
+- Satellite Grid 9: a queued order that was interrupted, then edited to another
+  sector and back, may log 206 "moved on from <A> to <B>" although you chose B
+  yourself. Only the message text and the strict blacklist are affected; the
+  destination is right. Accepted.
+- Satellite Grid 7 and 8: with a default-behaviour order and a complete grid, the
+  ship did not move on and no message showed. The move was skipped silently.
+  Version 9 changes this. Not yet confirmed fixed in game.
+- Satellite Grid 9: a save made with version 8 while the ship was in the middle of
+  a move-on has not been tested. Downgrading a running version 9 order to version
+  8 is not tested either.
 - Satellite Grid 8: the Auto restock switch is not yet tested in game. Its
   behaviour is in "Satellite Grid restock".
 - Satellite Grid 8: with Auto restock off, a hand restock is picked up at the
@@ -1892,7 +1941,7 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 - Debug files are off by default, with these exceptions:
   - The Satellite Grid writes its debug files only when "Print debug output" is
-    ticked in the grid order's advanced settings. That option is not reachable in the release game.
+    ticked in the grid order's settings. From version 9 that option is visible in the release game.
   - Loot and Salvage's md debug output (the `loot_and_salvage` folder, which
     includes the claim trace, and the `lockbox_collector` and
     `AbandonedShipCleanup` folders) is switched by
@@ -2363,6 +2412,29 @@ that are not in the clone, so a build from a clone may report missing files.
   installed may also log an error in the game. Not yet confirmed in game.
 
 ## Changelog
+
+### 2026-12-10: Satellite Grid 9: next sector for default-behaviour orders (not tested in game)
+
+- Satellite Grid is now version 9. No other mod changes.
+- Fixed: with "Continue to next sector" on, a default-behaviour grid order with a
+  complete grid did not move on, and no message showed. Now the ship moves on.
+  Queued orders take the same path. See "Satellite Grid next sector".
+- New: the move changes the order's sector, and the order restarts there. The
+  "started exploring" and "finished exploring" lines show again for the new
+  sector.
+- New: message 206 shows in the logbook when the ship arrives in the new sector.
+- New: if the game refuses the change, message 209 shows once per order, in the
+  logbook and on the screen. The ship stays and checks again in 1 to 2 hours.
+- New: at most five failed moves per check cycle, 15 to 25 seconds apart.
+- Changed: "Print debug output" is visible in Satellite Grid orders. It was
+  marked advanced, so it was hidden in the release game.
+- Changed: lists left by version 7 are cleared the first time a version 9 pass
+  starts.
+- Upgrade: a grid order given with version 8 is expected to use the version 9
+  script after the mod is updated. This is not tested. A save made with version 8 in
+  the middle of a move-on is not tested either. Do not run a version 9 order on
+  version 8.
+- Not tested in game. See "Known limitations".
 
 ### 2026-12-09: Loot and Salvage 6: Abandoned Ship Explorer accepted marine races (not tested in game)
 
