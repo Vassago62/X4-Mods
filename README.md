@@ -44,8 +44,7 @@ Two notes on dependencies:
 ## Satellite Grid order options
 
 These options are set when you give the grid order. Only the sector and
-"Auto restock" can be changed while the order runs. This has not yet been
-tested in game.
+"Auto restock" can be changed while the order runs. The "Auto restock" switch was playtested on 2026-12-09 (see "Satellite Grid restock"). The other options have not yet been tested in game.
 
 1. Automatic grid radius (on by default). The grid radius follows the sector.
    The base size is half the sector core diameter plus 50 km. If a station or
@@ -120,7 +119,7 @@ Failed moves:
   until the ship moves on, goes idle, or a new grid order starts. It waits 15 to
   25 seconds, then tries the next candidate.
 - The failure is written only to the debug log. The debug log is written only
-  when "Print debug output" is ticked in the order.
+  when "Print debug output" is ticked in the order. That option is not reachable in the release game (see "Known limitations").
 
 Your own choice wins:
 
@@ -139,7 +138,7 @@ Clearing the lists:
 ## Satellite Grid restock
 
 A satellite grid uses up satellites as it deploys them. When the ship has none
-left, it restocks itself. This has not yet been tested in game.
+left, it restocks itself. Restock was playtested on 2026-12-09, with Auto restock on, for a normal restock and for a failed one. Not every case below has been checked in game.
 
 1. The ship looks for the nearest station that you know. The station must not
    be hostile, must be able to build the satellites, and must have the
@@ -169,7 +168,7 @@ Other restock cases:
 ### Auto restock off
 
 "Auto restock" is on by default. With it off, the ship never buys satellites.
-The steps above do not apply. This has not yet been tested in game.
+The steps above do not apply. The switch-off steps were playtested on 2026-12-09 (P3 to P8).
 
 1. When the ship runs out of satellites, it stops that pass and buys nothing.
    It shows message 208 once. The message is a help message and a logbook
@@ -688,7 +687,7 @@ factions. Own stations are still used.
 
 ##### Accepted races
 
-The order has six advanced options, one for each race: "Accept Argon marines?",
+The order has six options, one for each race. They are normal rows in the order dialog, under "Max price per restock". They apply only when "Restock marines?" is on. The six rows are: "Accept Argon marines?",
 "Accept Boron marines?", "Accept Paranid marines?", "Accept Split marines?",
 "Accept Teladi marines?" and "Accept Terran marines?". All six are on by
 default.
@@ -755,7 +754,7 @@ The restock uses these messages. They need "Show Messages?" to be on.
 Messages 111 to 113 show once until marines are on board. Message 118 shows
 once per order. Message 108 does not show straight after 118.
 
-With "Print debug output" on, the restock writes each step to the "Abandoned
+With "Print debug output" on (not reachable in the release game, see "Known limitations"), the restock writes each step to the "Abandoned
 Ship Explorer" log. The log shows the marines and the money before and after
 each restock.
 
@@ -1411,7 +1410,7 @@ To start it, set it as the ship's default behaviour:
   satellite grid. Before, the grid did not receive it.
 - Type 4 (the Ultra Advanced Satellite) needs Satellite Grid 6. With an older
   Satellite Grid, type 4 places no grid. The script stops, and the reason shows
-  only in the debug log, when Print debug output is on.
+  only in the debug log, when Print debug output is on (not reachable in the release game).
 - With "Find Anomalies" or "Find Data Vaults" on, the order places a beacon
   within 15 km of each anomaly or data vault. Its name shows "SG - " and
   the sector name. It is named only when it is created.
@@ -1714,6 +1713,7 @@ that are not in the clone, so a build from a clone may report missing files.
 
 ## Known limitations
 
+- Debug output: the "Print debug output" option is marked advanced in every order that has it (Satellite Grid, the Loot and Salvage Abandoned Ship Explorer and Lockbox Collector, Cheats, and the Fleet Tools trade order). Advanced settings are hidden in the release game, so these options cannot be reached there. The debug lines that this README describes cannot be produced in the release game. A fix is planned in a later task.
 - Not tested in the game. Behaviour, load order and optional dependencies are
   not yet confirmed.
 - Satellite Grid restock: if the station runs out of resources while the ship
@@ -1763,9 +1763,10 @@ that are not in the clone, so a build from a clone may report missing files.
 - Loot and Salvage: where the debug files are written in the game is not yet
   confirmed.
 - Loot and Salvage versions 3, 4, 5 and 6 have not been playtested yet.
+- Loot and Salvage 6: the six race options show as normal rows after the fix to the advanced flag. Not yet checked in game (playtest P1).
 - Loot and Salvage 6: the races of the marines are not checked after delivery.
-  The script pays for the order, and only the debug output shows the races on
-  board. If the game only prefers the chosen races, you can get other races, and
+  The script pays for the order. It does not check the races on board, and the
+  debug line that would show them is not reachable in the release game. If the game only prefers the chosen races, you can get other races, and
   you pay for them, within "Max price per restock". Not yet confirmed in game.
 - Loot and Salvage 6: an order with more than one accepted race is not yet
   confirmed in game. The game may refuse it, and the explorer then retries once
@@ -1871,8 +1872,9 @@ that are not in the clone, so a build from a clone may report missing files.
   and mk4 satellites in one sector are not counted together.
 - Satellite Grid: the encyclopedia shows the mk3 icon for both the mk3 and the
   mk4 satellite.
-- Satellite Grid versions 5, 6, 7 and 8 are checked outside the game only. They are
-  not yet playtested. To check in game:
+- Satellite Grid versions 5, 6 and 7 are checked outside the game only. They are
+  not yet playtested. Version 8 was playtested on 2026-12-09 (see its changelog
+  entry). To check versions 5 to 7 in game:
   - The order icons, the Player Shipyard module icons and the DLC Patches
     turret icon still show.
   - A newly given Satellite Grid order does not write a log line saying that
@@ -1890,7 +1892,7 @@ that are not in the clone, so a build from a clone may report missing files.
   yet confirmed in game.
 - Debug files are off by default, with these exceptions:
   - The Satellite Grid writes its debug files only when "Print debug output" is
-    ticked in the grid order's advanced settings.
+    ticked in the grid order's advanced settings. That option is not reachable in the release game.
   - Loot and Salvage's md debug output (the `loot_and_salvage` folder, which
     includes the claim trace, and the `lockbox_collector` and
     `AbandonedShipCleanup` folders) is switched by
@@ -2365,19 +2367,20 @@ that are not in the clone, so a build from a clone may report missing files.
 ### 2026-12-09: Loot and Salvage 6: Abandoned Ship Explorer accepted marine races (not tested in game)
 
 - Loot and Salvage is now version 6. The Abandoned Ship Explorer is version 3.
-- New: six advanced options, "Accept Argon marines?", "Accept Boron marines?",
+- New: six options, "Accept Argon marines?", "Accept Boron marines?",
   "Accept Paranid marines?", "Accept Split marines?", "Accept Teladi marines?"
   and "Accept Terran marines?". All are on by default. With some of them off,
   restock buys marines only from the races that are on. All on or all off buys
   any race, as before. See "Accepted races".
+- Fixed: in the first build the six options were marked advanced, so they were hidden in the normal order dialog. They now show as normal rows under "Max price per restock".
 - New message 125: no station has marines of the accepted races. It shows in
   place of 112 when some races are off.
 - New debug lines show the accepted races, the crew of each race at each
-  station, and the races on board after each restock.
+  station, and the races on board after each restock. The option that shows them is not reachable in the release game (see "Known limitations").
 - Upgrade: an order saved before version 6 accepts every race.
 - Not tested in game. See "Known limitations".
 
-### 2026-12-09: Satellite Grid 8: Auto restock switch (not tested in game)
+### 2026-12-09: Satellite Grid 8: Auto restock switch (playtested in game)
 
 - Satellite Grid is now version 8. No other mod changes.
 - New: "Auto restock" in the grid order (on by default). With it off, the ship
@@ -2395,7 +2398,7 @@ that are not in the clone, so a build from a clone may report missing files.
   restock interrupts the order.
 - Upgrade: an order saved with version 7 gets Auto restock on and keeps
   restocking as before. There is no way back to version 7 for a running order.
-- Not tested in game. See "Known limitations".
+- Playtested in game on 2026-12-09: all 12 steps passed. The debug log was not reachable, so the steps were judged by what the ship did. See "Known limitations" for what is still open.
 
 ### 2026-12-05: Satellite Grid 7: next sector, restock cap and automatic radius (not tested in game)
 

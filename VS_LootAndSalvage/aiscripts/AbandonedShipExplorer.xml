@@ -32,22 +32,22 @@
 				<input_param name="step" value="10000Cr"/>
 				<patch value="100000Cr" sinceversion="2"/>
 			</param>
-			<param name="race_argon" text="{414155, 119}" comment="Accept Argon marines?" type="bool" default="true" advanced="true">
+			<param name="race_argon" text="{414155, 119}" comment="Accept Argon marines?" type="bool" default="true">
 				<patch value="true" sinceversion="3"/>
 			</param>
-			<param name="race_boron" text="{414155, 120}" comment="Accept Boron marines?" type="bool" default="true" advanced="true">
+			<param name="race_boron" text="{414155, 120}" comment="Accept Boron marines?" type="bool" default="true">
 				<patch value="true" sinceversion="3"/>
 			</param>
-			<param name="race_paranid" text="{414155, 121}" comment="Accept Paranid marines?" type="bool" default="true" advanced="true">
+			<param name="race_paranid" text="{414155, 121}" comment="Accept Paranid marines?" type="bool" default="true">
 				<patch value="true" sinceversion="3"/>
 			</param>
-			<param name="race_split" text="{414155, 122}" comment="Accept Split marines?" type="bool" default="true" advanced="true">
+			<param name="race_split" text="{414155, 122}" comment="Accept Split marines?" type="bool" default="true">
 				<patch value="true" sinceversion="3"/>
 			</param>
-			<param name="race_teladi" text="{414155, 123}" comment="Accept Teladi marines?" type="bool" default="true" advanced="true">
+			<param name="race_teladi" text="{414155, 123}" comment="Accept Teladi marines?" type="bool" default="true">
 				<patch value="true" sinceversion="3"/>
 			</param>
-			<param name="race_terran" text="{414155, 124}" comment="Accept Terran marines?" type="bool" default="true" advanced="true">
+			<param name="race_terran" text="{414155, 124}" comment="Accept Terran marines?" type="bool" default="true">
 				<patch value="true" sinceversion="3"/>
 			</param>
 		</params>
